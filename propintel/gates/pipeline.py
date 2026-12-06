@@ -156,7 +156,8 @@ def evaluate(
 
     def done(status: Status, **kw) -> Evaluation:
         ev = Evaluation(quote=q, status=status, gates=tuple(gates), model_version=proj.model_version,
-                        projection_summary=summary, input_stamps=stamps, **kw)
+                        projection_summary=summary, input_stamps=stamps, mode=mode.value,
+                        lock_time=lock_time if mode is Mode.SNAPSHOT else None, **kw)
         if status is not Status.QUALIFIED:
             fg = ev.failed_gate
             log.info("prop %s %s %s %s: %s at %s gate: %s", q.player, q.stat, q.side, q.line, status.value,

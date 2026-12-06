@@ -129,7 +129,7 @@ def test_pulled_line_logged_as_information_and_triggers_recheck(registry, caplog
     assert calls.count(other_key) == 1
     assert any("pulled" in r.getMessage().lower() for r in caplog.records)
     # a pull is information, not a blank row
-    assert all(r.evaluation.quote.line != 19.5 or r.evaluation.quote.stat != "rush_yds" for r in live.published())
+    assert pl.quote.key not in {r.evaluation.quote.key for r in live.published()}
 
 
 def test_recheck_result_is_authoritative():

@@ -217,6 +217,8 @@ class Evaluation:
     calibration_grade: str | None = None
     projection_summary: dict[str, Any] = field(default_factory=dict)
     input_stamps: tuple[FeedStamp, ...] = ()
+    mode: str | None = None  # "live" | "snapshot": how the freshness gate was run
+    lock_time: datetime | None = None  # set in snapshot mode
 
     @property
     def failed_gate(self) -> GateResult | None:
