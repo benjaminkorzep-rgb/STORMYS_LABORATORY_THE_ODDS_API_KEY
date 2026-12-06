@@ -194,6 +194,8 @@ def simulate_joint(
             p_at_least_one_carry=float((carries >= 1).mean()),
             snap_share_l3=p.snap_share_l3,
             role_change_confirmed=p.role_change_confirmed,
+            role_change_pending=p.role_change_pending,
+            role_note=p.role_note,
             projected_routes=float(p.route_participation * dropbacks[p.team].mean()),
             target_share=p.target_share,
             stamps=stamps,

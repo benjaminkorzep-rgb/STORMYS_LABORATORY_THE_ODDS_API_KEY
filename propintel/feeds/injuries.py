@@ -29,7 +29,10 @@ from .schedule import interval
 
 NFL_P_ACTIVE: dict[str, float] = {
     "out": 0.0, "injured reserve": 0.0, "ir": 0.0, "pup": 0.0, "suspended": 0.0,
-    "doubtful": 0.10, "questionable": 0.75, "none": 0.97,
+    "doubtful": 0.10, "questionable": 0.75,
+    # 0.99 not 0.97: at 0.97 no undesignated RB could ever reach P(>=1 carry) >= 0.97 before
+    # inactives, so the rushing gate would reject every prop. Starting prior; the backtest calibrates it.
+    "none": 0.99,
     "inactive": 0.0, "active": 1.0,
 }
 NBA_P_ACTIVE: dict[str, float] = {

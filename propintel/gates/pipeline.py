@@ -93,11 +93,19 @@ def _availability(q: PropQuote, p: Projection, cfg: GateConfig) -> GateResult:
     return GateResult("availability", True, f"P(active) {pa:.2f}", m)
 
 
+def _pending(o) -> str | None:
+    if o.role_change_pending and not o.role_change_confirmed:
+        return f"role change pending, not confirmed ({o.role_note or 'depth chart moved'}): usage history is stale"
+    return None
+
+
 def _rushing(o, cfg: GateConfig) -> tuple[bool, str, dict]:
     m = {"projected_carries": o.projected_carries, "p_at_least_one_carry": o.p_at_least_one_carry,
          "snap_share_l3": o.snap_share_l3, "role_change_confirmed": o.role_change_confirmed}
     if o.projected_carries is None or o.p_at_least_one_carry is None:
         return False, "no carries projection (fail closed)", m
+    if _pending(o):
+        return False, _pending(o), m
     if o.projected_carries < cfg.min_carries:
         return False, f"projected carries {o.projected_carries:.1f} < {cfg.min_carries:g}", m
     if o.p_at_least_one_carry < cfg.min_p_one_carry:
@@ -114,6 +122,8 @@ def _receiving(o, cfg: GateConfig) -> tuple[bool, str, dict]:
     m = {"projected_routes": o.projected_routes, "target_share": o.target_share}
     if o.projected_routes is None or o.target_share is None:
         return False, "no routes/target-share projection (fail closed)", m
+    if _pending(o):
+        return False, _pending(o), m
     if o.projected_routes < cfg.min_routes:
         return False, f"projected routes {o.projected_routes:.1f} < {cfg.min_routes:g}", m
     if o.target_share < cfg.min_target_share:
@@ -175,6 +185,10 @@ def evaluate(
         v = getattr(proj.opportunity, k)
         if v is not None:
             summary[k] = v
+    if proj.opportunity.p_at_least_one_carry is not None and math.isfinite(proj.opportunity.p_at_least_one_carry):
+        summary["p_zero_carries"] = round(1 - proj.opportunity.p_at_least_one_carry, 4)
+    if proj.opportunity.role_change_pending:
+        summary["role_change_pending"] = proj.opportunity.role_note or True
     gates: list[GateResult] = []
 
     def done(status: Status, **kw) -> Evaluation:

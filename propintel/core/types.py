@@ -173,6 +173,10 @@ class Opportunity:
     p_at_least_one_carry: float | None = None
     snap_share_l3: float | None = None
     role_change_confirmed: bool = False
+    # A same-position teammate is returning (or the depth chart moved) and no game has
+    # confirmed the new role: snap-share history no longer describes the role (spec §0.2).
+    role_change_pending: bool = False
+    role_note: str = ""
     # NFL receiving
     projected_routes: float | None = None
     target_share: float | None = None

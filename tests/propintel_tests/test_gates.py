@@ -195,3 +195,25 @@ def test_every_evaluation_links_feed_timestamps(registry):
     ev = run(quote(), projection(), registry)
     sources = {s.source for s in ev.input_stamps}
     assert "the-odds-api:v4" in sources and "injury-report" in sources
+
+
+# ---- stale role: a pending, unconfirmed role change voids the snap-share history (spec §0.2)
+def test_pending_role_change_rejects_even_with_big_history(registry):
+    opp = Opportunity(projected_carries=19, p_at_least_one_carry=0.999, snap_share_l3=0.46,
+                      role_change_pending=True, role_note="RB returning from PUP: Teammate X")
+    ev = run(quote(), projection(opp=opp), registry)
+    assert ev.status is Status.REJECTED and ev.failed_gate.gate == "opportunity"
+    assert "role change pending" in ev.failed_gate.reason and "Teammate X" in ev.failed_gate.reason
+
+
+def test_pending_role_change_also_blocks_receiving(registry):
+    opp = Opportunity(projected_routes=25, target_share=0.2, role_change_pending=True, role_note="WR1 returning")
+    ev = run(quote(market="player_reception_yds"), projection(stat="rec_yds", opp=opp), registry)
+    assert ev.failed_gate.gate == "opportunity"
+
+
+def test_confirmed_role_change_clears_pending(registry):
+    opp = Opportunity(projected_carries=19, p_at_least_one_carry=0.999, snap_share_l3=0.46,
+                      role_change_pending=True, role_change_confirmed=True)
+    ev = run(quote(), projection(opp=opp), registry)
+    assert ev.failed_gate is None or ev.failed_gate.gate != "opportunity"

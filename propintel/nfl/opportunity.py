@@ -110,3 +110,34 @@ def redistribute(players: Iterable[NflPlayerInputs], teammates_out: Iterable[str
             cur = by_name[nxt]
             by_name[nxt] = replace(cur, route_participation=max(cur.route_participation, vac_route))
     return [by_name[n] for n in order]
+
+
+# --------------------------------------------------------------------------- role changes
+from dataclasses import dataclass as _dc  # noqa: E402
+
+
+@_dc(frozen=True)
+class RosterEvent:
+    """A point-in-time roster fact about a teammate (activation, return designation, status)."""
+
+    player: str
+    position: str
+    prior_depth_rank: int  # depth rank before the absence (1 = starter)
+    missed_window_games: int  # games of the snap-share window he missed
+    p_active: float  # current availability from the injury report
+
+
+def detect_role_change(player: NflPlayerInputs, events: Iterable[RosterEvent], window: int = 3,
+                       min_p_active: float = 0.5) -> tuple[bool, str]:
+    """A same-position teammate who held a real role (starter or primary backup, depth <= 2) and missed games in the snap-share
+    window is now likely active: the window's usage was earned without him, so it no longer
+    describes the role. General rule, not tuned to any one case."""
+    returning = [e for e in events
+                 if e.position == player.position and e.player != player.player
+                 and e.prior_depth_rank <= max(2, player.depth_rank) and e.missed_window_games > 0
+                 and e.p_active >= min_p_active]
+    if not returning:
+        return False, ""
+    names = ", ".join(f"{e.player} (P(active) {e.p_active:.2f}, missed {e.missed_window_games}/{window})"
+                      for e in returning)
+    return True, f"{player.position} returning: {names}"

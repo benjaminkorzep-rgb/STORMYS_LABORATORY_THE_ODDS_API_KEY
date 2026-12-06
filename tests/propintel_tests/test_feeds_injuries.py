@@ -26,8 +26,8 @@ def test_nfl_table():
     assert p_active(League.NFL, "Out") == 0.0
     assert p_active(League.NFL, "Doubtful") == 0.10
     assert p_active(League.NFL, "questionable") == 0.75
-    assert p_active(League.NFL, None) == 0.97
-    assert p_active(League.NFL, "") == 0.97
+    assert p_active(League.NFL, None) == 0.99
+    assert p_active(League.NFL, "") == 0.99
     assert p_active(League.NFL, "Inactive") == 0.0
     assert p_active(League.NFL, "Active") == 1.0
     assert set(NFL_P_ACTIVE) >= {"out", "doubtful", "questionable", "inactive", "active"}
@@ -50,7 +50,7 @@ def test_parse_nfl_report():
     recs = parse_report(load("nfl_game_status_fri.json"), CLOCK)
     by = {r.player: r for r in recs}
     assert by["Darius Kane"].p_active == 0.75 and by["Darius Kane"].team == "BUF"
-    assert by["Tyler Moss"].p_active == 0.97  # no designation
+    assert by["Tyler Moss"].p_active == 0.99  # no designation
     assert by["Rome Walters"].p_active == 0.0
     s = by["Jalen Price"].stamp
     assert s.source == "nfl:injury-report" and s.fetched_at == CLOCK.now()
@@ -63,7 +63,7 @@ def test_inactives_override_friday_report():
     cur = current_availability(recs)
     assert cur[("NFL", "BUF", "Darius Kane")].p_active == 1.0
     assert cur[("NFL", "KC", "Jalen Price")].p_active == 0.0
-    assert cur[("NFL", "BUF", "Tyler Moss")].p_active == 0.97
+    assert cur[("NFL", "BUF", "Tyler Moss")].p_active == 0.99
 
 
 def test_parse_nba_report():

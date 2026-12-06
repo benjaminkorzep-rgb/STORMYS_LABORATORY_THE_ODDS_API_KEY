@@ -41,6 +41,8 @@ class NflPlayerInputs:
     ypt_n: int  # targets observed
     catch_rate: float  # observed receptions / targets
     role_change_confirmed: bool = False
+    role_change_pending: bool = False
+    role_note: str = ""
     stamps: tuple[FeedStamp, ...] = ()
 
     def __post_init__(self) -> None:
