@@ -114,7 +114,7 @@ def test_one_pm_sunday_game_excluded_from_2pm_but_in_early_lock(registry):
 def test_forged_qualified_row_for_1pm_game_still_excluded_from_daily_lock():
     daily = main_lock()
     forged = make_eval(commence=NFL_1PM, fetched=daily.lock_time - timedelta(seconds=30),
-                       freshness_metrics={"gap_s": 30.0})
+                       freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time)
     snap = build_snapshot(daily, [forged], now=daily.lock_time)
     assert snap.rows(League.NFL) == []
     assert any("lock" in x["reason"] for x in snap.body["excluded"])
@@ -132,7 +132,7 @@ def test_game_at_1359_not_in_2pm_lock(registry):
     daily = main_lock()
     e = snap_eval(registry, daily.lock_time, league=League.NBA, player="X", commence=GAME_1359, event_id="g")
     forged = make_eval(league=League.NBA, player="Y", market="player_points", line=20.5, commence=GAME_1359,
-                       fetched=daily.lock_time - timedelta(seconds=30), freshness_metrics={"gap_s": 30.0})
+                       fetched=daily.lock_time - timedelta(seconds=30), freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time)
     snap = build_snapshot(daily, [e, forged], now=daily.lock_time)
     assert snap.rows(League.NBA) == []
 
@@ -142,7 +142,7 @@ def test_only_qualified_snapshot_mode_rows(registry):
     good = snap_eval(registry, daily.lock_time)
     live_mode = make_eval(player="Live", fetched=daily.lock_time - timedelta(seconds=30), commence=NFL_425)
     unproven = make_eval(player="U", status=Status.UNPROVEN, fetched=daily.lock_time - timedelta(seconds=30),
-                         commence=NFL_425, freshness_metrics={"gap_s": 30.0})
+                         commence=NFL_425, freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time)
     snap = build_snapshot(daily, [good, live_mode, unproven], now=daily.lock_time)
     assert [r["player"] for r in snap.rows(League.NFL)] == ["Wilson"]
     reasons = " ".join(x["reason"] for x in snap.body["excluded"])
@@ -159,11 +159,11 @@ def test_top50_per_league_with_cap_and_full_row_contents():
     daily = main_lock()
     f = daily.lock_time - timedelta(seconds=30)
     rows = [make_eval(player=f"P{i}", edge=0.03 + i / 1000, fetched=f, commence=NFL_425,
-                      freshness_metrics={"gap_s": 30.0}) for i in range(70)]
+                      freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time) for i in range(70)]
     rows += [make_eval(player="Wilson", line=l, edge=0.4, fetched=f, commence=NFL_425,
-                       freshness_metrics={"gap_s": 30.0}) for l in (14.5, 19.5, 24.5)]
+                       freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time) for l in (14.5, 19.5, 24.5)]
     rows += [make_eval(league=League.NBA, player=f"B{i}", market="player_points", line=20.5, edge=0.05,
-                       fetched=f, commence=NBA_730, freshness_metrics={"gap_s": 30.0}) for i in range(5)]
+                       fetched=f, commence=NBA_730, freshness_metrics={"gap_s": 30.0}, mode="snapshot", lock_time=daily.lock_time) for i in range(5)]
     snap = build_snapshot(daily, rows, now=daily.lock_time)
     nfl, nba = snap.rows(League.NFL), snap.rows(League.NBA)
     assert len(nfl) == 50 and len(nba) == 5
@@ -268,3 +268,21 @@ def test_lock_is_a_frozen_value():
     assert isinstance(daily, Lock)
     with pytest.raises(Exception):
         daily.lock_time = daily.lock_time + timedelta(hours=1)  # type: ignore[misc]
+
+
+def test_live_mode_evaluation_refused_by_build_snapshot(registry):
+    daily = main_lock()
+    q = quote(player="LiveOnly", commence=NFL_425, fetched=daily.lock_time - timedelta(seconds=30))
+    live_ev = evaluate(q, projection(player="LiveOnly"), GateConfig.default(League.NFL), registry,
+                       mode=Mode.LIVE, now=daily.lock_time)
+    assert live_ev.status is Status.QUALIFIED and live_ev.mode == "live"
+    snap = build_snapshot(daily, [live_ev], now=daily.lock_time)
+    assert snap.rows(League.NFL) == []
+    assert any("snapshot mode" in x["reason"] for x in snap.body["excluded"])
+
+
+def test_snapshot_eval_for_other_lock_refused(registry):
+    daily, early = main_lock(), early_lock()
+    e = snap_eval(registry, early.lock_time, commence=NFL_425)  # snapshot mode, wrong lock
+    snap = build_snapshot(daily, [e], now=daily.lock_time)
+    assert snap.rows(League.NFL) == []

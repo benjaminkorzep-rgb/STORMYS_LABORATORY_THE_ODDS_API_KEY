@@ -28,6 +28,8 @@ def make_eval(
     fetched=T0,
     commence=T0 + timedelta(hours=4),
     freshness_metrics: dict | None = None,
+    mode: str | None = "live",
+    lock_time=None,
 ) -> Evaluation:
     q = quote(league=league, player=player, market=market, side=side, line=line, price=price, book=book,
               event_id=event_id, fetched=fetched, commence=commence)
@@ -43,7 +45,7 @@ def make_eval(
         quote=q, status=status, gates=gates, model_version="m-1", model_prob=fair + edge,
         prob_low=fair + edge - 0.05, prob_high=fair + edge + 0.05, fair_prob=fair, edge=edge, ev=ev,
         calibration_grade="A", projection_summary={"mean": 30.0},
-        input_stamps=(q.stamp, stamp(fetched, "injury-report")),
+        input_stamps=(q.stamp, stamp(fetched, "injury-report")), mode=mode, lock_time=lock_time,
     )
 
 

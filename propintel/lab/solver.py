@@ -184,7 +184,7 @@ def _drop_reason(e: Evaluation, req: LabRequest, now: datetime, pulled: set) -> 
 
 
 _DROP_LABEL = (("excluded", "excluded"), ("league", "other league"), ("rejected by gates", "rejected by gates"),
-               ("started", "game already started"), ("pulled", "pulled"), ("stale", "stale (> 5 min)"),
+               ("started", "game already started"), ("stale", "stale (> 5 min)"), ("pulled", "pulled"),
                ("future", "bad timestamp"), ("probability", "no probability"))
 
 

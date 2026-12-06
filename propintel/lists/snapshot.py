@@ -34,7 +34,6 @@ log = logging.getLogger("propintel.lists.snapshot")
 
 DAILY_LOCK_HHMM = "14:00"
 NFL_EARLY_LOCK_HHMM = "11:30"  # always Eastern: NFL early kickoffs are scheduled in ET
-SNAPSHOT_MODE_TOLERANCE_S = 1.0
 
 
 class SnapshotImmutableError(RuntimeError):
@@ -126,15 +125,12 @@ class Snapshot:
 
 
 def _snapshot_mode_problem(ev: Evaluation, lock: Lock) -> str | None:
-    fresh = next((g for g in ev.gates if g.gate == "freshness"), None)
-    if fresh is None or not fresh.passed or "gap_s" not in fresh.metrics:
-        return "not evaluated in snapshot mode at this lock"
-    fetched = ev.quote.stamp.fetched_at
-    if fetched > lock.lock_time:
-        return "quote fetched after lock time"
-    gap = (lock.lock_time - fetched).total_seconds()
-    if abs(gap - float(fresh.metrics["gap_s"])) > SNAPSHOT_MODE_TOLERANCE_S:
+    if ev.mode != "snapshot":
+        return f"not evaluated in snapshot mode (mode={ev.mode!r})"
+    if ev.lock_time is None or ev.lock_time != lock.lock_time:
         return "evaluated in snapshot mode for a different lock time"
+    if ev.quote.stamp.fetched_at > lock.lock_time:
+        return "quote fetched after lock time"
     return None
 
 

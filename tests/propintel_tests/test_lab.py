@@ -274,7 +274,10 @@ def test_sum_of_edges_is_shown_but_not_the_score():
     c = row(League.NBA, "g2", "X", "Y", "X P1", "X", "player_points", "over", 20.5, -110, -110, 0.585)
     d = row(League.NBA, "g3", "Z", "W", "Z P1", "Z", "player_points", "over", 20.5, -110, -110, 0.585)
     res = solve(LabRequest(league=League.NBA, legs=2), [a, b, c, d], NOW)
-    assert lk(res.legs) == lk([c, d])
+    # (a, b) has the largest sum of edges but the solver must not pick it: true joint EV decides.
+    assert a.edge + b.edge > res.sum_of_leg_edges
+    assert not lk([a, b]) <= lk(res.legs)
+    assert res.ev > gaussian_copula_joint([a, b]) * american_to_decimal(-110) ** 2 - 1
     assert res.sum_of_leg_edges == pytest.approx(sum(l.edge for l in res.legs))
 
 
