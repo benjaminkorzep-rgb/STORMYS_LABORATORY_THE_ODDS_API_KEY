@@ -20,6 +20,7 @@ from typing import Callable, Iterable
 
 from propintel.core.clock import Clock
 from propintel.core.types import Evaluation, FeedStamp, League, LeagueMixError, PropQuote
+from propintel.core.types import normalize_name
 from propintel.lists.cap import Dropped
 from propintel.lists.ranking import DEFAULT_TOP_N, build_top
 
@@ -124,10 +125,10 @@ class LiveTop50:
                 purged.setdefault(q.key, Purge(q, reason))
 
         evals: dict[tuple, Evaluation] = {k: evaluate_fn(q) for k, q in live.items()}
-        rechecked = sorted({p.quote.player for p in pulled})
+        rechecked = sorted({p.quote.player for p in pulled})  # names compared normalised below
         for player in rechecked:
             for k, q in live.items():
-                if q.player == player:
+                if normalize_name(q.player) == normalize_name(player):
                     evals[k] = evaluate_fn(q)  # re-check: a pull may mean news
         for e in evals.values():
             if e.league is not self.league:
