@@ -1,0 +1,24 @@
+{
+  "_note": "SYNTHETIC fixture: invented players and statuses for tests, shaped like the official report. 90-minute pre-kickoff inactives list.",
+  "league": "NFL",
+  "report_type": "inactives",
+  "source": "nfl:inactives",
+  "as_of": "2026-12-06T16:30:00Z",
+  "entries": [
+    {
+      "player": "Darius Kane",
+      "team": "BUF",
+      "status": "Active"
+    },
+    {
+      "player": "Jalen Price",
+      "team": "KC",
+      "status": "Inactive"
+    },
+    {
+      "player": "Rome Walters",
+      "team": "KC",
+      "status": "Inactive"
+    }
+  ]
+}

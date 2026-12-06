@@ -1,0 +1,88 @@
+{
+  "_note": "SYNTHETIC fixture in the documented The Odds API v4 response format. Players, lines and prices are invented for tests; not real odds.",
+  "request": "GET /v4/sports/basketball_nba/events/c0ffee00c0ffee00c0ffee00c0ffee00/odds?regions=us&markets=player_points,player_assists&oddsFormat=american&dateFormat=iso",
+  "status": 200,
+  "headers": {
+    "x-requests-remaining": "19872",
+    "x-requests-used": "128",
+    "x-requests-last": "2"
+  },
+  "body": {
+    "id": "c0ffee00c0ffee00c0ffee00c0ffee00",
+    "sport_key": "basketball_nba",
+    "sport_title": "NBA",
+    "commence_time": "2026-12-07T00:30:00Z",
+    "home_team": "Boston Celtics",
+    "away_team": "New York Knicks",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-12-06T16:50:00Z",
+        "markets": [
+          {
+            "key": "player_points",
+            "last_update": "2026-12-06T16:50:00Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "Evan Brooks",
+                "price": -110,
+                "point": 27.5
+              },
+              {
+                "name": "Under",
+                "description": "Evan Brooks",
+                "price": -110,
+                "point": 27.5
+              }
+            ]
+          },
+          {
+            "key": "player_assists",
+            "last_update": "2026-12-06T16:49:00Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "Marco Diaz",
+                "price": 100,
+                "point": 6.5
+              },
+              {
+                "name": "Under",
+                "description": "Marco Diaz",
+                "price": -130,
+                "point": 6.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "fanduel",
+        "title": "FanDuel",
+        "last_update": "2026-12-06T16:52:00Z",
+        "markets": [
+          {
+            "key": "player_points",
+            "last_update": "2026-12-06T16:52:00Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "Evan Brooks",
+                "price": -125,
+                "point": 26.5
+              },
+              {
+                "name": "Under",
+                "description": "Evan Brooks",
+                "price": -105,
+                "point": 26.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

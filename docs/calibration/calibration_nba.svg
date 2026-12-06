@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="540" viewBox="0 0 520 540" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="520" height="540" fill="#ffffff"/>
+<text x="260.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">NBA calibration</text>
+<text x="260.0" y="46" text-anchor="middle" font-size="12" fill="#555">unproven: no out-of-sample history</text>
+<rect x="64" y="64" width="432" height="404" fill="none" stroke="#999"/>
+<line class="grid" x1="64.0" y1="64" x2="64.0" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="468.0" x2="496" y2="468.0" stroke="#eee"/>
+<text x="64.0" y="484" text-anchor="middle" font-size="10">0.0</text>
+<text x="58" y="471.0" text-anchor="end" font-size="10">0.0</text>
+<line class="grid" x1="107.2" y1="64" x2="107.2" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="427.6" x2="496" y2="427.6" stroke="#eee"/>
+<text x="107.2" y="484" text-anchor="middle" font-size="10">0.1</text>
+<text x="58" y="430.6" text-anchor="end" font-size="10">0.1</text>
+<line class="grid" x1="150.4" y1="64" x2="150.4" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="387.20000000000005" x2="496" y2="387.20000000000005" stroke="#eee"/>
+<text x="150.4" y="484" text-anchor="middle" font-size="10">0.2</text>
+<text x="58" y="390.20000000000005" text-anchor="end" font-size="10">0.2</text>
+<line class="grid" x1="193.6" y1="64" x2="193.6" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="346.79999999999995" x2="496" y2="346.79999999999995" stroke="#eee"/>
+<text x="193.6" y="484" text-anchor="middle" font-size="10">0.3</text>
+<text x="58" y="349.79999999999995" text-anchor="end" font-size="10">0.3</text>
+<line class="grid" x1="236.8" y1="64" x2="236.8" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="306.4" x2="496" y2="306.4" stroke="#eee"/>
+<text x="236.8" y="484" text-anchor="middle" font-size="10">0.4</text>
+<text x="58" y="309.4" text-anchor="end" font-size="10">0.4</text>
+<line class="grid" x1="280.0" y1="64" x2="280.0" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="266.0" x2="496" y2="266.0" stroke="#eee"/>
+<text x="280.0" y="484" text-anchor="middle" font-size="10">0.5</text>
+<text x="58" y="269.0" text-anchor="end" font-size="10">0.5</text>
+<line class="grid" x1="323.2" y1="64" x2="323.2" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="225.60000000000002" x2="496" y2="225.60000000000002" stroke="#eee"/>
+<text x="323.2" y="484" text-anchor="middle" font-size="10">0.6</text>
+<text x="58" y="228.60000000000002" text-anchor="end" font-size="10">0.6</text>
+<line class="grid" x1="366.4" y1="64" x2="366.4" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="185.20000000000002" x2="496" y2="185.20000000000002" stroke="#eee"/>
+<text x="366.4" y="484" text-anchor="middle" font-size="10">0.7</text>
+<text x="58" y="188.20000000000002" text-anchor="end" font-size="10">0.7</text>
+<line class="grid" x1="409.6" y1="64" x2="409.6" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="144.79999999999998" x2="496" y2="144.79999999999998" stroke="#eee"/>
+<text x="409.6" y="484" text-anchor="middle" font-size="10">0.8</text>
+<text x="58" y="147.79999999999998" text-anchor="end" font-size="10">0.8</text>
+<line class="grid" x1="452.8" y1="64" x2="452.8" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="104.39999999999999" x2="496" y2="104.39999999999999" stroke="#eee"/>
+<text x="452.8" y="484" text-anchor="middle" font-size="10">0.9</text>
+<text x="58" y="107.39999999999999" text-anchor="end" font-size="10">0.9</text>
+<line class="grid" x1="496.0" y1="64" x2="496.0" y2="468" stroke="#eee"/>
+<line class="grid" x1="64" y1="64.0" x2="496" y2="64.0" stroke="#eee"/>
+<text x="496.0" y="484" text-anchor="middle" font-size="10">1.0</text>
+<text x="58" y="67.0" text-anchor="end" font-size="10">1.0</text>
+<line class="diagonal" x1="64" y1="468" x2="496" y2="64" stroke="#888" stroke-dasharray="5,4"/>
+<text x="260.0" y="510" text-anchor="middle" font-size="12">predicted probability</text>
+<text x="16" y="270.0" text-anchor="middle" font-size="12" transform="rotate(-90 16 270.0)">observed hit rate</text>
+<text x="260.0" y="270.0" text-anchor="middle" font-size="14" fill="#b91c1c">Unproven: no out-of-sample history</text>
+</svg>

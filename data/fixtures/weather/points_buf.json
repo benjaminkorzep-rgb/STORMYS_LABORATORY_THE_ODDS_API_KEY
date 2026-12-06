@@ -1,0 +1,18 @@
+{
+  "_note": "SYNTHETIC fixture in the api.weather.gov response shape; values invented for tests.",
+  "request": "GET /points/42.7738,-78.787",
+  "status": 200,
+  "headers": {
+    "content-type": "application/geo+json"
+  },
+  "body": {
+    "type": "Feature",
+    "properties": {
+      "gridId": "BUF",
+      "gridX": 36,
+      "gridY": 45,
+      "forecast": "https://api.weather.gov/gridpoints/BUF/36,45/forecast",
+      "forecastHourly": "https://api.weather.gov/gridpoints/BUF/36,45/forecast/hourly"
+    }
+  }
+}

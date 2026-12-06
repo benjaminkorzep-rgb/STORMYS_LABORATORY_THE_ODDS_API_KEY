@@ -1,0 +1,36 @@
+{
+  "_note": "SYNTHETIC fixture in the documented The Odds API v4 response format. Players, lines and prices are invented for tests; not real odds. The /events endpoint does not cost quota (x-requests-last 0).",
+  "request": "GET /v4/sports/americanfootball_nfl/events?dateFormat=iso",
+  "status": 200,
+  "headers": {
+    "x-requests-remaining": "19878",
+    "x-requests-used": "122",
+    "x-requests-last": "0"
+  },
+  "body": [
+    {
+      "id": "8f3c2a9e1b7d4c6a9e0f1a2b3c4d5e6f",
+      "sport_key": "americanfootball_nfl",
+      "sport_title": "NFL",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_team": "Buffalo Bills",
+      "away_team": "Kansas City Chiefs"
+    },
+    {
+      "id": "1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f60",
+      "sport_key": "americanfootball_nfl",
+      "sport_title": "NFL",
+      "commence_time": "2026-12-06T21:25:00Z",
+      "home_team": "Green Bay Packers",
+      "away_team": "Chicago Bears"
+    },
+    {
+      "id": "77aa88bb99cc00dd11ee22ff33aa44bb",
+      "sport_key": "americanfootball_nfl",
+      "sport_title": "NFL",
+      "commence_time": "2026-12-07T01:20:00Z",
+      "home_team": "Detroit Lions",
+      "away_team": "Minnesota Vikings"
+    }
+  ]
+}

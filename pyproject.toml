@@ -1,0 +1,14 @@
+[project]
+name = "propintel"
+version = "0.1.0"
+description = "NFL and NBA player-prop intelligence: gated, calibrated, point-in-time."
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/propintel_tests"]
+pythonpath = ["."]
+addopts = "-q"

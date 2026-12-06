@@ -1,0 +1,7 @@
+# SYNTHETIC fixture: nflverse player_stats-like columns, invented players and numbers.
+player_display_name,recent_team,season,week,carries,rushing_yards,targets,receptions,receiving_yards,offense_snaps,offense_pct
+Darius Kane,BUF,2026,12,18,84,3,2,11,52,0.78
+Darius Kane,BUF,2026,13,15,61,4,4,27,49,0.74
+Tyler Moss,BUF,2026,13,5,22,1,1,4,15,0.23
+Jalen Price,KC,2026,13,0,0,9,7,81,60,91.0
+Rome Walters,KC,2026,13,,,,,,0,

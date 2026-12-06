@@ -1,0 +1,34 @@
+{
+  "_note": "SYNTHETIC fixture: invented players and statuses for tests, shaped like the official report.",
+  "league": "NFL",
+  "report_type": "game_status",
+  "source": "nfl:injury-report",
+  "as_of": "2026-12-04T20:30:00Z",
+  "entries": [
+    {
+      "player": "Darius Kane",
+      "team": "BUF",
+      "status": "Questionable",
+      "injury": "Ankle"
+    },
+    {
+      "player": "Tyler Moss",
+      "team": "BUF",
+      "status": null,
+      "injury": "Knee",
+      "practice": "Limited"
+    },
+    {
+      "player": "Jalen Price",
+      "team": "KC",
+      "status": "Doubtful",
+      "injury": "Hamstring"
+    },
+    {
+      "player": "Rome Walters",
+      "team": "KC",
+      "status": "Out",
+      "injury": "Concussion"
+    }
+  ]
+}
