@@ -97,3 +97,45 @@ class CalibrationRegistry:
         if err < 0.03:
             return "B"
         return "unproven"
+
+    # ---- additions (calibration-and-backtest); existing signatures above are unchanged ----
+    def curves_for(self, league: League) -> list[CalibrationCurve]:
+        """All curves of one league (stat-specific and league-wide "*")."""
+        out = [c for (lg, _), c in self.curves.items() if lg == league.value]
+        for c in out:
+            if c.league is not league:
+                raise LeagueMixError("calibration curve league mismatch")
+        return out
+
+    def to_dict(self) -> dict:
+        return {"curves": [_curve_to_dict(c) for c in self.curves.values()]}
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "CalibrationRegistry":
+        r = cls()
+        for row in d.get("curves", []):
+            r.add(_curve_from_dict(row))
+        return r
+
+
+def _curve_to_dict(c: CalibrationCurve) -> dict:
+    return {
+        "league": c.league.value, "stat": c.stat, "version": c.version, "fitted_through": c.fitted_through,
+        "iso_x": list(c.iso_x), "iso_y": list(c.iso_y),
+        "buckets": [{"lo": b.lo, "hi": b.hi, "n": b.n, "mean_pred": b.mean_pred, "hit_rate": b.hit_rate}
+                    for b in c.buckets],
+    }
+
+
+def _curve_from_dict(row: dict) -> CalibrationCurve:
+    from propintel.core.types import NBA_STATS, NFL_STATS
+
+    league = League(row["league"])
+    allowed = NFL_STATS if league is League.NFL else NBA_STATS
+    if row["stat"] != "*" and row["stat"] not in allowed:
+        raise LeagueMixError(f"{row['stat']} is not a {league.value} stat")
+    return CalibrationCurve(
+        league=league, stat=row["stat"], version=row["version"],
+        buckets=tuple(BucketStat(**b) for b in row["buckets"]),
+        iso_x=tuple(row["iso_x"]), iso_y=tuple(row["iso_y"]), fitted_through=row.get("fitted_through", ""),
+    )
