@@ -1,0 +1,39 @@
+{
+  "_note": "SYNTHETIC fixture: invented players and statuses for tests, shaped like the official report.",
+  "league": "NBA",
+  "report_type": "injury_report",
+  "source": "nba:injury-report",
+  "as_of": "2026-12-06T17:30:00Z",
+  "entries": [
+    {
+      "player": "Evan Brooks",
+      "team": "BOS",
+      "status": "Probable",
+      "injury": "Left ankle sprain"
+    },
+    {
+      "player": "Marco Diaz",
+      "team": "NYK",
+      "status": "Questionable",
+      "injury": "Back spasms"
+    },
+    {
+      "player": "Leo Grant",
+      "team": "NYK",
+      "status": "Out",
+      "injury": "Right knee surgery"
+    },
+    {
+      "player": "Sam Ortiz",
+      "team": "BOS",
+      "status": "Available",
+      "injury": "Injury recovery"
+    },
+    {
+      "player": "Kai Ward",
+      "team": "BOS",
+      "status": "Doubtful",
+      "injury": "Illness"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# SYNTHETIC fixture: nba_api-like columns, invented players and numbers.
+PLAYER_NAME,TEAM_ABBREVIATION,GAME_DATE,MIN,PTS,REB,AST,FG3M,DNP
+Evan Brooks,BOS,2026-12-02,36:30,31,6,4,3,
+Evan Brooks,BOS,"DEC 04, 2026",34.5,24,8,5,2,0
+Marco Diaz,NYK,2026-12-04,33,14,4,9,1,false
+Leo Grant,NYK,2026-12-04,,0,0,0,0,1
+Kai Ward,BOS,2026-12-04,0,0,0,0,0,

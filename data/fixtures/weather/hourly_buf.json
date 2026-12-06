@@ -1,0 +1,62 @@
+{
+  "_note": "SYNTHETIC fixture in the api.weather.gov response shape; values invented for tests.",
+  "request": "GET /gridpoints/BUF/36,45/forecast/hourly",
+  "status": 200,
+  "headers": {
+    "content-type": "application/geo+json"
+  },
+  "body": {
+    "type": "Feature",
+    "properties": {
+      "updated": "2026-12-06T14:05:00+00:00",
+      "updateTime": "2026-12-06T14:05:00+00:00",
+      "generatedAt": "2026-12-06T16:40:00+00:00",
+      "periods": [
+        {
+          "number": 1,
+          "startTime": "2026-12-06T11:00:00-05:00",
+          "endTime": "2026-12-06T12:00:00-05:00",
+          "isDaytime": true,
+          "temperature": 29,
+          "temperatureUnit": "F",
+          "windSpeed": "12 mph",
+          "windDirection": "WSW",
+          "shortForecast": "Cloudy"
+        },
+        {
+          "number": 2,
+          "startTime": "2026-12-06T12:00:00-05:00",
+          "endTime": "2026-12-06T13:00:00-05:00",
+          "isDaytime": true,
+          "temperature": 30,
+          "temperatureUnit": "F",
+          "windSpeed": "15 mph",
+          "windDirection": "WSW",
+          "shortForecast": "Light Snow"
+        },
+        {
+          "number": 3,
+          "startTime": "2026-12-06T13:00:00-05:00",
+          "endTime": "2026-12-06T14:00:00-05:00",
+          "isDaytime": true,
+          "temperature": 31,
+          "temperatureUnit": "F",
+          "windSpeed": "10 to 20 mph",
+          "windDirection": "WSW",
+          "shortForecast": "Snow Showers"
+        },
+        {
+          "number": 4,
+          "startTime": "2026-12-06T14:00:00-05:00",
+          "endTime": "2026-12-06T15:00:00-05:00",
+          "isDaytime": true,
+          "temperature": 31,
+          "temperatureUnit": "F",
+          "windSpeed": "18 to 24 mph",
+          "windDirection": "WSW",
+          "shortForecast": "Snow Showers"
+        }
+      ]
+    }
+  }
+}

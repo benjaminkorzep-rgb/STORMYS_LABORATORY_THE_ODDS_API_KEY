@@ -1,0 +1,11 @@
+{
+  "_note": "SYNTHETIC copy of the documented v4 401 INVALID_KEY error shape (what the sandbox returns when the key arrives only as an x-api-key header).",
+  "request": "GET /v4/sports/americanfootball_nfl/events",
+  "status": 401,
+  "headers": {},
+  "body": {
+    "message": "API key is not valid or is missing.",
+    "error_code": "INVALID_KEY",
+    "details_url": "https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#invalid-key"
+  }
+}
