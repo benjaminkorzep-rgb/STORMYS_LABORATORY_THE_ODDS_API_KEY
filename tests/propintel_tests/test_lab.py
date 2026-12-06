@@ -96,6 +96,10 @@ def find(pool, player, stat_market, side, line) -> Evaluation:
                 and e.quote.side == side and e.quote.line == line)
 
 
+def lk(legs) -> set:
+    return {l.quote.line_key for l in legs}
+
+
 def bend_names(res: LabResult) -> set[str]:
     return {b.constraint for b in res.bends}
 
@@ -249,7 +253,7 @@ def test_same_game_positive_correlation_beats_product():
     joint = gaussian_copula_joint([a, b])
     assert joint > 0.55 * 0.55 + 0.01
     res = solve(LabRequest(league=League.NBA, legs=2), [a, b], NOW)
-    assert set(res.legs) == {a, b}
+    assert lk(res.legs) == lk([a, b])
     assert res.true_joint_prob > 0.55 * 0.55 + 0.01
     # An engine-supplied joint (simulation matrix) is used when given.
     res2 = solve(LabRequest(league=League.NBA, legs=2), [a, b], NOW, joint_fn=lambda legs: 0.40)
@@ -270,7 +274,7 @@ def test_sum_of_edges_is_shown_but_not_the_score():
     c = row(League.NBA, "g2", "X", "Y", "X P1", "X", "player_points", "over", 20.5, -110, -110, 0.585)
     d = row(League.NBA, "g3", "Z", "W", "Z P1", "Z", "player_points", "over", 20.5, -110, -110, 0.585)
     res = solve(LabRequest(league=League.NBA, legs=2), [a, b, c, d], NOW)
-    assert set(res.legs) == {c, d}
+    assert lk(res.legs) == lk([c, d])
     assert res.sum_of_leg_edges == pytest.approx(sum(l.edge for l in res.legs))
 
 
@@ -286,7 +290,10 @@ def test_ev_by_leg_count_and_warning():
 
 def test_quarter_kelly_is_display_only_and_capped(pool):
     res = solve(LabRequest(league=League.NFL, legs=2), pool, NOW)
-    assert res.quarter_kelly <= kelly_fraction(res.true_joint_prob, res.offered_american, 1.0) / 4 + 1e-12
+    p, b = res.true_joint_prob, res.offered_decimal - 1
+    full_kelly = max(0.0, (b * p - (1 - p)) / b)
+    assert res.quarter_kelly <= full_kelly / 4 + 1e-12
+    assert res.quarter_kelly == pytest.approx(kelly_fraction(p, res.offered_american), abs=2e-3)
 
 
 def test_unproven_only_as_listed_bend(pool):
