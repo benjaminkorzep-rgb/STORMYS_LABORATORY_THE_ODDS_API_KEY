@@ -58,12 +58,11 @@ def check_copy(text: str) -> str:
 HELPLINE = "1-800-GAMBLER"
 HELP_URL = "https://www.ncpgambling.org"
 DEFAULT_LIMITS_URL = "/limits"
-FOOTER_LIMITS_LINE = ("Before you start, set a deposit limit and a time limit, and stop when you reach either. "
-                      "Set limits")
+FOOTER_LIMITS_TEXT = "Before you start, set a deposit limit and a time limit, and stop when you reach either."
 FOOTER_HELP_LINE = f"Gambling problem? Call {HELPLINE} or visit {HELP_URL}."
 FOOTER_KELLY_LINE = ("Stake sizes are shown as a quarter-Kelly evaluation lens at most. They are not "
                      "a recommendation to bet.")
 
 
 def footer_text(limits_url: str = DEFAULT_LIMITS_URL) -> str:
-    return "\n".join((f"{FOOTER_LIMITS_LINE}: {limits_url}", FOOTER_HELP_LINE, FOOTER_KELLY_LINE))
+    return "\n".join((f"{FOOTER_LIMITS_TEXT} Set limits: {limits_url}", FOOTER_HELP_LINE, FOOTER_KELLY_LINE))
