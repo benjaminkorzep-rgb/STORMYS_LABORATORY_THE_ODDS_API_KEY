@@ -47,6 +47,8 @@ def at_local(day: datetime | str, hhmm: str, tz: ZoneInfo = ET) -> datetime:
     if isinstance(day, str):
         y, m, d = (int(x) for x in day.split("-"))
     else:
+        if day.tzinfo is None or day.utcoffset() is None:
+            raise ValueError("at_local needs an aware datetime (naive times depend on the server zone)")
         local = day.astimezone(tz)
         y, m, d = local.year, local.month, local.day
     hh, mm = (int(x) for x in hhmm.split(":"))

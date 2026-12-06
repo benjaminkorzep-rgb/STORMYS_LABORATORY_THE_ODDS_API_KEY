@@ -76,7 +76,7 @@ def devig_shin(implied: Sequence[float], tol: float = 1e-12) -> list[float]:
     def probs(z: float) -> list[float]:
         return [(math.sqrt(z * z + 4 * (1 - z) * q * q / s) - z) / (2 * (1 - z)) for q in implied]
 
-    lo, hi = 0.0, 0.5
+    lo, hi = 0.0, 0.999999
     for _ in range(200):
         z = (lo + hi) / 2
         if sum(probs(z)) > 1:
@@ -172,7 +172,11 @@ def parlay_markup(fair_leg_probs: Sequence[float], prices: Sequence[int]) -> flo
 
 def kelly_fraction(p: float, american: int, fraction: float = 0.25) -> float:
     """Fractional Kelly, evaluation lens only; never above quarter Kelly."""
-    fraction = min(fraction, 0.25)
+    if not (isinstance(p, (int, float)) and math.isfinite(p) and 0.0 <= p <= 1.0):
+        return 0.0
+    if not math.isfinite(fraction):
+        return 0.0
+    fraction = min(max(fraction, 0.0), 0.25)
     b = american_to_decimal(american) - 1
     f = (b * p - (1 - p)) / b
     return max(0.0, f * fraction)

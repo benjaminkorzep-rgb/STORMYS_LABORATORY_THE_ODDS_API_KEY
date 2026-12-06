@@ -2,6 +2,8 @@
 11:30 am ET early NFL lock. Written before propintel/lists/snapshot.py."""
 from __future__ import annotations
 
+from dataclasses import replace
+
 import json
 import logging
 import os
@@ -46,6 +48,9 @@ def snap_eval(registry, lock_time, *, league=League.NFL, player="Wilson", line=1
     q = quote(league=league, player=player, market=market, line=line, commence=commence, event_id=event_id,
               fetched=lock_time - timedelta(seconds=fetched_before_s), book=book)
     p = projection(league=league, player=player, stat=stat, samples=samples)
+    # inputs must be fetched before the lock (point-in-time); the default builder stamps them at T0
+    p = replace(p, stamps=tuple(replace(s, fetched_at=lock_time - timedelta(minutes=10),
+                                        as_of=lock_time - timedelta(minutes=10)) for s in p.stamps))
     return evaluate(q, p, GateConfig.default(league), registry, mode=Mode.SNAPSHOT, now=lock_time,
                     lock_time=lock_time)
 

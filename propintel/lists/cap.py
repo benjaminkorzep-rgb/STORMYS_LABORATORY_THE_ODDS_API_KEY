@@ -11,6 +11,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Mapping
 
+from propintel.core.types import normalize_name
 from propintel.core.types import Evaluation
 
 MAX_LINES_PER_PROP_TYPE = 2
@@ -86,7 +87,7 @@ def _ident(row: Any) -> tuple[tuple, tuple]:
     if isinstance(row, Evaluation):
         return row.quote.prop_type, row.quote.line_key
     if isinstance(row, Mapping):
-        pt = (row["league"], row["player"], row["stat"])
+        pt = (row["league"], normalize_name(row["player"]), row["stat"])
         return pt, (*pt[:1], row.get("event_id"), row["player"], row["stat"], row.get("side"), row.get("line"))
     raise TypeError(f"cannot cap-check {type(row).__name__}")
 

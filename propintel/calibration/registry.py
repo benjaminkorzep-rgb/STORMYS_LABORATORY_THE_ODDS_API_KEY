@@ -38,6 +38,11 @@ class CalibrationCurve:
     iso_y: tuple[float, ...]
     fitted_through: str = ""  # ISO date of last training row (point-in-time audit)
 
+    def __post_init__(self) -> None:
+        from propintel.core.types import check_league_stat
+
+        check_league_stat(self.league, self.stat)
+
     def calibrate(self, p: float) -> float:
         xs, ys = self.iso_x, self.iso_y
         if not xs:

@@ -26,6 +26,7 @@ from propintel.core.types import (
     Projection,
     PropQuote,
     Status,
+    normalize_name,
 )
 from propintel.gates.config import GateConfig
 from propintel.market.devig import BookPair, FairLine, anchor_fair, ev_per_unit, longshot_shrink
@@ -64,11 +65,28 @@ def _freshness(q: PropQuote, cfg: GateConfig, mode: Mode, now: datetime, lock_ti
     return GateResult("freshness", True, f"confirmed {gap:.0f}s before lock", {"gap_s": gap})
 
 
+def _bad(v, lo: float = 0.0, hi: float = math.inf) -> bool:
+    """Missing, NaN/inf or out-of-range inputs fail closed (NaN < x is False)."""
+    return v is None or not isinstance(v, (int, float)) or not math.isfinite(v) or not lo <= v <= hi
+
+
+def _corrupt_opportunity(o) -> str | None:
+    for name in ("p_at_least_one_carry", "snap_share_l3", "target_share", "p_plays"):
+        v = getattr(o, name)
+        if v is not None and _bad(v, 0.0, 1.0):
+            return f"{name}={v!r} is not a probability in [0, 1] (fail closed)"
+    for name in ("projected_carries", "projected_routes", "projected_minutes"):
+        v = getattr(o, name)
+        if v is not None and _bad(v, 0.0):
+            return f"{name}={v!r} is not a finite non-negative number (fail closed)"
+    return None
+
+
 def _availability(q: PropQuote, p: Projection, cfg: GateConfig) -> GateResult:
     pa = p.p_active
     m = {"p_active": pa, "threshold": cfg.p_active_min}
-    if pa is None or math.isnan(pa):
-        return GateResult("availability", False, "no availability data", m)
+    if _bad(pa, 0.0, 1.0):
+        return GateResult("availability", False, f"P(active)={pa!r} missing or not a probability (fail closed)", m)
     if pa < cfg.p_active_min:
         tail = " until confirmed active" if q.league is League.NBA else ""
         return GateResult("availability", False, f"P(active) {pa:.2f} < {cfg.p_active_min:.2f}: out of lists{tail}", m)
@@ -106,6 +124,9 @@ def _receiving(o, cfg: GateConfig) -> tuple[bool, str, dict]:
 def _opportunity(q: PropQuote, p: Projection, cfg: GateConfig) -> GateResult:
     o = p.opportunity
     stat = q.stat
+    bad = _corrupt_opportunity(o)
+    if bad:
+        return GateResult("opportunity", False, bad, {})
     if q.league is League.NBA:
         m = {"projected_minutes": o.projected_minutes, "p_plays": o.p_plays}
         if o.projected_minutes is None or o.p_plays is None:
@@ -140,6 +161,8 @@ def evaluate(
     market_pairs: Iterable[BookPair] = (),
     devig_method: str = "power",
 ) -> Evaluation:
+    if devig_method not in ("power", "shin"):
+        raise ValueError(f"devig_method {devig_method!r} not allowed: the edge gate uses power or Shin only (spec §5)")
     if cfg.league is not q.league or proj.league is not q.league:
         raise LeagueMixError("quote, projection and gate config must share one league")
     if proj.player != q.player or proj.stat != q.stat:
@@ -164,7 +187,14 @@ def evaluate(
                      fg.gate if fg else "-", fg.reason if fg else "")
         return ev
 
-    for g in (_freshness(q, cfg, mode, now, lock_time), _availability(q, proj, cfg), _opportunity(q, proj, cfg)):
+    decision_time = lock_time if mode is Mode.SNAPSHOT and lock_time is not None else now
+    late = [s for s in stamps if s.fetched_at > decision_time]
+    fresh = _freshness(q, cfg, mode, now, lock_time)
+    if fresh.passed and late:
+        fresh = GateResult("freshness", False, f"look-ahead: input from {late[0].source} fetched "
+                           f"{late[0].fetched_at.isoformat()} after decision time {decision_time.isoformat()}",
+                           {"late_sources": [s.source for s in late]})
+    for g in (fresh, _availability(q, proj, cfg), _opportunity(q, proj, cfg)):
         gates.append(g)
         if not g.passed:
             return done(Status.REJECTED)

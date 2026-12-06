@@ -75,6 +75,17 @@ NFL_STATS = NFL_RUSH_STATS | NFL_RECEIVING_STATS | {"pass_yds", "rush_rec_yds"}
 NBA_STATS = {"pts", "reb", "ast", "fg3m", "pra", "pr", "pa", "ra"}
 
 
+def normalize_name(name: str) -> str:
+    """Books spell names differently; the 2-line cap and exclusions key on this form."""
+    return " ".join(name.split()).casefold()
+
+
+def check_league_stat(league: "League", stat: str) -> None:
+    allowed = NFL_STATS if league is League.NFL else NBA_STATS
+    if stat != "*" and stat not in allowed:
+        raise LeagueMixError(f"{stat} is not a {league.value} stat")
+
+
 def stat_for_market(market: str) -> tuple[str, bool]:
     """Return (canonical stat, is_alternate) for an Odds API market key."""
     alt = market.endswith("_alternate")
@@ -124,7 +135,7 @@ class PropQuote:
     @property
     def prop_type(self) -> tuple[str, str, str]:
         """(league, player, stat): the unit of the 2-line cap."""
-        return (self.league.value, self.player, self.stat)
+        return (self.league.value, normalize_name(self.player), self.stat)
 
     @property
     def key(self) -> tuple:
@@ -133,7 +144,7 @@ class PropQuote:
     @property
     def line_key(self) -> tuple:
         """Identity of a line regardless of book/price."""
-        return (self.league.value, self.event_id, self.player, self.stat, self.side, self.line)
+        return (self.league.value, self.event_id, normalize_name(self.player), self.stat, self.side, self.line)
 
     def with_stamp(self, stamp: FeedStamp) -> "PropQuote":
         return replace(self, stamp=stamp)
@@ -186,6 +197,9 @@ class Projection:
     mean: float
     stamps: tuple[FeedStamp, ...] = ()
     notes: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        check_league_stat(self.league, self.stat)
 
     def p_over(self, line: float) -> float:
         import numpy as np

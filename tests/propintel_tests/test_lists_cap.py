@@ -51,7 +51,7 @@ def make_eval(
 
 def test_prop_type_is_league_player_stat():
     e = make_eval(market="player_rush_yds_alternate", side="under", book="dk")
-    assert prop_type(e) == ("NFL", "Wilson", "rush_yds")
+    assert prop_type(e) == ("NFL", "wilson", "rush_yds")  # name normalised: the cap unit is the player
 
 
 def test_at_most_two_lines_regardless_of_side_book_alternate():

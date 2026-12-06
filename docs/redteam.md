@@ -10,23 +10,23 @@ Every failure below was checked by hand and is a real spec violation, not a bad 
 
 | Test | Rule (spec §) | Status | Explanation |
 |---|---|---|---|
-| `test_rt_gates::test_BUG_nan_rushing_opportunity_passes_gate` [carries, P(≥1 carry), snap share] | 0.1, 2.3 Wilson rule, fail closed | FAIL=bug found | `NaN < threshold` is False, so NaN opportunity values pass `_rushing` and the prop QUALIFIES. |
-| `test_rt_gates::test_BUG_nan_receiving_opportunity_passes_gate` [routes, target share] | 2.3 | FAIL=bug found | Same NaN hole in `_receiving`. |
-| `test_rt_gates::test_BUG_nan_nba_minutes_passes_gate` [minutes, P(plays)] | 2.3 | FAIL=bug found | Same NaN hole in the NBA minutes check. |
-| `test_rt_gates::test_BUG_p_one_carry_above_one_passes` | 2.3 | FAIL=bug found | P(≥1 carry)=1.7 is accepted. Probabilities are never range-checked. |
-| `test_rt_gates::test_BUG_impossible_p_active_passes_availability` [inf, 1.5] | 2 availability | FAIL=bug found | P(active)=inf or 1.5 passes. Only NaN is caught. |
-| `test_rt_gates::test_BUG_proportional_devig_reaches_edge_gate` | 5 | FAIL=bug found | `evaluate(devig_method="proportional")` is accepted, so the edge gate can run on proportional de-vig, which §5 forbids. |
-| `test_rt_timestamps::test_BUG_projection_input_stamped_after_decision_time_is_lookahead` | 0.2, 9 point-in-time | FAIL=bug found | `evaluate` never compares projection stamps to `now`. An input fetched 2 h later still QUALIFIES, which leaks the future into replay. |
-| `test_rt_timestamps::test_BUG_opportunity_stamp_after_lock_is_lookahead` | 0.2, 1 snapshot, 9 | FAIL=bug found | Same leak through `Opportunity.stamps` in SNAPSHOT mode (data stamped after the 2 pm lock). |
-| `test_rt_timestamps::test_BUG_at_local_accepts_naive_datetime` | 0.2 | FAIL=bug found | `at_local(naive)` reads the time in the host's zone, so the slate day depends on the server's TZ setting. |
-| `test_rt_league::test_BUG_projection_with_other_league_stat_constructible` | 1 (two engines; "anything mixing leagues raises") | FAIL=bug found | `Projection(league=NBA, stat="rush_yds")` can be built. |
-| `test_rt_league::test_BUG_calibration_curve_with_other_league_stat_constructible` | 1, 0.4 | FAIL=bug found | `CalibrationCurve(league=NBA, stat="rush_yds")` can be built and registered. |
-| `test_rt_pending::test_BUG_core_prop_type_not_normalised` | 1, 2-line cap | FAIL=bug found | `PropQuote.prop_type` uses the raw player string, so "LeBron James" and "lebron james " are different cap units. |
-| `test_rt_pending::test_BUG_two_line_cap_bypass_via_name_formatting` [2 variant sets] | 1, max 2 lines/player/prop type | FAIL=bug found | Because of that, `lists.cap.apply_two_line_cap` keeps 3 lines for one player when books spell the name differently. |
-| `test_rt_pending::test_assert_cap_dicts_name_variants` | 1 | FAIL=bug found | `assert_cap` on snapshot row dicts misses the same name-variant violation. |
-| `test_rt_market::test_BUG_negative_fraction_bets_negative_ev_above_cap` | 7, ¼ Kelly max | FAIL=bug found | `kelly_fraction(0.3, -110, fraction=-1)` returns 0.47: a stake on a −EV bet, above the cap. |
-| `test_rt_market::test_BUG_kelly_accepts_impossible_probability` [1.5, 2.0] | 7 | FAIL=bug found | p>1 is accepted; p=2 at −110 stakes 77.5% of the bankroll. |
-| `test_rt_market::test_BUG_shin_does_not_normalise_heavy_overround` | 5 | FAIL=bug found (low severity) | Shin searches z only in [0, 0.5], so at about 60%+ overround (−400/−400) the fair probabilities sum to 1.05. Real two-way markets never get there. |
+| `test_rt_gates::test_BUG_nan_rushing_opportunity_passes_gate` [carries, P(≥1 carry), snap share] | 0.1, 2.3 Wilson rule, fail closed | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `NaN < threshold` is False, so NaN opportunity values pass `_rushing` and the prop QUALIFIES. |
+| `test_rt_gates::test_BUG_nan_receiving_opportunity_passes_gate` [routes, target share] | 2.3 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | Same NaN hole in `_receiving`. |
+| `test_rt_gates::test_BUG_nan_nba_minutes_passes_gate` [minutes, P(plays)] | 2.3 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | Same NaN hole in the NBA minutes check. |
+| `test_rt_gates::test_BUG_p_one_carry_above_one_passes` | 2.3 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | P(≥1 carry)=1.7 is accepted. Probabilities are never range-checked. |
+| `test_rt_gates::test_BUG_impossible_p_active_passes_availability` [inf, 1.5] | 2 availability | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | P(active)=inf or 1.5 passes. Only NaN is caught. |
+| `test_rt_gates::test_BUG_proportional_devig_reaches_edge_gate` | 5 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `evaluate(devig_method="proportional")` is accepted, so the edge gate can run on proportional de-vig, which §5 forbids. |
+| `test_rt_timestamps::test_BUG_projection_input_stamped_after_decision_time_is_lookahead` | 0.2, 9 point-in-time | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `evaluate` never compares projection stamps to `now`. An input fetched 2 h later still QUALIFIES, which leaks the future into replay. |
+| `test_rt_timestamps::test_BUG_opportunity_stamp_after_lock_is_lookahead` | 0.2, 1 snapshot, 9 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | Same leak through `Opportunity.stamps` in SNAPSHOT mode (data stamped after the 2 pm lock). |
+| `test_rt_timestamps::test_BUG_at_local_accepts_naive_datetime` | 0.2 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `at_local(naive)` reads the time in the host's zone, so the slate day depends on the server's TZ setting. |
+| `test_rt_league::test_BUG_projection_with_other_league_stat_constructible` | 1 (two engines; "anything mixing leagues raises") | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `Projection(league=NBA, stat="rush_yds")` can be built. |
+| `test_rt_league::test_BUG_calibration_curve_with_other_league_stat_constructible` | 1, 0.4 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `CalibrationCurve(league=NBA, stat="rush_yds")` can be built and registered. |
+| `test_rt_pending::test_BUG_core_prop_type_not_normalised` | 1, 2-line cap | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `PropQuote.prop_type` uses the raw player string, so "LeBron James" and "lebron james " are different cap units. |
+| `test_rt_pending::test_BUG_two_line_cap_bypass_via_name_formatting` [2 variant sets] | 1, max 2 lines/player/prop type | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | Because of that, `lists.cap.apply_two_line_cap` keeps 3 lines for one player when books spell the name differently. |
+| `test_rt_pending::test_assert_cap_dicts_name_variants` | 1 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `assert_cap` on snapshot row dicts misses the same name-variant violation. |
+| `test_rt_market::test_BUG_negative_fraction_bets_negative_ev_above_cap` | 7, ¼ Kelly max | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | `kelly_fraction(0.3, -110, fraction=-1)` returns 0.47: a stake on a −EV bet, above the cap. |
+| `test_rt_market::test_BUG_kelly_accepts_impossible_probability` [1.5, 2.0] | 7 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) | p>1 is accepted; p=2 at −110 stakes 77.5% of the bankroll. |
+| `test_rt_market::test_BUG_shin_does_not_normalise_heavy_overround` | 5 | FAIL=bug found (all 24 fixed 2026-12-06 by lead) (low severity) | Shin searches z only in [0, 0.5], so at about 60%+ overround (−400/−400) the fair probabilities sum to 1.05. Real two-way markets never get there. |
 
 ## Passing (rule holds)
 
