@@ -183,3 +183,102 @@ Sources: S30, S31, S42 and S43.
 
 **Pricing**
 - **The Odds API plan prices (S07, S08).** These come from third-party trackers, not the official pricing page. Confirm them before hard-coding.
+
+## 5. Wilson point-in-time (Sat 6pm ET cutoff)
+
+**Cutoff:** Sat 2026-10-31 18:00 ET, for the MNF game on Mon 2026-11-02 at 8:15 PM ET. Every row below was read on 2026-12-05 through Parallel Search (web_search).
+
+**How to read "Public by cutoff?"**
+- **YES** means a source shows a timestamp before the cutoff.
+- **LIKELY** means the item is dated Oct 31 but the exact time or time zone is not confirmed.
+- **NO** means the item was published after the cutoff and must be excluded from the replay.
+
+Seahawks.com shows times with no zone label. They are assumed to be Pacific; the time zone is UNVERIFIED.
+
+### Sources
+
+| id | URL | published (as shown) | Public by cutoff? | fact | used by module |
+|---|---|---|---|---|---|
+| S51 | https://www.seahawks.com/news/week-8-injury-report-bears-at-seahawks | Thu Oct 29, Fri Oct 30 and Sat Oct 31 sections. Page reads "Published Oct 31 05:28 PM / Updated Oct 31 02:11 PM". | Thu and Fri: YES. Sat: LIKELY. If the times are PT, 2:11 PM = 5:11 PM ET, before the cutoff; if 5:28 PM PT, after it. | Official practice reports and statuses, set out in the tables below. Wilson and Holani appear on no report all week, meaning no designation. | inactives / status |
+| S52 | https://www.foxsports.com/nfl/jadarian-price-player | RotoWire notes dated Oct 29, 30 and 31 | YES | Price was designated to return from IR on Thu Oct 29, opening his 21-day window. He was limited Thursday and full Friday. RotoWire on Oct 30: "difficult to see any of these running backs being reliable fantasy options". | status / role |
+| S53 | https://www.foxsports.com/nfl/emanuel-wilson-player | RotoWire notes dated Oct 26 and Oct 31–Nov 3 | Oct 26: YES. Later notes: NO. | Oct 26: Charbonnet was activated from the reserve/PUP list on Thu Oct 22 but ruled out for Week 7, so Wilson stayed RB1. A pregame note says Charbonnet and Price "could" return in Week 8 and bring "a significant influx of competition for carries". | role |
+| S54 | https://www.nbcsports.com/fantasy/football/player-news/2026-10-31/zach-charbonnet-to-make-season-debut-in-week-8 | Rotoworld feed, Oct 29–31 | Thu and Fri items: YES. Sat item: LIKELY. | Thu: Charbonnet full, Price limited. Fri: Charbonnet downgraded to limited, Price full; "all three of Charbonnet, Price and Emanuel Wilson [are] shaky FLEX plays." Sat: both were removed from the injury report and are expected to play, and Charbonnet "likely returns to a limited role". | role |
+| S55 | https://www.nbcsports.com/fantasy/football/player-news/2026-10-31/jadarian-price-to-return-for-mnf-in-week-8 | Oct 31 | LIKELY | Price was removed from the injury report Saturday and is expected to play. His IR activation is still pending. The note says he "would seem to be in line to serve as the top option". | role |
+| S56 | https://www.espn.com/nfl/story/_/id/50340383/seahawks-rbs-charbonnet-price-healthy-play-monday-night | Oct 31, time not shown | LIKELY | Neither Charbonnet nor Price has a designation. Macdonald confirmed Charbonnet's debut but would not commit to activating Price. | status |
+| S57 | https://www.nfl.com/news/seahawks-rb-zach-charbonnet-knee-off-injury-report-set-for-season-debut-vs-bears | Oct 31, time not shown | LIKELY | Charbonnet and Price each logged "two full practices and one limited session" that week. The backfield had "been led by Emanuel Wilson and George Holani"; Wilson had 403 yards and 3 rushing TDs. Kickoff is 8:15 PM ET. | status / role |
+| S58 | https://www.seahawks.com/news/zach-charbonnet-is-back-other-seahawks-injury-updates-ahead-of-monday-night-s-game-vs-chicago | Oct 31, 03:20 PM | NO if PT (6:20 PM ET); YES if ET. UNVERIFIED. | Macdonald: "We have a plan for Zach." Price would be activated on Monday if the team makes the move. | status |
+| S59 | https://www.nytimes.com/athletic/7742247/2026/10/31/zach-charbonnet-jadarian-price-seahawks | Oct 31, 6:06 PM EDT | **NO (after cutoff by 6 minutes)** | Both backs had no designations after Saturday's practice, and both practiced in full. | status |
+| S60 | https://www.seahawks.com/news/fantasy-football-week-8-guide-top-starts-and-waiver-wire-rankings | Oct 27, 02:16 PM | YES | Team site, Oct 27: Wilson "will remain worthy of fantasy starting consideration when he is asked to carry the ball often". The site expects Charbonnet's return. No hint of a zero role. | role |
+| S61 | https://legionreport.com/seahawks-snap-counts | page dated 2026-10-11, updated weekly | Weeks 1–4: YES | Wilson's offensive snaps were 3 (6%) in Week 1, 29 (41%) in Week 2, 24 (36%) in Week 3 and 36 (60%) in Week 4. Holani's were 23, 18, 24 and 22. | priors / opportunity |
+| S62 | https://www.seahawks.com/team/players-roster/emanuel-wilson/logs | game log | YES (games before Week 8) | Wilson's carries by week: 2, 21, 9, 21, 20, 14 and 24 in Weeks 1–7, totalling 111. | priors / opportunity |
+| S63 | https://covertheslate.com/nfl-usage-tracker/seattle-seahawks/ | Week 7 usage | YES | In Week 7 Wilson had 24 of the team's 41 carries (58.5% carry share) and 33 snaps (48%). Holani had 5 carries and 25 snaps; Velus Jones had 5 carries and 9 snaps. | priors / opportunity |
+
+### Seahawks practice reports and statuses
+
+For a Monday game, practice reports run Thu–Sat and the final status report is filed on Saturday.
+
+| Player | Thu 10/29 | Fri 10/30 | Sat 10/31 status |
+|---|---|---|---|
+| Zach Charbonnet (knee) | Full | Limited | No designation (S51, S54, S57) |
+| Jadarian Price (chest, on IR) | Limited | Full | No designation, still on IR (S51, S52) |
+| Velus Jones Jr. (hamstring) | DNP | DNP | **Out** |
+| Emanuel Wilson | not listed | not listed | none |
+| George Holani | not listed | not listed | none |
+
+Charbonnet's Saturday practice participation is UNVERIFIED. S57's "two full + one limited" implies he was full on Saturday, and S59 says both backs practiced in full, but S59 was published after the cutoff.
+
+Other Saturday statuses (S51):
+- **Out:** Cross, Shaheed, Velus Jones Jr.
+- **Doubtful:** Nwosu.
+- **Questionable:** Bradford, Lock, O'Connell, Pili.
+- **Bears Out:** Monangai.
+
+### Charbonnet's PUP timeline
+
+| Date | Event | Source |
+|---|---|---|
+| About late Sep 2026 (exact date UNVERIFIED) | Designated to return from reserve/PUP, opening his practice window | Rotoworld item marked "1mo" in S55's feed |
+| Thu Oct 22 | Activated from PUP | S53 |
+| Week 7 (Oct 25) | Ruled out; Wilson starts | S53 |
+
+### Point-in-time read
+
+Two facts were public before the cutoff:
+- Both of Wilson's competitors were cleared with no designation. Charbonnet was confirmed to play, from the Saturday report and S54.
+- Price was likely to be activated on Monday.
+
+No source before the cutoff predicted that Wilson would get zero offensive snaps. The strongest pre-cutoff warnings were "shaky FLEX" (S54), "significant influx of competition" (S53) and "difficult to see any… reliable" (S52). Price's activation was reported only on Monday, after the cutoff.
+
+### Fixture
+
+```json
+{
+  "case_id": "wilson_zero_carry_replay_pit",
+  "cutoff_et": "2026-10-31T18:00:00-04:00",
+  "game": {"season": 2026, "week": 8, "kickoff_et": "2026-11-02T20:15:00-05:00", "home": "SEA", "away": "CHI"},
+  "known_by_cutoff": {
+    "wilson": {"designation": null, "on_injury_report": false,
+      "carries_wk1_7": [2, 21, 9, 21, 20, 14, 24],
+      "off_snaps_wk1_7": [3, 29, 24, 36, 37, 27, 33],
+      "off_snap_pct_wk1_7": [0.06, 0.41, 0.36, 0.60, 0.59, 0.32, 0.48],
+      "wk7_carry_share": 0.585,
+      "sources": ["S61", "S62", "S63", "S38"]},
+    "charbonnet": {"pup_designated_to_return": "UNVERIFIED (~late Sep 2026)", "activated_from_pup": "2026-10-22",
+      "practice": {"thu": "full", "fri": "limited", "sat": "UNVERIFIED (implied full)"},
+      "sat_status": null, "coach_confirmed_will_play": true,
+      "public_ts": "2026-10-31 (time LIKELY before cutoff; seahawks.com tz UNVERIFIED)",
+      "sources": ["S51", "S53", "S54", "S56", "S57"]},
+    "price": {"ir_designated_to_return": "2026-10-29",
+      "practice": {"thu": "limited", "fri": "full", "sat": "UNVERIFIED"},
+      "sat_status": null, "still_on_ir_at_cutoff": true, "activation_expected": "Monday, not confirmed",
+      "sources": ["S51", "S52", "S55", "S56"]},
+    "holani": {"designation": null, "role": "passing-down / committee", "sources": ["S51", "S57"]},
+    "velus_jones_jr": {"sat_status": "Out", "injury": "hamstring", "sources": ["S51"]},
+    "sat_report_filed": "2026-10-31 afternoon; seahawks.com update 02:11 PM (tz UNVERIFIED)",
+    "role_reduction_hints": ["S53 influx of competition", "S54 shaky FLEX", "S52 not reliable"],
+    "explicit_zero_role_prediction": false
+  },
+  "after_cutoff_exclude": ["S58 (if PT)", "S59 6:06pm EDT", "Price activated Mon 2026-11-02", "inactives 6:45pm ET Mon (S33/S34)"],
+  "outcome": {"carries": 0, "off_snaps": 0, "st_snaps": 7}
+}
+```
