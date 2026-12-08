@@ -116,7 +116,7 @@ class FairLine:
     disagreement_flag: bool
 
 
-def anchor_fair(pairs: Iterable[BookPair], method: str = "power") -> FairLine | None:
+def anchor_fair(pairs: Iterable[BookPair], method: str = "shin") -> FairLine | None:
     """Prefer a sharp book (Pinnacle first); else median no-vig across books.
 
     Returns None when no book shows both sides: a one-sided price has no
