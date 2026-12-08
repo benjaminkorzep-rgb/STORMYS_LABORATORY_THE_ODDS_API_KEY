@@ -93,6 +93,19 @@ def cmd_quota() -> int:
     return 0
 
 
+def cmd_market(out: str | None = None) -> int:
+    from propintel.backtest.pinnacle import load_rows, market_baseline
+
+    b = market_baseline(load_rows())
+    a = b["all"]
+    print(f"Pinnacle NBA close (n={a['n']}): mean fair over {a['mean_fair_over']:.3f}, over rate {a['over_rate']:.3f}, "
+          f"ECE {b['ece'] * 100:.2f} pp; Shin vs publisher MAE {b['devig_vs_publisher']['shin_mae'] * 100:.2f} pp")
+    if out:
+        Path(out).write_text(json.dumps(b, indent=1, default=str))
+        print(f"wrote {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="propintel")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -102,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("start")
     r.add_argument("end")
     sub.add_parser("quota")
+    sub.add_parser("market").add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "plots":
         return cmd_plots(a.out)
@@ -109,6 +123,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_wilson()
     if a.cmd == "replay":
         return cmd_replay(a.start, a.end)
+    if a.cmd == "market":
+        return cmd_market(a.out)
     return cmd_quota()
 
 
