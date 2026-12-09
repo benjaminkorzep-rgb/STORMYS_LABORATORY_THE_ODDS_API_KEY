@@ -45,7 +45,13 @@ const isNum = x => typeof x === 'number' && isFinite(x);
 const r3 = x => (isNum(x) ? Math.round(x * 1000) / 1000 : null);
 
 /** Rows usable for OREB/DREB: the fixture often reports oreb=dreb=0 while reb>0 (89% of rows on 2026-12-07). */
-export const orebDrebValid = r => isNum(r.oreb) && isNum(r.dreb) && r.oreb + r.dreb === (r.reb || 0);
+// A row informs the OREB/DREB split only if reb > 0 and oreb + dreb === reb (reb=0 rows carry no split information,
+// and keeping them while the reb>0 rows are dropped would bias the split toward zero).
+export const orebDrebValid = r => isNum(r.oreb) && isNum(r.dreb) && (r.reb || 0) > 0 && r.oreb + r.dreb === r.reb;
+/** League OREB share of rebounds: DARKO 2025-26 OREB/100 ÷ REB/100 = 2.3 / 8.8 (stabilization page). */
+export const LEAGUE_OREB_SHARE = 2.3 / 8.8;
+/** Padding for a player's OREB share, in rebounds. UNVERIFIED prior: settle by rolling OOS once OREB/DREB data is complete. */
+export const PAD_OREB_SHARE_REB = 40;
 
 /** Position letter → G/F/C group. */
 export function posGroup(pos) {
@@ -273,17 +279,26 @@ export function playerRatesV2(player, ctx, { team, opp, halfLives = HALF_LIFE_V2
   };
   const out = {};
   for (const st of STATS) {
-    if (st === '3PM') continue;
-    out[st] = one(st, st === 'OREB' || st === 'DREB' ? orebDrebValid : undefined);
+    if (st === '3PM' || st === 'OREB' || st === 'DREB') continue;
+    out[st] = one(st);
   }
-  // OREB/DREB fallback when the player has no valid split rows: split the REB rate by the prior's OREB share.
-  for (const st of ['OREB', 'DREB']) {
-    if (out[st].minutes > 0 || !isNum(out.REB.rate)) continue;
+  // OREB/DREB = REB rate × OREB share. The share is padded toward the role/position prior share and estimated only from
+  // rows that pass orebDrebValid (on the 2026-12-07 fixture most rows report oreb=dreb=0 while reb>0).
+  if (isNum(out.REB.rate)) {
     const pO = priorFor(ctx, player.pos, role, 'OREB'), pD = priorFor(ctx, player.pos, role, 'DREB');
-    if (!pO || !pD) continue;
-    const share = (st === 'OREB' ? pO.mu : pD.mu) / (pO.mu + pD.mu);
-    out[st] = { ...out[st], neutral: out.REB.neutral * share, rate: out.REB.rate * share, se: out.REB.se * share, derived: 'REB × prior share (no valid OREB/DREB rows)' };
-  }
+    const s0 = pO && pD && pO.mu + pD.mu > 0 ? pO.mu / (pO.mu + pD.mu) : LEAGUE_OREB_SHARE;
+    const kd = isFinite(halfLives.OREB) ? Math.pow(0.5, 1 / halfLives.OREB) : 1;
+    let o = 0, t = 0, t2 = 0;
+    rows.forEach((r, i) => { if (!orebDrebValid(r)) return; const w = kd ** i; o += w * r.oreb; t += w * r.reb; t2 += (w * r.reb) ** 2; });
+    const share = (o + PAD_OREB_SHARE_REB * s0) / (t + PAD_OREB_SHARE_REB);
+    const nEff = t2 > 0 ? t * t / t2 : 0;
+    const varS = share * (1 - share) / (nEff + PAD_OREB_SHARE_REB);
+    for (const [st, sh] of [['OREB', share], ['DREB', 1 - share]]) {
+      out[st] = { neutral: out.REB.neutral * sh, rate: out.REB.rate * sh, se: Math.sqrt(sh * sh * out.REB.se ** 2 + out.REB.rate ** 2 * varS), prior: out.REB.prior * (st === 'OREB' ? s0 : 1 - s0),
+        priorCell: out.REB.priorCell, shrink: PAD_OREB_SHARE_REB / (t + PAD_OREB_SHARE_REB), effMinutes: out.REB.effMinutes, minutes: out.REB.minutes, halfLife: { REB: halfLives.REB, share: halfLives.OREB },
+        components: { orebShare: share, orebSharePrior: s0, validSplitRebounds: t }, derived: t > 0 ? null : 'REB × prior OREB share (no valid split rows)' };
+    }
+  } else { out.OREB = { rate: null, reason: 'no REB rate' }; out.DREB = { rate: null, reason: 'no REB rate' }; }
   // 3PM = 3PA rate × 3P% (3P% padded 263 attempts toward the prior's 3P%, DARKO).
   const a = one('3PA');
   const k3 = isFinite(halfLives['3P%']) ? Math.pow(0.5, 1 / halfLives['3P%']) : 1;
