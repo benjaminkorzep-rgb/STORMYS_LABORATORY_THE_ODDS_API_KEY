@@ -119,6 +119,9 @@ export const REF_TABLE = [
   ['Zach Zarba', 77, -0.13, -0.42, -0.72],
 ];
 
+// Known spelling differences between NBA.com/ESPN and Basketball-Reference (normalised name -> table name).
+export const NAME_ALIASES = { 'chelisa painter': 'cp painter' };
+
 const STATS = ['total', 'fta', 'homeMargin'];
 const COL = { total: 2, fta: 3, homeMargin: 4 };
 
@@ -182,7 +185,8 @@ export function crewRefereeEffects(officials, opts = {}) {
   const idx = indexTable(table);
   const crew = [], unmatched = [];
   for (const n of names) {
-    const r = idx.get(normName(n));
+    const k = normName(n);
+    const r = idx.get(k) || idx.get(NAME_ALIASES[k]);
     if (!r) { unmatched.push(n); continue; }
     const row = { name: n, tableName: r.name, games: r.g, raw: {}, shrunk: {}, weight: {} };
     for (const s of STATS) { const z = shrink(r[s], r.g, tau2[s], sigma[s]); row.raw[s] = r[s]; row.shrunk[s] = +z.value.toFixed(3); row.weight[s] = +z.weight.toFixed(3); row._pv = { ...(row._pv || {}), [s]: z.postVar }; }
