@@ -47,10 +47,10 @@ const dayIndex = (d) => {
  * @returns {{fga:number,fgm:number,fta:number,ftm:number,oreb:number,dreb:number,tov:number,min:number,pts:number,n:number}}
  */
 export function sumBox(lines) {
-  const b = { fga: 0, fgm: 0, fta: 0, ftm: 0, oreb: 0, dreb: 0, tov: 0, min: 0, pts: 0, n: 0 };
+  const b = { fga: 0, fgm: 0, fta: 0, ftm: 0, oreb: 0, dreb: 0, reb: 0, tov: 0, min: 0, pts: 0, n: 0 };
   for (const l of lines || []) {
     if (!l) continue;
-    for (const k of ['fga', 'fgm', 'fta', 'ftm', 'oreb', 'dreb', 'tov', 'min', 'pts']) b[k] += num(l[k]);
+    for (const k of ['fga', 'fgm', 'fta', 'ftm', 'oreb', 'dreb', 'reb', 'tov', 'min', 'pts']) b[k] += num(l[k]);
     b.n++;
   }
   return b;
@@ -99,8 +99,17 @@ export function estimatePossessions(box, oppBox = null, opts = {}) {
     const a = oliverPossessionsHalf(box, oppBox), b = oliverPossessionsHalf(oppBox, box);
     if (a != null && b != null) oliverPoss = 0.5 * (a + b);
   }
-  if (oppPoss != null) return { poss: 0.5 * (teamPoss + oppPoss), teamPoss, oppPoss, oliverPoss, method: 'two-sided' };
-  return { poss: teamPoss, teamPoss, oppPoss: null, oliverPoss: null, method: 'one-sided' };
+  // Data-quality flag: rebounds recorded but the OREB/DREB split is all zero -> OREB unknown,
+  // estimate is on the "plays" scale (FGA + 0.44·FTA + TOV), biased high by roughly team OREB.
+  const orebMissing = orebSplitMissing(box) || (oppBox ? orebSplitMissing(oppBox) : false);
+  if (orebMissing) oliverPoss = null;
+  if (oppPoss != null) return { poss: 0.5 * (teamPoss + oppPoss), teamPoss, oppPoss, oliverPoss, method: 'two-sided', orebMissing };
+  return { poss: teamPoss, teamPoss, oppPoss: null, oliverPoss: null, method: 'one-sided', orebMissing };
+}
+
+/** True when a box has rebounds but no OREB/DREB split (OREB unknown, not zero). */
+export function orebSplitMissing(box) {
+  return !!box && num(box.oreb) === 0 && num(box.dreb) === 0 && num(box.reb) > 0;
 }
 
 /** Regulation + OT game length in minutes inferred from summed player minutes (~240 per regulation). */
@@ -186,7 +195,7 @@ export function buildPaceGames(daily, opts = {}) {
       poss: est.poss, pace: (48 * est.poss) / gameMin, gameMin, method: est.method,
       teamPoss: est.teamPoss, oppPoss: est.oppPoss, oliverPoss: est.oliverPoss,
       oliverPace: est.oliverPoss != null ? (48 * est.oliverPoss) / gameMin : null,
-      total: prim.pts + prim.oppPts,
+      total: prim.pts + prim.oppPts, orebMissing: !!est.orebMissing,
     });
   }
   games.sort((a, b) => a.day - b.day || (a.key < b.key ? -1 : 1));
@@ -370,6 +379,7 @@ export function paceMatchup(daily, game, opts = {}) {
     homeAdjPace: p.components.homeAdjPace, awayAdjPace: p.components.awayAdjPace,
     homeRest, awayRest, b2bEffectPerTeam: ratings.b2b,
     sample: { games: ratings.nGames, homeGames: p.components.homeGames, awayGames: p.components.awayGames, unknownTeams: p.components.unknownTeams },
+    scale: games.some((g) => g.orebMissing) ? 'plays (OREB missing in source; biased high by ~team OREB)' : 'possessions',
     version: PACE_V2_VERSION, label: 'unbacktested',
   };
 }
