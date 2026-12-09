@@ -211,7 +211,7 @@ export function expectedMinuteShift({ role, teamMarginMean, sd = null, curves = 
   if (!role) return { ok: false, reason: 'no role (too few games)' };
   if (teamMarginMean == null || !isFinite(teamMarginMean)) return { ok: false, reason: 'no margin mean' };
   const c = curves && curves.roles && curves.roles[role];
-  const useFit = c && c.ok !== false && c.a != null;
+  const useFit = curves !== PRIOR_CURVES && c && c.ok !== false && c.a != null && curves.knot != null;
   const cc = useFit ? c : PRIOR_CURVES.roles[role];
   if (!cc) return { ok: false, reason: `unknown role ${role}` };
   const k = useFit ? curves.knot : PRIOR_CURVES.knot, s = sd != null && sd > 0 ? sd : DEFAULT_MARGIN_SD;
