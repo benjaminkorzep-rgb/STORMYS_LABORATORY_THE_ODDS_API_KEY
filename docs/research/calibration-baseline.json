@@ -1,0 +1,1194 @@
+{
+ "ok": true,
+ "module": "calibration",
+ "label": "UNBACKTESTED engine; this file evaluates only a simple season-MOV + HCA baseline, not engine v1",
+ "data": {
+  "source": "tests/fixtures/live/daily.json",
+  "asOf": "2026-12-07",
+  "season": 2027,
+  "trackedTeams": [
+   "IND",
+   "MIA",
+   "TOR",
+   "CHA",
+   "CHI",
+   "BKN",
+   "NO",
+   "GS",
+   "ATL",
+   "BOS",
+   "MEM",
+   "SA"
+  ],
+  "uniqueGames": 216,
+  "scheduleConflicts": 0,
+  "gamesBothTracked": 47,
+  "firstDate": "2026-10-20",
+  "lastDate": "2026-12-06",
+  "forecastable": 154,
+  "skippedColdStart": 62,
+  "observedHomeWinRate": 0.50463,
+  "observedMeanHomeMargin": 1.023148,
+  "caveat": "Only 12 teams have schedules; ratings of the other 18 teams come only from games vs these 12 (selection bias, small n)."
+ },
+ "model": {
+  "description": "P(home win)=Φ(μ/σ), μ=HCA+rating_home−rating_away, rating=Σ(margin−HCA·side)/(n+k), σ from prior blended with past residuals; strictly rolling by date",
+  "params": {
+   "hca": 2,
+   "sigmaPrior": 13.69,
+   "sigmaPriorGames": 20,
+   "shrinkGames": 0,
+   "minGames": 3
+  },
+  "shrunkVariantShrinkGames": 5,
+  "recalibrationMinTrain": 40
+ },
+ "binary": {
+  "raw": {
+   "n": 154,
+   "dropped": 0,
+   "baseRate": 0.519481,
+   "logLoss": 0.67106,
+   "brier": 0.232565,
+   "brierSkillVsClimatology": 0.068324,
+   "logLossSkillVsClimatology": 0.030803,
+   "accuracy": 0.636364,
+   "meanForecast": 0.521518,
+   "decomposition": {
+    "brier": 0.232565,
+    "reliability": 0.010908,
+    "resolution": 0.027864,
+    "uncertainty": 0.249621,
+    "withinBinVariance": 0.000685,
+    "withinBinCovariance": 0.000785,
+    "identityError": 0,
+    "baseRate": 0.519481,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.072656,
+    "mce": 0.31674,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 5,
+     "meanForecast": 0.05249,
+     "observed": 0.2,
+     "wilson": {
+      "lo": 0.036224,
+      "hi": 0.624465
+     },
+     "gap": -0.14751,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 11,
+     "meanForecast": 0.14886,
+     "observed": 0.272727,
+     "wilson": {
+      "lo": 0.097461,
+      "hi": 0.565645
+     },
+     "gap": -0.123868,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 13,
+     "meanForecast": 0.240041,
+     "observed": 0.230769,
+     "wilson": {
+      "lo": 0.081795,
+      "hi": 0.502564
+     },
+     "gap": 0.009272,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 25,
+     "meanForecast": 0.3465,
+     "observed": 0.48,
+     "wilson": {
+      "lo": 0.300313,
+      "hi": 0.665015
+     },
+     "gap": -0.1335,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 16,
+     "meanForecast": 0.449757,
+     "observed": 0.4375,
+     "wilson": {
+      "lo": 0.230987,
+      "hi": 0.668214
+     },
+     "gap": 0.012257,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 19,
+     "meanForecast": 0.539071,
+     "observed": 0.526316,
+     "wilson": {
+      "lo": 0.317078,
+      "hi": 0.726702
+     },
+     "gap": 0.012755,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 23,
+     "meanForecast": 0.648612,
+     "observed": 0.608696,
+     "wilson": {
+      "lo": 0.407855,
+      "hi": 0.778424
+     },
+     "gap": 0.039916,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 21,
+     "meanForecast": 0.745559,
+     "observed": 0.714286,
+     "wilson": {
+      "lo": 0.500436,
+      "hi": 0.861861
+     },
+     "gap": 0.031273,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 13,
+     "meanForecast": 0.852592,
+     "observed": 0.769231,
+     "wilson": {
+      "lo": 0.497436,
+      "hi": 0.918205
+     },
+     "gap": 0.083361,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.9,
+     "hi": 1,
+     "n": 8,
+     "meanForecast": 0.94174,
+     "observed": 0.625,
+     "wilson": {
+      "lo": 0.305742,
+      "hi": 0.863156
+     },
+     "gap": 0.31674,
+     "insideWilson": false
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "rawQuantileBins": {
+   "calibration": {
+    "ece": 0.071016,
+    "mce": 0.107163,
+    "n": 154,
+    "nBins": 5,
+    "strategy": "quantile"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.300901,
+     "n": 30,
+     "meanForecast": 0.177363,
+     "observed": 0.266667,
+     "wilson": {
+      "lo": 0.141827,
+      "hi": 0.44448
+     },
+     "gap": -0.089304,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.300901,
+     "hi": 0.441295,
+     "n": 31,
+     "meanForecast": 0.366702,
+     "observed": 0.451613,
+     "wilson": {
+      "lo": 0.291617,
+      "hi": 0.622278
+     },
+     "gap": -0.084911,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.441295,
+     "hi": 0.620227,
+     "n": 31,
+     "meanForecast": 0.524774,
+     "observed": 0.483871,
+     "wilson": {
+      "lo": 0.319703,
+      "hi": 0.651596
+     },
+     "gap": 0.040903,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.620227,
+     "hi": 0.742507,
+     "n": 31,
+     "meanForecast": 0.678552,
+     "observed": 0.645161,
+     "wilson": {
+      "lo": 0.46948,
+      "hi": 0.788833
+     },
+     "gap": 0.033391,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.742507,
+     "hi": 1,
+     "n": 31,
+     "meanForecast": 0.849098,
+     "observed": 0.741935,
+     "wilson": {
+      "lo": 0.567539,
+      "hi": 0.862983
+     },
+     "gap": 0.107163,
+     "insideWilson": true
+    }
+   ]
+  },
+  "shrunk": {
+   "n": 154,
+   "dropped": 0,
+   "baseRate": 0.519481,
+   "logLoss": 0.645559,
+   "brier": 0.226391,
+   "brierSkillVsClimatology": 0.093058,
+   "logLossSkillVsClimatology": 0.067634,
+   "accuracy": 0.623377,
+   "meanForecast": 0.536153,
+   "decomposition": {
+    "brier": 0.226391,
+    "reliability": 0.007829,
+    "resolution": 0.029273,
+    "uncertainty": 0.249621,
+    "withinBinVariance": 0.000767,
+    "withinBinCovariance": 0.002552,
+    "identityError": 0,
+    "baseRate": 0.519481,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.068907,
+    "mce": 0.23275,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 5,
+     "meanForecast": 0.167051,
+     "observed": 0.2,
+     "wilson": {
+      "lo": 0.036224,
+      "hi": 0.624465
+     },
+     "gap": -0.032949,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 10,
+     "meanForecast": 0.258725,
+     "observed": 0.3,
+     "wilson": {
+      "lo": 0.107791,
+      "hi": 0.603222
+     },
+     "gap": -0.041275,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 20,
+     "meanForecast": 0.345325,
+     "observed": 0.3,
+     "wilson": {
+      "lo": 0.145477,
+      "hi": 0.518973
+     },
+     "gap": 0.045325,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 35,
+     "meanForecast": 0.455477,
+     "observed": 0.485714,
+     "wilson": {
+      "lo": 0.329942,
+      "hi": 0.644312
+     },
+     "gap": -0.030237,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 19,
+     "meanForecast": 0.536114,
+     "observed": 0.526316,
+     "wilson": {
+      "lo": 0.317078,
+      "hi": 0.726702
+     },
+     "gap": 0.009798,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 34,
+     "meanForecast": 0.652043,
+     "observed": 0.558824,
+     "wilson": {
+      "lo": 0.394539,
+      "hi": 0.711165
+     },
+     "gap": 0.093219,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 21,
+     "meanForecast": 0.743514,
+     "observed": 0.857143,
+     "wilson": {
+      "lo": 0.653639,
+      "hi": 0.95019
+     },
+     "gap": -0.113629,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 10,
+     "meanForecast": 0.83275,
+     "observed": 0.6,
+     "wilson": {
+      "lo": 0.312674,
+      "hi": 0.83182
+     },
+     "gap": 0.23275,
+     "insideWilson": false
+    },
+    {
+     "lo": 0.9,
+     "hi": 1,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "climatologyOOS": {
+   "n": 154,
+   "dropped": 0,
+   "baseRate": 0.519481,
+   "logLoss": 0.699071,
+   "brier": 0.25295,
+   "brierSkillVsClimatology": -0.013339,
+   "logLossSkillVsClimatology": -0.009652,
+   "accuracy": 0.37013,
+   "meanForecast": 0.496883,
+   "decomposition": {
+    "brier": 0.25295,
+    "reliability": 0.003487,
+    "resolution": 0.001808,
+    "uncertainty": 0.249621,
+    "withinBinVariance": 0.000179,
+    "withinBinCovariance": -0.001472,
+    "identityError": 0,
+    "baseRate": 0.519481,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.050366,
+    "mce": 0.086433,
+    "n": 154,
+    "nBins": 10,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 65,
+     "meanForecast": 0.482797,
+     "observed": 0.569231,
+     "wilson": {
+      "lo": 0.44833,
+      "hi": 0.682405
+     },
+     "gap": -0.086433,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 89,
+     "meanForecast": 0.50717,
+     "observed": 0.483146,
+     "wilson": {
+      "lo": 0.382193,
+      "hi": 0.585494
+     },
+     "gap": 0.024024,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    },
+    {
+     "lo": 0.9,
+     "hi": 1,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "bothTrackedSubset": {
+   "n": 39,
+   "dropped": 0,
+   "baseRate": 0.564103,
+   "logLoss": 0.732003,
+   "brier": 0.256223,
+   "brierSkillVsClimatology": -0.042018,
+   "logLossSkillVsClimatology": -0.068764,
+   "accuracy": 0.589744,
+   "meanForecast": 0.589383,
+   "decomposition": {
+    "brier": 0.256223,
+    "reliability": 0.039148,
+    "resolution": 0.018022,
+    "uncertainty": 0.245891,
+    "withinBinVariance": 0.002619,
+    "withinBinCovariance": 0.013414,
+    "identityError": 0,
+    "baseRate": 0.564103,
+    "n": 39,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.160407,
+    "mce": 0.358319,
+    "n": 39,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.2,
+     "n": 4,
+     "meanForecast": 0.128737,
+     "observed": 0.25,
+     "wilson": {
+      "lo": 0.045587,
+      "hi": 0.699358
+     },
+     "gap": -0.121263,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 6,
+     "meanForecast": 0.308348,
+     "observed": 0.666667,
+     "wilson": {
+      "lo": 0.299993,
+      "hi": 0.903229
+     },
+     "gap": -0.358319,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 7,
+     "meanForecast": 0.502245,
+     "observed": 0.428571,
+     "wilson": {
+      "lo": 0.15822,
+      "hi": 0.749542
+     },
+     "gap": 0.073673,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 14,
+     "meanForecast": 0.70818,
+     "observed": 0.642857,
+     "wilson": {
+      "lo": 0.387644,
+      "hi": 0.836553
+     },
+     "gap": 0.065323,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.8,
+     "hi": 1,
+     "n": 8,
+     "meanForecast": 0.898835,
+     "observed": 0.625,
+     "wilson": {
+      "lo": 0.305742,
+      "hi": 0.863156
+     },
+     "gap": 0.273835,
+     "insideWilson": false
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  }
+ },
+ "recalibration": {
+  "nScored": 111,
+  "note": "scored only on games after ≥minTrain earlier forecasts existed; maps refit each date on earlier forecasts only",
+  "rawOnSameGames": {
+   "n": 111,
+   "dropped": 0,
+   "baseRate": 0.513514,
+   "logLoss": 0.715981,
+   "brier": 0.252216,
+   "brierSkillVsClimatology": -0.0096,
+   "logLossSkillVsClimatology": -0.033487,
+   "accuracy": 0.603604,
+   "meanForecast": 0.511778,
+   "decomposition": {
+    "brier": 0.252216,
+    "reliability": 0.015679,
+    "resolution": 0.011504,
+    "uncertainty": 0.249817,
+    "withinBinVariance": 0.002756,
+    "withinBinCovariance": 0.004533,
+    "identityError": 0,
+    "baseRate": 0.513514,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.096947,
+    "mce": 0.324403,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.2,
+     "n": 9,
+     "meanForecast": 0.120041,
+     "observed": 0.444444,
+     "wilson": {
+      "lo": 0.188779,
+      "hi": 0.733349
+     },
+     "gap": -0.324403,
+     "insideWilson": false
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 28,
+     "meanForecast": 0.300836,
+     "observed": 0.357143,
+     "wilson": {
+      "lo": 0.207058,
+      "hi": 0.541697
+     },
+     "gap": -0.056307,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 30,
+     "meanForecast": 0.500645,
+     "observed": 0.533333,
+     "wilson": {
+      "lo": 0.361423,
+      "hi": 0.697676
+     },
+     "gap": -0.032688,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 34,
+     "meanForecast": 0.692441,
+     "observed": 0.588235,
+     "wilson": {
+      "lo": 0.422216,
+      "hi": 0.73634
+     },
+     "gap": 0.104206,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.8,
+     "hi": 1,
+     "n": 10,
+     "meanForecast": 0.874127,
+     "observed": 0.7,
+     "wilson": {
+      "lo": 0.396778,
+      "hi": 0.892209
+     },
+     "gap": 0.174127,
+     "insideWilson": true
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "platt": {
+   "n": 111,
+   "dropped": 0,
+   "baseRate": 0.513514,
+   "logLoss": 0.688124,
+   "brier": 0.245276,
+   "brierSkillVsClimatology": 0.01818,
+   "logLossSkillVsClimatology": 0.006724,
+   "accuracy": 0.567568,
+   "meanForecast": 0.515007,
+   "decomposition": {
+    "brier": 0.245276,
+    "reliability": 0.016324,
+    "resolution": 0.020453,
+    "uncertainty": 0.249817,
+    "withinBinVariance": 0.003039,
+    "withinBinCovariance": 0.003452,
+    "identityError": 0,
+    "baseRate": 0.513514,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.049687,
+    "mce": 0.847482,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.2,
+     "n": 2,
+     "meanForecast": 0.125319,
+     "observed": 0.5,
+     "wilson": {
+      "lo": 0.094531,
+      "hi": 0.905469
+     },
+     "gap": -0.374681,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 22,
+     "meanForecast": 0.32376,
+     "observed": 0.363636,
+     "wilson": {
+      "lo": 0.197332,
+      "hi": 0.570483
+     },
+     "gap": -0.039876,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 54,
+     "meanForecast": 0.502696,
+     "observed": 0.481481,
+     "wilson": {
+      "lo": 0.35394,
+      "hi": 0.611483
+     },
+     "gap": 0.021214,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 31,
+     "meanForecast": 0.675868,
+     "observed": 0.709677,
+     "wilson": {
+      "lo": 0.534077,
+      "hi": 0.839042
+     },
+     "gap": -0.03381,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.8,
+     "hi": 1,
+     "n": 2,
+     "meanForecast": 0.847482,
+     "observed": 0,
+     "wilson": {
+      "lo": 0,
+      "hi": 0.65762
+     },
+     "gap": 0.847482,
+     "insideWilson": false
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "isotonic": {
+   "n": 111,
+   "dropped": 0,
+   "baseRate": 0.513514,
+   "logLoss": 0.915783,
+   "brier": 0.276844,
+   "brierSkillVsClimatology": -0.108185,
+   "logLossSkillVsClimatology": -0.321892,
+   "accuracy": 0.531532,
+   "meanForecast": 0.514874,
+   "decomposition": {
+    "brier": 0.276844,
+    "reliability": 0.031514,
+    "resolution": 0.00429,
+    "uncertainty": 0.249817,
+    "withinBinVariance": 0.002808,
+    "withinBinCovariance": 0.003005,
+    "identityError": 0,
+    "baseRate": 0.513514,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "calibration": {
+    "ece": 0.120638,
+    "mce": 0.568645,
+    "n": 111,
+    "nBins": 5,
+    "strategy": "uniform"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.2,
+     "n": 7,
+     "meanForecast": 0.002783,
+     "observed": 0.571429,
+     "wilson": {
+      "lo": 0.250458,
+      "hi": 0.84178
+     },
+     "gap": -0.568645,
+     "insideWilson": false
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 22,
+     "meanForecast": 0.311587,
+     "observed": 0.409091,
+     "wilson": {
+      "lo": 0.232558,
+      "hi": 0.612652
+     },
+     "gap": -0.097504,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 37,
+     "meanForecast": 0.473128,
+     "observed": 0.486486,
+     "wilson": {
+      "lo": 0.334464,
+      "hi": 0.641051
+     },
+     "gap": -0.013359,
+     "insideWilson": true
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 45,
+     "meanForecast": 0.728242,
+     "observed": 0.577778,
+     "wilson": {
+      "lo": 0.433008,
+      "hi": 0.710313
+     },
+     "gap": 0.150464,
+     "insideWilson": false
+    },
+    {
+     "lo": 0.8,
+     "hi": 1,
+     "n": 0,
+     "meanForecast": null,
+     "observed": null,
+     "wilson": null,
+     "gap": null,
+     "insideWilson": null
+    }
+   ],
+   "note": "climatology reference uses the in-sample base rate (an oracle); the out-of-sample climatology forecaster is reported separately where available"
+  },
+  "finalPlattFit": {
+   "a": 0.51689,
+   "b": 0.026782,
+   "n": 154,
+   "iterations": 4,
+   "converged": true,
+   "input": "prob"
+  }
+ },
+ "margin": {
+  "n": 154,
+  "meanResidual": 0.572109,
+  "sdResidual": 15.684487,
+  "rmse": 15.643945,
+  "mae": 12.19563,
+  "meanSigmaUsed": 15.990738,
+  "crpsNormalMean": 8.813115,
+  "crpsEmpiricalMean": 8.637204,
+  "crpsNormalMeanOnEmpiricalSubset": 8.670809,
+  "nEmpirical": 129,
+  "pit": {
+   "counts": [
+    13,
+    15,
+    14,
+    11,
+    24,
+    15,
+    18,
+    14,
+    13,
+    17
+   ],
+   "density": [
+    0.844156,
+    0.974026,
+    0.909091,
+    0.714286,
+    1.558442,
+    0.974026,
+    1.168831,
+    0.909091,
+    0.844156,
+    1.103896
+   ],
+   "n": 154,
+   "chiSq": 7.688312,
+   "df": 9,
+   "pValue": 0.565836,
+   "mean": 0.508415,
+   "variance": 0.079271
+  },
+  "coverage": {
+   "n": 154,
+   "levels": [
+    {
+     "nominal": 0.5,
+     "covered": 78,
+     "empirical": 0.506494,
+     "wilson": {
+      "lo": 0.42834,
+      "hi": 0.584331
+     },
+     "meanWidth": 21.571177,
+     "intervalScore": 39.926236
+    },
+    {
+     "nominal": 0.8,
+     "covered": 124,
+     "empirical": 0.805195,
+     "wilson": {
+      "lo": 0.735537,
+      "hi": 0.859998
+     },
+     "meanWidth": 40.985913,
+     "intervalScore": 56.880957
+    },
+    {
+     "nominal": 0.9,
+     "covered": 138,
+     "empirical": 0.896104,
+     "wilson": {
+      "lo": 0.837896,
+      "hi": 0.935031
+     },
+     "meanWidth": 52.604848,
+     "intervalScore": 67.268514
+    },
+    {
+     "nominal": 0.95,
+     "covered": 145,
+     "empirical": 0.941558,
+     "wilson": {
+      "lo": 0.892672,
+      "hi": 0.968952
+     },
+     "meanWidth": 62.682542,
+     "intervalScore": 74.76895
+    }
+   ]
+  }
+ },
+ "dieboldMariano": {
+  "convention": "A vs B; meanDiff = mean(loss_A − loss_B); negative ⇒ A better; HLN-corrected, t(n−1), h=1",
+  "rawVsShrunk": {
+   "brier": {
+    "stat": 1.100389,
+    "pValue": 0.272891,
+    "meanDiff": 0.006174,
+    "n": 154,
+    "better": "B",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   },
+   "logLoss": {
+    "stat": 1.377003,
+    "pValue": 0.170523,
+    "meanDiff": 0.025501,
+    "n": 154,
+    "better": "B",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   }
+  },
+  "rawVsClimatologyOOS": {
+   "brier": {
+    "stat": -1.146814,
+    "pValue": 0.253249,
+    "meanDiff": -0.020385,
+    "n": 154,
+    "better": "A",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   },
+   "logLoss": {
+    "stat": -0.612368,
+    "pValue": 0.541203,
+    "meanDiff": -0.028011,
+    "n": 154,
+    "better": "A",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   }
+  },
+  "plattVsRaw": {
+   "brier": {
+    "stat": -0.989547,
+    "pValue": 0.324567,
+    "meanDiff": -0.00694,
+    "n": 111,
+    "better": "A",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   },
+   "logLoss": {
+    "stat": -1.352528,
+    "pValue": 0.17898,
+    "meanDiff": -0.027857,
+    "n": 111,
+    "better": "A",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   }
+  },
+  "isotonicVsRaw": {
+   "brier": {
+    "stat": 2.918988,
+    "pValue": 0.00426,
+    "meanDiff": 0.024628,
+    "n": 111,
+    "better": "B",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   },
+   "logLoss": {
+    "stat": 2.225421,
+    "pValue": 0.028093,
+    "meanDiff": 0.199802,
+    "n": 111,
+    "better": "B",
+    "h": 1,
+    "method": "DM with HLN correction, t(n-1)"
+   }
+  },
+  "crpsNormalVsEmpirical": {
+   "stat": 0.590557,
+   "pValue": 0.555858,
+   "meanDiff": 0.033606,
+   "n": 129,
+   "better": "B",
+   "h": 1,
+   "method": "DM with HLN correction, t(n-1)"
+  }
+ },
+ "references": [
+  "Gneiting & Raftery (2007) JASA 102:359-378",
+  "Gneiting, Balabdaoui & Raftery (2007) JRSS-B 69:243-268",
+  "Murphy (1973) J.Appl.Meteor. 12:595-600",
+  "Stephenson, Coelho & Jolliffe (2008) Wea.Forecasting 23:752-757",
+  "Wilson (1927) JASA 22:209-212",
+  "Gneiting et al. (2005) MWR 133:1098-1118",
+  "Hersbach (2000) Wea.Forecasting 15:559-570",
+  "Ferro (2014) QJRMS 140:1917-1923",
+  "Czado, Gneiting & Held (2009) Biometrics 65:1254-1261",
+  "Platt (1999); Lin, Lin & Weng (2007) Machine Learning 68:267-276",
+  "Zadrozny & Elkan (2002) KDD",
+  "Naeini, Cooper & Hauskrecht (2015) AAAI",
+  "Guo et al. (2017) ICML",
+  "Diebold & Mariano (1995) JBES 13:253-263",
+  "Harvey, Leybourne & Newbold (1997) IJF 13:281-291"
+ ],
+ "generatedBy": "node --input-type=module -e \"runBaselineEvaluation(daily.json)\" (see docs/research/calibration.md)"
+}

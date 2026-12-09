@@ -315,7 +315,8 @@ export function projectTeamMinutes(team, { gameDate = null, statuses = {}, expMa
     const pStatus = STATUS_PRIOR[st] ?? 0.995;
     const hardOut = pStatus <= P.hardOutP;
     const q = !hardOut && pStatus < P.certainP;
-    return { p, id: String(p.id), b, status: st, pStatus, hardOut, q, e: b.pApp * b.mu, capE: b.pApp * b.cap };
+    // pPlayStatus: status prior used for play probability; near-certain statuses count as 1 so the team sum holds.
+    return { p, id: String(p.id), b, status: st, pStatus, pS: hardOut ? 0 : q ? pStatus : 1, hardOut, q, e: b.pApp * b.mu, capE: b.pApp * b.cap };
   });
   const entries = pl.map(x => ({ id: x.id, e: x.e, cap: x.capE, pos: x.p.pos }));
   const hardOuts = new Set(pl.filter(x => x.hardOut).map(x => x.id));
@@ -341,14 +342,14 @@ export function projectTeamMinutes(team, { gameDate = null, statuses = {}, expMa
   let Ltot = 0, Wg = 0;
   for (const x of live) {
     const s = regularShare(muPlay[x.id], P); loss[x.id] = s * eb.mean;
-    const pp = x.pStatus * x.b.pApp; Ltot += pp * loss[x.id];
+    const pp = x.pS * x.b.pApp; Ltot += pp * loss[x.id];
     x.gw = pp * (1 - s) * (x.b.role === 'dnp-cd' ? 0.5 : 1); Wg += x.gw;
   }
-  for (const x of live) { const pp = x.pStatus * x.b.pApp; gain[x.id] = Wg > 0 && pp > 0 ? Ltot * x.gw / Wg / pp : 0; }
+  for (const x of live) { const pp = x.pS * x.b.pApp; gain[x.id] = Wg > 0 && pp > 0 ? Ltot * x.gw / Wg / pp : 0; }
 
   // 4. per-player output
   const players = pl.map(x => {
-    const b = x.b; const pPlay = x.hardOut ? 0 : x.pStatus * b.pApp;
+    const b = x.b; const pPlay = x.hardOut ? 0 : x.pS * b.pApp;
     const preScript = x.hardOut ? 0 : muPlay[x.id];
     let mu = x.hardOut ? 0 : Math.min(b.cap, Math.max(0, preScript - loss[x.id] + gain[x.id]));
     const s = regularShare(preScript, P);

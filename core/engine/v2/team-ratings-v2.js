@@ -22,6 +22,7 @@ export const DEFAULTS = Object.freeze({
   marginSdPrior: 13,       // UNVERIFIED prior: SD of single-game margin (pts) if residuals are too few to estimate.
   paceTau: 2.5,            // UNVERIFIED prior: SD across teams of possession contribution.
   paceSigma: 5,            // UNVERIFIED prior: SD of game possessions around expectation.
+  orebShare: 0.25,         // UNVERIFIED prior: OREB/(total REB) used only when logs carry reb but no oreb/dreb split (true for the live fixture). Settle: league OREB/REB from NBA.com team stats.
   ftaCoef: 0.44,           // Kubatko, Oliver, Pelton & Rosenbaum (2007), JQAS 3(3): poss ≈ FGA − ORB + TOV + 0.44·FTA.
   minMinutesBox: 235,      // a box is "complete" if logged minutes ≥ 235 (regulation = 240) and points reconcile.
 });
@@ -98,6 +99,7 @@ export function reconstructGames(daily, opts = {}) {
   const teams = daily && daily.teams;
   if (!teams || typeof teams !== 'object') return { games: [], diagnostics: diag, reason: 'no teams in daily input' };
   const sides = []; // one per team-game perspective
+  const orebOf = b => (b.oreb + b.dreb > 0 ? b.oreb : o.orebShare * b.reb);
   for (const ab of Object.keys(teams).sort()) {
     const t = teams[ab] || {};
     const sched = new Map(); // key date|opp
@@ -118,8 +120,8 @@ export function reconstructGames(daily, opts = {}) {
         const k = date + '|' + l.oppAbbr;
         if ((l.team && l.team !== ab) || (sched.size && !sched.has(k))) { diag.foreignLogsDropped++; continue; }
         let g = box.get(k);
-        if (!g) box.set(k, g = { date, opp: l.oppAbbr, home: !!l.home, pts: 0, fga: 0, fta: 0, oreb: 0, tov: 0, min: 0, n: 0, teamPts: l.teamPts, oppPts: l.oppPts });
-        g.pts += +l.pts || 0; g.fga += +l.fga || 0; g.fta += +l.fta || 0; g.oreb += +l.oreb || 0; g.tov += +l.tov || 0; g.min += +l.min || 0; g.n++;
+        if (!g) box.set(k, g = { date, opp: l.oppAbbr, home: !!l.home, pts: 0, fga: 0, fta: 0, oreb: 0, dreb: 0, reb: 0, tov: 0, min: 0, n: 0, teamPts: l.teamPts, oppPts: l.oppPts });
+        g.pts += +l.pts || 0; g.fga += +l.fga || 0; g.fta += +l.fta || 0; g.oreb += +l.oreb || 0; g.dreb += +l.dreb || 0; g.reb += +l.reb || 0; g.tov += +l.tov || 0; g.min += +l.min || 0; g.n++;
         if (g.teamPts == null && l.teamPts != null) { g.teamPts = l.teamPts; g.oppPts = l.oppPts; }
       }
     }
@@ -139,7 +141,8 @@ export function reconstructGames(daily, opts = {}) {
       const venue = s && s.venueTeam;
       const neutral = !!venue && venue !== ab && venue !== s.oppAbbr;
       sides.push({ team: ab, opp: k.split('|')[1], date, home: neutral ? null : home, neutral, ptsFor: pf, ptsAgainst: pa, scoreSource: src,
-        poss: complete ? b.fga - b.oreb + b.tov + o.ftaCoef * b.fta : null, minutes: b ? b.min : null });
+        poss: complete ? b.fga - orebOf(b) + b.tov + o.ftaCoef * b.fta : null, orebEstimated: complete && !(b.oreb + b.dreb > 0), minutes: b ? b.min : null });
+      if (complete && !(b.oreb + b.dreb > 0)) diag.orebEstimated = (diag.orebEstimated || 0) + 1;
     }
   }
   // merge both perspectives
@@ -233,7 +236,7 @@ export function fitRidgeRatings(games, opts = {}) {
   let trH = 0; for (let i = 0; i < p; i++) for (let k = 0; k < p; k++) trH += fit.inv[i][k] * fit.XtWX[k][i];
   const nEff = sw * sw / sw2;
   const sigmaHat = nEff - trH > 10 ? Math.sqrt((swr2 / sw) * nEff / (nEff - trH)) : o.sigmaObs;
-  const cov = fit.inv.map(row => Array.from(row, v => v * sigmaHat ** 2 * (s2 ? 1 : 1)));
+  const cov = fit.inv.map(row => Array.from(row, v => v * sigmaHat ** 2));
   // NB: Λ was set with the prior σ; posterior covariance uses σ̂² · (XᵀWX + Λ)⁻¹ (documented approximation).
   // margin residual SD (pts/game), for predictive intervals
   let mr2 = 0, mw = 0;
@@ -242,7 +245,8 @@ export function fitRidgeRatings(games, opts = {}) {
     const netPer100 = (beta[H] + beta[T + H]) - (beta[A] + beta[T + A]) + 2 * beta[ETA] * s;
     const e = (g.homePts - g.awayPts) - netPer100 * g.poss / 100; mr2 += w * e * e; mw += w;
   }
-  const marginSd = gs.length >= 20 ? Math.sqrt(mr2 / mw * nEff / Math.max(1, nEff / 2 - trH / 2)) : o.marginSdPrior;
+  const nG = nEff / 2; // two rows per game
+  const marginSd = gs.length >= 20 && nG - trH / 2 > 5 ? Math.sqrt((mr2 / mw) * nG / (nG - trH / 2)) : o.marginSdPrior;
   // pace ridge: poss = π + p_A + p_B
   const pace = fitPace(paceRows, teams, ix, o, ppp, gs);
   const out = {};

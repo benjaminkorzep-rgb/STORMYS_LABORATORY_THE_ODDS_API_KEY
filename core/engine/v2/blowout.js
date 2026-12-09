@@ -186,9 +186,8 @@ export function fitFromDaily(daily, { minGames = 5, cuts = ROLE_CUTS, knotGrid =
     bins[role] = binnedCurve(rs);
     if (rs.length < minRows) { roles[role] = { ok: false, reason: `only ${rs.length} rows`, n: rs.length }; continue; }
     const f = fitHinge(rs, best.k);
-    roles[role] = f ? { ok: true, a: r(f.a), bWin: r(f.bWin), bLoss: r(f.bLoss), se: { a: r(f.se.a), bWin: r(f.se.bWin), bLoss: r(f.se.bLoss) }, cov: f.cov.map(row => row.map(v => r(v, 6))), n: f.n, clusters: f.clusters, players: new Set(rs.map(w => w.team + w.looAvg.toFixed(0))).size && undefined }
+    roles[role] = f ? { ok: true, a: r(f.a), bWin: r(f.bWin), bLoss: r(f.bLoss), se: { a: r(f.se.a), bWin: r(f.se.bWin), bLoss: r(f.se.bLoss) }, cov: f.cov.map(row => row.map(v => r(v, 6))), n: f.n, clusters: f.clusters }
       : { ok: false, reason: 'singular fit', n: rs.length };
-    if (roles[role].players === undefined) delete roles[role].players;
   }
   // Empirical share of team-games by |margin| (deduplicated by team+date).
   const tg = new Map(); for (const w of rows) tg.set(w.team + '|' + w.date, w.margin);
