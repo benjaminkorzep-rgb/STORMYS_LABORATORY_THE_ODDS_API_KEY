@@ -24,7 +24,7 @@ export const DARKO_HALF_LIFE = { PTS: 31, REB: 46, AST: 24, STL: 75, BLK: 41, TO
  * one-standard-error rule toward the DARKO value (see docs/research/player-rates-v2.md, table "Tuning").
  * Regenerate with `tuneHalfLives(daily)`.
  */
-export const HALF_LIFE_V2 = { PTS: 31, REB: 46, AST: 24, STL: 75, BLK: 41, TOV: 90, '3PA': 13, '3P%': 123, FGA: 17, FTA: 31, OREB: 54, DREB: 46 };
+export const HALF_LIFE_V2 = { PTS: 31, REB: 46, AST: 24, STL: 75, BLK: 41, TOV: 90, '3PA': 13, '3P%': 123, FGA: 17, FTA: 8, OREB: 54, DREB: 46 };
 
 /**
  * DARKO padding values in possessions (darko.app/research/stabilization-rates-and-the-padding-approach,

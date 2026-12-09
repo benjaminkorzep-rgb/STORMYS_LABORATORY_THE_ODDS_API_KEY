@@ -170,7 +170,12 @@ export function buildJoint(input = {}) {
   if (!(mT > 40) || !(mT < 400)) return { ok: false, reason: `implausible expected total ${mT}` };
   if (!(P.sdMargin > 0) || !(P.sdTotal > 0)) return { ok: false, reason: 'non-positive SD parameter' };
   const scale = paceScale(input.poss, P.refPoss);
-  const sM = P.sdMargin * scale, sT = P.sdTotal * scale;
+  const sM = P.sdMargin * scale;
+  // sdTotal is measured on FINAL totals (OT included). OT is a separate mixture component adding
+  // ≈ p(1−p)·(OT points)² + p·σ²_OT of variance, so back it out of the regulation σT (sdIncludesOT, default true).
+  const fOT = P.otMinutes / 48, pO = P.otTarget;
+  const otVar = P.sdIncludesOT === false ? 0 : pO * (1 - pO) * (mT * fOT * P.otRate) ** 2 + pO * (P.sdTotal * scale) ** 2 * fOT;
+  const sT = Math.sqrt(Math.max((0.6 * P.sdTotal * scale) ** 2, (P.sdTotal * scale) ** 2 - otVar));
   let rho = input.params && isFinite(input.params.rho) ? input.params.rho
     : (P.rhoFav ? Math.sign(mM) * P.rhoFav * Math.min(1, Math.abs(mM) / 3) : P.rho);
   rho = Math.max(-0.9, Math.min(0.9, rho || 0));
