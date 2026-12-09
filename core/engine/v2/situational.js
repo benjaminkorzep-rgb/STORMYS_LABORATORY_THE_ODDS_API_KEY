@@ -44,9 +44,9 @@ const S = (title, url, note) => Object.freeze({ title, url, note });
 // Sources (all fetched/verified via web search 2026-12-08; see docs/research/situational.md).
 const SRC = Object.freeze({
   camerer: S('Camerer (1989) Does the Basketball Market Believe in the "Hot Hand"? AER 79(5):1257-1261',
-    'https://www.jstor.org/stable/1831452', 'Spreads move with streaks; outcomes do not; error too small to profit after vig (1983-86).'),
+    'https://thesportjournal.org/article/the-effect-of-momentum-on-the-nba-point-spread-market' /* secondary summary; primary not fetched */, 'Spreads move with streaks; outcomes do not; error too small to profit after vig (1983-86).'),
   brownSauer: S('Brown & Sauer (1993) Does the Basketball Market Believe in the Hot Hand? Comment. AER 83(5):1377-1386',
-    'https://www.jstor.org/stable/2117568', 'Both spreads and outcomes respond to streaks; market belief not shown to be irrational.'),
+    'https://thesportjournal.org/article/the-effect-of-momentum-on-the-nba-point-spread-market' /* secondary summary; primary not fetched */, 'Both spreads and outcomes respond to streaks; market belief not shown to be irrational.'),
   paulWeinbach2005: S('Paul & Weinbach (2005) Bettor Misperceptions in the NBA: the overbetting of large favorites and the "hot hand". J Sports Econ 6(4)',
     'https://journals.sagepub.com/doi/10.1177/1527002504266861', 'Fading winning streaks rejected a fair bet in 1995-96..2001-02.'),
   jgbe2011: S('Revisiting the "hot hand" hypothesis in the NBA betting market using actual sportsbook betting percentages. J Gambling Business & Economics 5(2), 2011',

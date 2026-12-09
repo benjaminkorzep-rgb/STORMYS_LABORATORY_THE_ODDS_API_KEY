@@ -339,13 +339,25 @@ export function projectTeamMinutes(team, { gameDate = null, statuses = {}, expMa
   const live = pl.filter(x => !x.hardOut);
   const muPlay = {}, loss = {}, gain = {};
   for (const x of live) { muPlay[x.id] = x.b.pApp > 0 ? cond[x.id] / x.b.pApp : 0; }
-  let Ltot = 0, Wg = 0;
+  let Ltot = 0;
   for (const x of live) {
     const s = regularShare(muPlay[x.id], P); loss[x.id] = s * eb.mean;
     const pp = x.pS * x.b.pApp; Ltot += pp * loss[x.id];
-    x.gw = pp * (1 - s) * (x.b.role === 'dnp-cd' ? 0.5 : 1); Wg += x.gw;
+    x.gw = pp * (1 - s) * (x.b.role === 'dnp-cd' ? 0.5 : 1);
   }
-  for (const x of live) { const pp = x.pS * x.b.pApp; gain[x.id] = Wg > 0 && pp > 0 ? Ltot * x.gw / Wg / pp : 0; }
+  // hand the expected loss to the bench in proportion to gw, respecting caps (overflow re-distributed)
+  for (const x of live) gain[x.id] = 0;
+  let rem = Ltot;
+  for (let it = 0; it < 20 && rem > 1e-6; it++) {
+    const open = live.filter(x => x.gw > 0 && muPlay[x.id] - loss[x.id] + gain[x.id] < x.b.cap - 1e-6);
+    const W = open.reduce((s, x) => s + x.gw, 0); if (W <= 0) break;
+    let used = 0;
+    for (const x of open) {
+      const pp = x.pS * x.b.pApp; const head = x.b.cap - (muPlay[x.id] - loss[x.id] + gain[x.id]);
+      const addCond = Math.min(head, rem * x.gw / W / pp); gain[x.id] += addCond; used += addCond * pp;
+    }
+    rem -= used;
+  }
 
   // 4. per-player output
   const players = pl.map(x => {

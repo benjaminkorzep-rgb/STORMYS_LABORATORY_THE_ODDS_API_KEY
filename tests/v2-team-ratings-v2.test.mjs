@@ -86,10 +86,10 @@ test('SRS: hand example and zero-sum', () => {
   const g = (date, home, away, hp, ap) => ({ id: date + home, date, home, away, neutral: true, homePts: hp, awayPts: ap });
   const games = [g('2026-01-01', 'A', 'B', 110, 100), g('2026-01-02', 'B', 'C', 105, 100), g('2026-01-03', 'C', 'A', 100, 100)];
   const m = fitSRS(games).model;
-  // exact LS solution: rA−rB=10, rB−rC=5, rC−rA=0 ⇒ rA=5, rB=0, rC=−5
-  close(m.teams.A.srs, 5, 0.01); close(m.teams.B.srs, 0, 0.01); close(m.teams.C.srs, -5, 0.01);
+  // inconsistent cycle (residuals sum to 15): LS splits it evenly ⇒ rA−rB=5, rB−rC=0, rC−rA=−5; centred rA=10/3, rB=rC=−5/3
+  close(m.teams.A.srs, 10 / 3, 0.01); close(m.teams.B.srs, -5 / 3, 0.01); close(m.teams.C.srs, -5 / 3, 0.01);
   close(m.teams.A.srs + m.teams.B.srs + m.teams.C.srs, 0, 0.02);
-  assert.equal(predictSRS(m, 'A', 'C', { neutral: true }).margin, 10);
+  close(predictSRS(m, 'A', 'C', { neutral: true }).margin, 5, 0.01);
 });
 
 test('predictMatchup is antisymmetric on neutral courts and reports SE / win prob', () => {

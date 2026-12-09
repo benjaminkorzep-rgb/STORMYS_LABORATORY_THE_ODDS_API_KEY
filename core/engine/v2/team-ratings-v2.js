@@ -252,16 +252,24 @@ export function fitRidgeRatings(games, opts = {}) {
   const out = {};
   const games_ = Object.fromEntries(teams.map(t => [t, 0]));
   for (const g of gs) { games_[g.home]++; games_[g.away]++; }
+  // Adding c to every off and every def leaves all fitted values unchanged (only the prior pins it), so we
+  // report league-centred ratings and take SEs of the centred contrasts, which are identified by the data.
+  const mOff = teams.reduce((s, t) => s + beta[ix[t]], 0) / T, mDef = teams.reduce((s, t) => s + beta[T + ix[t]], 0) / T;
+  const quadC = c => { let q = 0; for (const [i, a] of c) for (const [j, b] of c) q += a * cov[i][j] * b; return Math.sqrt(Math.max(0, q)); };
+  const contrast = (t, wOff, wDef) => { const m = new Map(); const add = (k, v) => m.set(k, (m.get(k) || 0) + v);
+    for (const u of teams) { if (wOff) add(ix[u], -wOff / T); if (wDef) add(T + ix[u], -wDef / T); }
+    if (wOff) add(ix[t], wOff); if (wDef) add(T + ix[t], wDef); return [...m]; };
+  const muC = beta[MU] + mOff - mDef;
   for (const t of teams) {
     const i = ix[t], j = T + i;
-    const off = beta[i], def = beta[j];
+    const off = beta[i] - mOff, def = beta[j] - mDef;
     out[t] = {
-      ortg: r1(beta[MU] + off), drtg: r1(beta[MU] - def), off: r1(off), def: r1(def), net: r1(off + def),
-      offSe: r1(Math.sqrt(cov[i][i])), defSe: r1(Math.sqrt(cov[j][j])), netSe: r1(Math.sqrt(cov[i][i] + cov[j][j] + 2 * cov[i][j])),
+      ortg: r1(muC + off), drtg: r1(muC - def), off: r1(off), def: r1(def), net: r1(off + def),
+      offSe: r1(quadC(contrast(t, 1, 0))), defSe: r1(quadC(contrast(t, 0, 1))), netSe: r1(quadC(contrast(t, 1, 1))),
       pace: r1(pace.teamPace[t]), games: games_[t], prior: { off: prior[i], def: prior[j] },
     };
   }
-  return { model: { kind: 'ridge', teams: out, teamList: teams, ix, beta: Array.from(beta), cov, mu: r1(beta[MU]), hca: r1(2 * beta[ETA]), hcaSe: r1(2 * Math.sqrt(cov[ETA][ETA])),
+  return { model: { kind: 'ridge', teams: out, teamList: teams, ix, beta: Array.from(beta), cov, mu: r1(muC), hca: r1(2 * beta[ETA]), hcaSe: r1(2 * Math.sqrt(cov[ETA][ETA])),
     sigmaObs: r1(sigmaHat), marginSd: r1(marginSd), ppp: r1(ppp, 4), leaguePace: r1(pace.league), paceBeta: pace, nGames: gs.length, nEff: r1(nEff, 1), dof: r1(trH, 1),
     lambdaTeam: r1(s2 / o.tauTeam ** 2), halfLifeDays: Number.isFinite(hl) ? hl : null, asOf: new Date(asOf * 86400000).toISOString().slice(0, 10),
     possFromScoreline: gs.filter(g => g.possSource === 'scoreline').length, preseasonSupplied: Object.keys(pre).length > 0 }, reason: null };

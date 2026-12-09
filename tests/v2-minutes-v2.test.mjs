@@ -18,10 +18,12 @@ function synthTeam({ n = 30, players }) {
     log: dates.map((d, i) => { const m = p.min(i, d); return m > 0 ? { date: d, min: m, teamPts: 110, oppPts: i % 2 ? 105 : 112, pf: 2 } : null; }).filter(Boolean).reverse() }));
   return { abbr: 'SYN', players: ps, schedule };
 }
+const v = i => [0, 4, -4, 2, -2][i % 5];
 const tenMan = () => synthTeam({ players: [
-  { starter: true, min: () => 34 }, { starter: true, min: () => 33, pos: 'F' }, { starter: true, min: () => 32, pos: 'F' },
-  { starter: true, min: () => 31, pos: 'C' }, { starter: true, min: () => 30 }, { min: () => 22 }, { min: () => 20, pos: 'F' },
-  { min: () => 16, pos: 'C' }, { min: () => 12 }, { min: (i) => (i % 3 === 0 ? 10 : 0), pos: 'F' },
+  // minutes vary ±4 around each player's level, so observed maxima (caps) leave room to absorb absences
+  { starter: true, min: (i) => 34 + v(i) }, { starter: true, min: (i) => 33 + v(i), pos: 'F' }, { starter: true, min: (i) => 32 + v(i), pos: 'F' },
+  { starter: true, min: (i) => 31 + v(i), pos: 'C' }, { starter: true, min: (i) => 30 + v(i) }, { min: (i) => 22 + v(i) }, { min: (i) => 20 + v(i), pos: 'F' },
+  { min: (i) => 16 + v(i), pos: 'C' }, { min: (i) => 12 + v(i) }, { min: (i) => (i % 3 === 0 ? 10 : 0), pos: 'F' },
 ] });
 
 // ---------------------------------------------------------------- unit pieces
