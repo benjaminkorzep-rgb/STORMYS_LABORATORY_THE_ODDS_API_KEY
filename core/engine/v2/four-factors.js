@@ -43,7 +43,7 @@ const LABEL = {
 };
 const DEF_NOUN = { efg: 'shooting defense', tov: 'turnover forcing', orb: 'DRB', ftr: 'foul avoidance' };
 
-const STATS = ['pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'oreb', 'dreb', 'tov', 'ast'];
+const STATS = ['reb', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'oreb', 'dreb', 'tov', 'ast'];
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 const r1 = v => (v == null ? null : Math.round(v * 10) / 10);
 const r3 = v => (v == null ? null : Math.round(v * 1000) / 1000);
@@ -144,29 +144,45 @@ export function computeTeamFactors(daily, opts = {}) {
   const games = pairGames(boxes, opts);
   if (!games.length) return { ok: false, reason: 'no paired team-games with sufficient box-score coverage', nGames: 0, teams: {}, league: null, leagueSd: null, pace: null, games };
 
+  // Offense uses every coverage-passing team-game (opponent box not needed except for ORB%);
+  // defense ("allowed") and rebounding need the opponent's box, so they use paired games only.
+  const minCov = opts.minCoverage ?? MIN_COVERAGE;
+  let rebSplit = 0, rebTotal = 0;
+  for (const b of boxes.values()) { rebSplit += b.oreb + b.dreb; rebTotal += b.reb; }
+  const reboundSplit = rebSplit > 0 || rebTotal === 0;
   const agg = {};
-  const lgOwn = zeros(), lgOpp = zeros();
-  let lgPoss = 0;
+  const A = t => (agg[t] ??= { nOff: 0, nDef: 0, offOwn: zeros(), offPoss: 0, ptsFor: 0, own: zeros(), opp: zeros(), poss: 0, ptsAgainst: 0 });
+  const lgOff = zeros(), lgOwn = zeros(), lgOpp = zeros();
+  let lgPoss = 0, lgPossN = 0;
+  for (const b of boxes.values()) {
+    if (b.coverage < minCov || b.coverage > 1.2) continue;
+    const a = A(b.team), ps = possessions(b);
+    a.nOff++; addInto(a.offOwn, b); a.offPoss += ps; a.ptsFor += b.pts;
+    addInto(lgOff, b); lgPoss += ps; lgPossN++;
+  }
   for (const g of games) {
     for (const [me, op] of [[g.home, g.away], [g.away, g.home]]) {
-      const a = (agg[me.team] ??= { n: 0, own: zeros(), opp: zeros(), poss: 0, ptsFor: 0, ptsAgainst: 0 });
-      a.n++; addInto(a.own, me); addInto(a.opp, op); a.poss += g.poss;
-      a.ptsFor += me.pts; a.ptsAgainst += op.pts;
-      addInto(lgOwn, me); addInto(lgOpp, op); lgPoss += g.poss;
+      const a = A(me.team);
+      a.nDef++; addInto(a.own, me); addInto(a.opp, op); a.poss += g.poss; a.ptsAgainst += op.pts;
+      addInto(lgOwn, me); addInto(lgOpp, op);
     }
   }
-  const league = factorsFromTotals(lgOwn, lgOpp);
+  const league = { ...factorsFromTotals(lgOff, lgOff), orb: factorsFromTotals(lgOwn, lgOpp).orb };
   const teams = {};
   for (const [abbr, a] of Object.entries(agg)) {
+    if (!a.nOff) continue;
+    const off = factorsFromTotals(a.offOwn, a.offOwn);
+    off.orb = a.nDef ? factorsFromTotals(a.own, a.opp).orb : null;
+    const def = a.nDef ? factorsFromTotals(a.opp, a.own) : Object.fromEntries([...FACTORS, ...STYLE].map(k => [k, null]));
     teams[abbr] = {
-      abbr, n: a.n,
-      pace: a.poss / a.n,
-      ortg: (100 * a.ptsFor) / a.poss,
-      drtg: (100 * a.ptsAgainst) / a.poss,
-      off: factorsFromTotals(a.own, a.opp),
-      def: factorsFromTotals(a.opp, a.own), // what opponents did against this team ("allowed")
+      abbr, n: a.nOff, nDef: a.nDef,
+      pace: a.offPoss / a.nOff,
+      ortg: (100 * a.ptsFor) / a.offPoss,
+      drtg: a.nDef ? (100 * a.ptsAgainst) / a.poss : null,
+      off, def, // def = what opponents did against this team ("allowed"); paired games only
     };
   }
+  if (!reboundSplit) { league.orb = null; for (const t of Object.values(teams)) { t.off.orb = null; t.def.orb = null; } }
   // League SD across teams (offense side) per metric, used for z-scores in the fallback and style notes.
   const leagueSd = {};
   const keys = [...FACTORS, ...STYLE];
@@ -190,7 +206,11 @@ export function computeTeamFactors(daily, opts = {}) {
       t.good.def[k] = hb == null || defP[t.abbr] == null ? null : hb ? 100 - defP[t.abbr] : defP[t.abbr];
     }
   }
-  return { ok: true, nGames: games.length, league, leagueSd, pace: lgPoss / (2 * games.length), teams, games };
+  const warnings = [];
+  if (!reboundSplit) warnings.push('OREB/DREB are zero in the logs: ORB% unavailable and possessions (FGA+0.44FTA-OREB+TOV) are overstated by the missing OREB');
+  const thin = Object.values(teams).filter(t => t.nDef < 5).map(t => t.abbr);
+  if (thin.length) warnings.push(`opponent-allowed factors rest on < 5 paired games for: ${thin.join(', ')}`);
+  return { ok: true, nGames: games.length, nTeamGames: lgPossN, reboundSplit, warnings, league, leagueSd, pace: lgPossN ? lgPoss / lgPossN : null, teams, games };
 }
 
 // ---------- small OLS (normal equations + Gauss-Jordan with partial pivoting) ----------
@@ -221,14 +241,16 @@ function solve(A, b) {
 export function fitFactorRegression(games, opts = {}) {
   const minGames = opts.minGames ?? MIN_REGRESSION_GAMES;
   const units = 'points per 100 possessions per 1.0 factor differential (home minus away)';
+  const pairs = (games || []).map(g => ({ g, h: factorsFromTotals(g.home, g.away), a: factorsFromTotals(g.away, g.home) }));
+  // Use only factors defined in (almost) every game, e.g. drop ORB% when the logs lack the OREB/DREB split.
+  const FS = FACTORS.filter(f => pairs.length && pairs.filter(p => p.h[f] != null && p.a[f] != null).length >= 0.9 * pairs.length);
   const rows = [];
-  for (const g of games || []) {
-    const h = factorsFromTotals(g.home, g.away), a = factorsFromTotals(g.away, g.home);
-    if (FACTORS.some(f => h[f] == null || a[f] == null)) continue;
-    rows.push({ x: [1, ...FACTORS.map(f => h[f] - a[f])], y: (100 * (g.home.pts - g.away.pts)) / g.poss });
+  for (const { g, h, a } of pairs) {
+    if (FS.some(f => h[f] == null || a[f] == null)) continue;
+    rows.push({ x: [1, ...FS.map(f => h[f] - a[f])], y: (100 * (g.home.pts - g.away.pts)) / g.poss });
   }
   if (rows.length < minGames) return { ok: false, reason: `only ${rows.length} usable games (< ${minGames})`, n: rows.length, units };
-  const p = 5, XtX = Array.from({ length: p }, () => Array(p).fill(0)), Xty = Array(p).fill(0);
+  const p = FS.length + 1, XtX = Array.from({ length: p }, () => Array(p).fill(0)), Xty = Array(p).fill(0);
   for (const { x, y } of rows) for (let i = 0; i < p; i++) { Xty[i] += x[i] * y; for (let j = 0; j < p; j++) XtX[i][j] += x[i] * x[j]; }
   const beta = solve(XtX, Xty);
   if (!beta) return { ok: false, reason: 'singular design matrix', n: rows.length, units };
@@ -238,7 +260,7 @@ export function fitFactorRegression(games, opts = {}) {
   const sigma2 = sse / (rows.length - p);
   // standard errors from diag((X'X)^-1) * sigma^2
   const se = {};
-  FACTORS.forEach((f, i) => {
+  FS.forEach((f, i) => {
     const e = Array(p).fill(0); e[i + 1] = 1;
     const col = solve(XtX, e);
     se[f] = col ? Math.sqrt(Math.max(0, col[i + 1] * sigma2)) : null;
@@ -246,7 +268,8 @@ export function fitFactorRegression(games, opts = {}) {
   return {
     ok: true, n: rows.length, units,
     intercept: beta[0],
-    coef: Object.fromEntries(FACTORS.map((f, i) => [f, beta[i + 1]])),
+    factors: FS, dropped: FACTORS.filter(f => !FS.includes(f)),
+    coef: Object.fromEntries(FS.map((f, i) => [f, beta[i + 1]])),
     se, r2: sst > 0 ? 1 - sse / sst : null, residSd: Math.sqrt(sigma2),
   };
 }
@@ -278,6 +301,7 @@ export function matchupEdges(tf, reg, homeAbbr, awayAbbr, opts = {}) {
     for (const f of FACTORS) {
       const tv = T.off[f], ov = O.def[f], l = lg[f];
       if (tv == null || ov == null || l == null) continue;
+      if (useReg && reg.coef[f] == null) continue;
       const proj = Math.min(1, Math.max(0, tv + ov - l));
       const dev = proj - l, own = tv - l, opp = ov - l;
       const k = useReg ? (reg.coef[f] * poss) / 100 : null;
@@ -328,7 +352,8 @@ export function matchupEdges(tf, reg, homeAbbr, awayAbbr, opts = {}) {
     method: useReg ? 'additive matchup projection x in-season OLS factor coefficients' : 'additive matchup projection ranked by Oliver weights x |z| (no points)',
     edges: cands.slice(0, top).map(({ score, ...c }, i) => ({ rank: i + 1, ...c })),
     netPtsHome, styleNotes: styleNotes.slice(0, 3),
-    sample: { home: H.n, away: A.n },
+    sample: { home: { off: H.n, def: H.nDef }, away: { off: A.n, def: A.nDef } },
+    warnings: tf.warnings || [],
   };
 }
 
@@ -361,7 +386,7 @@ export function fourFactorsSlate(daily, games, opts = {}) {
   });
   const pickL = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, r3(v)]));
   const regOut = reg.ok
-    ? { ok: true, n: reg.n, units: reg.units, intercept: r3(reg.intercept), coef: pickL(reg.coef), se: pickL(reg.se), r2: r3(reg.r2), residSd: r3(reg.residSd) }
+    ? { ok: true, n: reg.n, units: reg.units, factors: reg.factors, dropped: reg.dropped, intercept: r3(reg.intercept), coef: pickL(reg.coef), se: pickL(reg.se), r2: r3(reg.r2), residSd: r3(reg.residSd) }
     : reg;
-  return { ok: true, status, asOf: opts.asOf || null, nGames: tf.nGames, league: { ...pickL(tf.league), pace: r1(tf.pace) }, regression: regOut, weights: OLIVER_WEIGHTS, games: out };
+  return { ok: true, status, asOf: opts.asOf || null, nGames: tf.nGames, nTeamGames: tf.nTeamGames, warnings: tf.warnings, league: { ...pickL(tf.league), pace: r1(tf.pace) }, regression: regOut, weights: OLIVER_WEIGHTS, games: out };
 }
