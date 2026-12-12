@@ -1,0 +1,10 @@
+probe at 2026-12-12T09:21:57.603Z from GitHub Actions runner
+200	27568B	229ms	espn site.api scoreboard
+200	27568B	221ms	espn site.web.api scoreboard
+200	202870B	157ms	espn cdn scoreboard
+200	1009336B	63ms	espn injuries
+200	3563B	211ms	cdn.nba.com todaysScoreboard (chrome)
+200	70652B	120ms	cdn.nba.com odds (chrome)
+404	4652B	748ms	stats.nba.com daily lineups (chrome)
+200	212204B	359ms	official injury report index
+200	109026B	404ms	actionnetwork scoreboard
