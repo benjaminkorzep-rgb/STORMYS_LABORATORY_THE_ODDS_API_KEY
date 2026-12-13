@@ -3,7 +3,7 @@
 ## The product
 An iPhone-first NBA pre-game decision app. A fantasy manager uses it before lineup lock to decide, for today's slate:
 who wins, by how much, how many points, which players get minutes, and what changes if a questionable player sits.
-Live: https://nba-matchup.nbalab.workers.dev (PWA served by a Cloudflare Worker). The current depth is not good enough,
+Live: the `nba-matchup` Cloudflare Worker in Ben's account (address set in site/config.json `workerUrl` after its first deploy; the original copy at nba-matchup.nbalab.workers.dev runs in an account Ben can't reach). The current depth is not good enough,
 and each agent deepens one area to expert level with real, computed, traceable outputs.
 
 ## Repo map (repo root = /home/user/STORMYS_LABORATORY_THE_ODDS_API_KEY)
