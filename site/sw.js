@@ -1,6 +1,6 @@
 // Service worker: offline shell + last snapshot cache (fallback layer 5), and Web Push display.
 // Network-first for data (tags cached replies with X-SW-Cache: offline), cache-first for the app shell.
-const VER = 'v2';
+const VER = 'v3';
 const SHELL = `shell-${VER}`, DATA = `data-${VER}`;
 const SHELL_FILES = ['./', './index.html', './app.js', './sources.js', './v2.js', './styles.css', './manifest.json', './config.json', './sim-worker.js',
   './core/engine/sim.js', './core/engine/market.js', './core/engine/math.js'];

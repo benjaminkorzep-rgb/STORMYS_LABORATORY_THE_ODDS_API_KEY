@@ -19,9 +19,10 @@ binding = "AI"
 # GitHub Pages (Writer B); this Worker serves the API and redirects other paths to Pages.
 
 [vars]
-# Public address of this Worker (https://nba-matchup.<subdomain>.workers.dev); used as the VAPID contact. Fill after the first deploy.
-PUBLIC_URL = ""
-VAPID_PUBLIC = "BM7VMXDQ-K1BV0WsI_JT8qWtiTsvpcAsz3eP_WkdGEH0DfW9zcn-Gf6w0dSSQW7saWg6o8ynUrVAHf45bycZqNY"
+# Public address of this Worker; used as the VAPID contact and by the refresh-worker job.
+PUBLIC_URL = "https://nba-matchup.benkorzep13.workers.dev"
+# VAPID_PUBLIC, VAPID_PRIVATE_JWK and REFRESH_KEY are Worker secrets set by the setup-worker-keys job.
+# Never add VAPID_PUBLIC here: a var and a secret with one name collide and the secret upload fails.
 
 # R2 HIST binding is specified by the build plan but R2 is not enabled on this account
 # ("Please enable R2 through the Cloudflare Dashboard", code 10042). History is kept in KV
