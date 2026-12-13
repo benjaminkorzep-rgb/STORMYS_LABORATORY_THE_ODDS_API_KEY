@@ -2,7 +2,7 @@
 
 > **POST-HOC CHECK, NOT A LOCKED RECORD.** The model's numbers for this slate were captured from the 2026-12-13T03:06:31.769Z snapshot, after most games had tipped. They are graded here only to learn how the model behaves. Nothing here is in the pick-ledger.
 
-Graded 2026-12-13T05:34:18.343Z against ESPN final box scores. Finals: 8/8.
+Graded 2026-12-13T05:38:33.591Z against ESPN final box scores. Finals: 8/8.
 
 ## Headline (excludes contaminated games)
 
@@ -21,14 +21,23 @@ Band = the model's 10th–90th percentile range; a well-calibrated model lands a
 | Stat | Players | In band | Avg miss | Bias (actual − proj) | Above band | Below band |
 |---|---|---|---|---|---|---|
 | PTS | 136 | 67.6% | 5.2 | -0.44 | 21 | 23 |
-| REB | 136 | 81.6% | 2.21 | 0.27 | 20 | 5 |
+| REB | 136 | 81.6% | 2.2 | 0.28 | 20 | 5 |
 | AST | 136 | 86% | 1.69 | 0.35 | 19 | 0 |
 | FG3M | 136 | 90.4% | 1.04 | 0.11 | 13 | 0 |
-| PRA | 136 | 70.6% | 6.51 | 0.19 | 21 | 19 |
+| PRA | 136 | 70.6% | 6.5 | 0.2 | 21 | 19 |
 
-## Versus prop lines (lines fetched after the game — may be stale or missing)
+## Versus prop lines
 
-No two-sided prop lines were available from ESPN after the games, so there is no record against lines for this slate.
+Lines are the ESPN BET player-prop lines ESPN still served after the games (most likely the last pre-game lines; not saved before tip, so not verified). The model's lean is its mean versus the line.
+
+| Stat | Record |
+|---|---|
+| PTS | 57-42 (57.6%) |
+| REB | 49-39 (55.7%) |
+| AST | 40-43 (48.2%) |
+| FG3M | 51-30 (63%) |
+| PRA | 56-28 (66.7%) |
+| ALL | 253-182 (58.2%) |
 
 ## Games
 
