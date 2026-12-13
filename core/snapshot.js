@@ -116,8 +116,9 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
     trends: trends || { validated: [], exploratory: [], narrative: [], registrySize: null, lastRetest: null },
   };
   // Engine v2 research modules: additive, display-only (analysis.v2, players[].v2, method.v2). Never blocks v1.
-  if (runEngine && daily) {
-    try { applyV2(snap, daily); } catch (e) { snap.method.v2 = { ok: false, reason: `v2 failed: ${String(e && e.message || e)}` }; }
+  // Not in the Worker: its 10 ms CPU budget kills the isolate before any catch runs. Calibration runs in Actions only.
+  if (runEngine && daily && writer !== 'worker') {
+    try { applyV2(snap, daily, { runCalibration: writer === 'actions' }); } catch (e) { snap.method.v2 = { ok: false, reason: `v2 failed: ${String(e && e.message || e)}` }; }
   }
   finalize(snap, prev, now);
   return snap;

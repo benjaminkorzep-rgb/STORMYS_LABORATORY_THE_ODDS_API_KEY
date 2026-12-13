@@ -28,10 +28,10 @@ function headline(v, a, H, A) {
   return tbl(['Model', `${esc(H)} margin`, `${esc(H)} win`], rows) + note(`Positive margin = ${esc(H)} by that many. If these disagree a lot, the matchup is uncertain, not mispriced.`);
 }
 
-function scoreDistBlock(sd) {
+function scoreDistBlock(sd, H) {
   if (!ok(sd)) return off(sd, 'Score lattice');
   const rows = [];
-  if (sd.cover) rows.push(`<tr><td>Cover ${esc(sd.cover.line ?? '')}</td><td class="n">${pct(sd.cover.pNoPush ?? sd.cover.p, 1)}</td><td class="n">${pct(sd.cover.push, 1)}</td></tr>`);
+  if (sd.cover) rows.push(`<tr><td>${esc(H)} ${isNum(sd.cover.line) && sd.cover.line > 0 ? '+' : ''}${esc(sd.cover.line ?? '')} covers</td><td class="n">${pct(sd.cover.pNoPush ?? sd.cover.p, 1)}</td><td class="n">${pct(sd.cover.push, 1)}</td></tr>`);
   if (sd.over) rows.push(`<tr><td>Over ${esc(sd.over.line ?? '')}</td><td class="n">${pct(sd.over.pNoPush ?? sd.over.p, 1)}</td><td class="n">${pct(sd.over.push, 1)}</td></tr>`);
   rows.push(`<tr><td>Overtime</td><td class="n">${pct(sd.pOT, 1)}</td><td class="n">–</td></tr>`);
   const keys = [...(sd.keyNumbers || [])].sort((x, y) => (y.pAbs ?? 0) - (x.pAbs ?? 0)).slice(0, 5).map(k => `${esc(k.k)} pts: ${pct(k.pAbs, 1)}`).join(' · ');
@@ -64,7 +64,7 @@ function refsBlock(rf) {
 
 function situationalBlock(s, H, A) {
   if (!s || s.ok === false) return off(s, 'Schedule spots');
-  const chips = side => (s[side]?.spots || []).map(x => `<span class="pill" title="${esc(x.literature?.verdict || '')}">${esc(x.label)}</span>`).join(' ') || '<span class="muted">none</span>';
+  const chips = side => (s[side]?.spots || []).map(x => `<span class="pill" title="${esc(x.verdict || '')}">${esc(x.label)}</span>`).join(' ') || '<span class="muted">none</span>';
   return `<p><b>${esc(A)}</b> ${chips('away')}</p><p><b>${esc(H)}</b> ${chips('home')}</p>` + note('This season every spot reads as noise; shown for context, not used in the numbers.');
 }
 
@@ -97,11 +97,11 @@ function wowyBlock(w, H, A) {
   if (!ok(w)) return off(w, 'With/without');
   const side = (rows, ab) => (rows || []).map(p => {
     if (!p.ok) return `<li><b>${esc(p.name)}</b> (${esc(p.status)}): ${esc(p.reason)}</li>`;
-    if (!p.teammates.length) return `<li><b>${esc(p.name)}</b> (${esc(p.status)}): ${esc(p.gamesMissed || 'no games without him to compare')}</li>`;
+    if (!p.teammates.length) return `<li><b>${esc(p.name)}</b> (${esc(p.status)}): ${esc(p.gamesMissed || 'no games without this player to compare')}</li>`;
     return `<li><b>${esc(p.name)}</b> (${esc(p.status)}) out → ${p.teammates.map(t => `${esc(t.name)} ${sgn(t.delta?.pts)} pts${isNum(t.nWithout) ? ` (n=${t.nWithout})` : ''}`).join(', ')}</li>`;
   }).join('');
   const body = side(w.away, A) + side(w.home, H);
-  return body ? `<ul class="list">${body}</ul>` + note('Unbacktested, shrunk toward league averages. n = games he missed.') : note('No injured players to compare.');
+  return body ? `<ul class="list">${body}</ul>` + note('Unbacktested, shrunk toward league averages. n = the teammate\'s games without this player.') : note('No injured players to compare.');
 }
 
 function playerTable(players, H, A) {
@@ -126,7 +126,7 @@ export function renderV2(g, method = null) {
   if (!v) return note('This snapshot was built before engine v2 was wired in. The next build (every 20 minutes) adds it.');
   if (!v.ok) return note(`Engine v2 did not run for this game: ${esc(v.reason || 'unknown reason')}.`);
   const parts = [note(`<b>${esc(v.label)}</b>. ${v.modulesOk?.length ?? 0} of 15 game modules returned data.`), headline(v, g.analysis, H, A)];
-  parts.push(block('Score lattice: cover, over, push, overtime', scoreDistBlock(v.scoreDist)));
+  parts.push(block('Score lattice: cover, over, push, overtime', scoreDistBlock(v.scoreDist, H)));
   parts.push(block('Home court, pace, referees', homeCourtBlock(v.homeCourt) + paceBlock(v.pace) + refsBlock(v.referees)));
   parts.push(block('Four factors', fourFactorsBlock(v.fourFactors)));
   parts.push(block('3-point luck (regression to expected)', shootingBlock(v.shooting, H, A)));

@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { restDays, gameCalendar } from '../core/engine/v2/pace-v2.js';
 import { applyV2, buildSlateV2, gameV2, slateSummaryV2, V2_LABEL } from '../core/engine/v2/slate.js';
 import { renderV2 } from '../site/v2.js';
 
@@ -50,7 +51,7 @@ test('per-player v2 rows carry minutes, rates and fouls for rotation players', (
 
 test('slate summary reports each slate-level module', () => {
   const { snap, daily } = fresh();
-  applyV2(snap, daily);
+  applyV2(snap, daily, { runCalibration: true });
   const m = snap.method.v2;
   assert.equal(m.ok, true);
   for (const [k, s] of Object.entries(m.modules)) assert.equal(s, 'ok', `${k}: ${s}`);
@@ -101,4 +102,49 @@ test('renderV2 builds the section for fixture games and degrades without v2', ()
 test('core v2 integrator has no node: imports (must run in Workers and browsers)', () => {
   const src = readFileSync(new URL('../core/engine/v2/slate.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /from ['"]node:/);
+});
+
+test('calibration is skipped unless asked for (heavy, Actions only)', () => {
+  const { snap, daily } = fresh();
+  applyV2(snap, daily);
+  assert.match(snap.method.v2.modules.calibration, /skipped/);
+  assert.equal(snap.method.v2.calibration, null);
+});
+
+test('pace rest days use the ET slate date, not the UTC tip date', () => {
+  const { snap, daily } = fresh();
+  applyV2(snap, daily);
+  const cal = gameCalendar(daily);
+  for (const g of snap.games) {
+    assert.ok(g.date.slice(0, 10) !== snap.slateDate, 'fixture tips are after midnight UTC');
+    assert.equal(g.analysis.v2.pace.homeRest, restDays(cal, g.home.abbr, snap.slateDate));
+    assert.equal(g.analysis.v2.pace.awayRest, restDays(cal, g.away.abbr, snap.slateDate));
+  }
+});
+
+test('referees with no crew posted do not count as a working module', () => {
+  const { snap, daily } = fresh();
+  for (const g of snap.games) g.officials = [];
+  applyV2(snap, daily);
+  for (const g of snap.games) assert.ok(!g.analysis.v2.modulesOk.includes('referees'), JSON.stringify(g.analysis.v2.referees.delta));
+});
+
+test('fouls and shooting report ok:false (or partial) when they produce nothing', () => {
+  const { snap, daily } = fresh();
+  const ctx = buildSlateV2(daily, snap.games);
+  const g = structuredClone(snap.games[0]); g.home = { abbr: 'ZZZ' };
+  const v = gameV2(ctx, g);
+  assert.equal(v.fouls.ok, false);
+  assert.ok(!v.modulesOk.includes('fouls'));
+  assert.equal(v.shooting.home, null, 'unknown team has no shooting luck');
+  assert.equal(v.shooting.partial, true);
+  g.away = { abbr: 'YYY' };
+  const w = gameV2(ctx, g);
+  assert.equal(w.shooting.ok, false);
+  assert.ok(!w.modulesOk.includes('shooting'));
+});
+
+test('the Worker writer never runs v2 (10 ms CPU budget)', () => {
+  const src = readFileSync(new URL('../core/snapshot.js', import.meta.url), 'utf8');
+  assert.match(src, /daily && writer !== 'worker'/);
 });

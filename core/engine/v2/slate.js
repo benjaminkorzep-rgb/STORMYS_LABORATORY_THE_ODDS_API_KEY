@@ -14,7 +14,7 @@ import { fourFactorsSlate } from './four-factors.js';
 import { buildHomeCourtModel, hcaForGame } from './home-court.js';
 import { analyzeMarket } from './market-v2.js';
 import { fromSnapshotGame } from './minutes-v2.js';
-import { paceMatchup } from './pace-v2.js';
+import { buildPaceGames, fitPaceRatings, gameCalendar, projectGamePace, restDays, PACE_V2_VERSION } from './pace-v2.js';
 import { buildContext, playerRatesV2, summarizeRates } from './player-rates-v2.js';
 import { crewRefereeEffects } from './referees.js';
 import { scoreDist } from './score-dist.js';
@@ -73,13 +73,47 @@ export function buildSlateV2(daily, games = [], opts = {}) {
   ctx.elo = safe('elo', () => buildEloV2(daily, { asOf }), timings);
   ctx.fourFactors = safe('fourFactors', () => fourFactorsSlate(daily, matchups, { asOf }), timings);
   ctx.situational = safe('situational', () => tagSlate({ games: list }, daily), timings);
+  ctx.pace = safe('pace', () => fitSlatePace(daily, asOf), timings);
   ctx.dvp = safe('dvp', () => buildDvP(daily, asOf ? { before: asOf } : {}), timings);
   ctx.rates = safe('rates', () => buildContext(daily, asOf ? { before: asOf } : {}), timings);
   ctx.shootPriors = safe('shooting', () => fitPriors(daily), timings);
   ctx.usageLeague = safe('usage', () => leagueBaselines(daily), timings);
   ctx.wowy = safe('wowy', () => computeLeagueWowy(daily), timings);
-  ctx.calibration = opts.runCalibration === false ? { ok: false, reason: 'skipped' } : safe('calibration', () => runBaselineEvaluation(daily), timings);
+  ctx.calibration = opts.runCalibration !== true ? { ok: false, reason: 'skipped' } : safe('calibration', () => runBaselineEvaluation(daily), timings);
   return ctx;
+}
+
+/** Pace ratings fitted once per slate on games strictly before the ET slate date (paceMatchup does this per game). */
+function fitSlatePace(daily, asOf) {
+  if (!asOf) return { ok: false, reason: 'no slate date for the pace cutoff' };
+  const day = Math.round(Date.parse(String(asOf).slice(0, 10) + 'T00:00:00Z') / 86400000);
+  if (!Number.isFinite(day)) return { ok: false, reason: `bad slate date ${asOf}` };
+  const { games } = buildPaceGames(daily);
+  const calendar = gameCalendar(daily);
+  const ratings = fitPaceRatings(games, { calendar, asOfDay: day });
+  if (!ratings) return { ok: false, reason: 'fewer than 5 played games with complete logs' };
+  return { ok: true, day, calendar, ratings, orebMissing: games.some(g => g.orebMissing) };
+}
+
+/** Per-game pace from the slate fit; same output fields as paceMatchup(). */
+function paceFor(P, home, away) {
+  if (!usable(P)) return { pace: null, reason: P?.reason || 'pace fit unavailable' };
+  const homeRest = restDays(P.calendar, home, P.day), awayRest = restDays(P.calendar, away, P.day);
+  const p = projectGamePace(P.ratings, { home, away, homeRest, awayRest });
+  if (p.pace == null) return { pace: null, reason: p.reason || 'no projection' };
+  return {
+    pace: p.pace, sd: p.sd, lo80: p.lo80, hi80: p.hi80, possessions: p.pace, model: P.ratings.model, leaguePace: P.ratings.leaguePace,
+    homeAdjPace: p.components?.homeAdjPace ?? null, awayAdjPace: p.components?.awayAdjPace ?? null, homeRest, awayRest,
+    b2bEffectPerTeam: P.ratings.b2b, sample: { games: P.ratings.nGames },
+    scale: P.orebMissing ? 'plays (OREB missing in source; biased high by ~team OREB)' : 'possessions', version: PACE_V2_VERSION, label: 'unbacktested',
+  };
+}
+
+/** Situational spots without the long literature text (that lives in docs/research/situational.md). */
+function slimSituational(s) {
+  if (!s || s.ok === false) return s || { ok: false, reason: 'not tagged' };
+  const side = x => x ? { abbr: x.abbr, spots: (x.spots || []).map(sp => ({ key: sp.key, label: sp.label, verdict: sp.literature?.verdict ?? null, detail: sp.detail ?? null })) } : null;
+  return { displayOnly: true, version: s.version, date: s.date, home: side(s.home), away: side(s.away) };
 }
 
 /** Compact summaries so the snapshot stays a phone-sized payload. */
@@ -97,7 +131,9 @@ function slimScoreDist(sd) {
 
 function slimFourFactors(ff, id) {
   if (!usable(ff)) return { ok: false, reason: ff?.reason || 'four factors unavailable' };
-  return ff.games.find(x => x.id === id) || { ok: false, reason: 'game not in four-factors slate' };
+  const g = ff.games.find(x => x.id === id);
+  if (!g) return { ok: false, reason: 'game not in four-factors slate' };
+  return { ...g, edges: (g.edges || []).slice(0, 4) };
 }
 
 function wowyFor(ctx, game) {
@@ -153,7 +189,6 @@ export function gameV2(ctx, game) {
   if (!ctx || !ctx.ok) return { ...base, ok: false, reason: ctx?.reason || 'no v2 context' };
   if (!game?.home?.abbr || !game?.away?.abbr) return { ...base, ok: false, reason: 'game teams missing' };
   const T = ctx.timings; const a = game.analysis || {}; const H = game.home.abbr, A = game.away.abbr;
-  const dateYmd = String(game.date || ctx.asOf || '').slice(0, 10);
   const out = { ...base, ok: true };
 
   out.market = slimMarket(safe('market', () => analyzeMarket(game.odds || null), T));
@@ -171,10 +206,10 @@ export function gameV2(ctx, game) {
     elo: ctx.elo.elo?.ratings ? eloMatchup(ctx.elo.elo.ratings, H, A, { neutral: !!game.neutral }) : null,
     glicko: ctx.elo.glicko?.ratings ? glickoMatchup(ctx.elo.glicko.ratings, H, A, { neutral: !!game.neutral }) : null,
   }), T) : { ok: false, reason: ctx.elo?.reason || 'elo unavailable' };
-  out.pace = safe('pace', () => paceMatchup(ctx.daily, { home: H, away: A, date: dateYmd }), T);
+  out.pace = safe('pace', () => paceFor(ctx.pace, H, A), T);
   out.fourFactors = slimFourFactors(ctx.fourFactors, game.id);
   out.referees = safe('referees', () => crewRefereeEffects(game.officials || []), T);
-  out.situational = ctx.situational?.byGame?.[game.id] ?? { ok: false, reason: ctx.situational?.reason || 'not tagged' };
+  out.situational = slimSituational(ctx.situational?.byGame?.[game.id] ?? { ok: false, reason: ctx.situational?.reason || 'not tagged' });
 
   // per-player modules
   const players = Array.isArray(a.players) ? a.players : [];
@@ -190,13 +225,16 @@ export function gameV2(ctx, game) {
   const mins = safe('minutes', () => fromSnapshotGame(ctx.daily, game), T);
   out.minutes = mins && (mins.home || mins.away) ? { version: mins.version, status: mins.status } : { ok: false, reason: mins?.reason || 'minutes-v2 unavailable' };
   const fouls = safe('fouls', () => analyzeGameFouls(ctx.daily, H, A, { asOf: ctx.asOf, minutesById }), T);
-  out.fouls = fouls && fouls.value === null ? { ok: false, reason: fouls.reason } : {
+  out.fouls = !fouls || fouls.ok === false || fouls.value === null || !fouls.home ? { ok: false, reason: fouls?.reason || 'no foul output' } : {
     ok: true, label: 'UNBACKTESTED', home: fouls?.home?.oppDraw ? { drawFactor: r(fouls.home.oppDraw.factor) } : null,
     away: fouls?.away?.oppDraw ? { drawFactor: r(fouls.away.oppDraw.factor) } : null,
   };
   const shoot = safe('shooting', () => shootingForGame(ctx.daily, H, A, { priors: usable(ctx.shootPriors) ? ctx.shootPriors : null, minutes: minutesMean }), T);
   const luck = side => { const L = shoot?.[side]?.luck; if (!L) return null; const pick = x => x ? { games: x.games, actual: x.actual, projected: x.projected, luckVsShooters: x.luckVsShooters, ptsPerGameVsShooters: x.pointsPerGameVsShooters, regressionPtsPerGame: x.regressionPtsPerGame } : null; return { team: L.team, defense: pick(L.defense), offense: pick(L.offense), note: L.note ?? null }; };
-  out.shooting = shoot && shoot.value === null ? { ok: false, reason: shoot.reason } : { ok: true, label: shoot?.status || 'UNBACKTESTED', home: luck('home'), away: luck('away') };
+  const lH = luck('home'), lA = luck('away');
+  out.shooting = !shoot || shoot.ok === false || shoot.value === null || (!lH && !lA)
+    ? { ok: false, reason: shoot?.reason || 'no shooting output' }
+    : { ok: true, label: shoot?.status || 'UNBACKTESTED', home: lH, away: lA, partial: !lH || !lA };
   out.usage = usageFor(ctx, game);
   out.wowy = wowyFor(ctx, game);
 
@@ -211,17 +249,23 @@ export function gameV2(ctx, game) {
     const id = String(p.id); const team = p.team === H ? H : p.team === A ? A : null; const opp = team === H ? A : team === A ? H : null;
     const dp = team ? (ctx.daily.teams[team]?.players || []).find(x => String(x.id) === id) : null;
     const v = {};
-    if (dp && opp && usable(ctx.dvp)) { const mm = safe('dvp', () => playerDvP(ctx.dvp, dp, opp), T); if (mm && !mm.reason) v.dvp = mm; }
-    if (dp && usable(ctx.rates)) { const rv = safe('rates', () => summarizeRates(playerRatesV2(dp, ctx.rates, { team, opp })), T); if (rv?.per36) v.rates = rv; }
+    if (dp && opp && usable(ctx.dvp)) {
+      const mm = safe('dvp', () => playerDvP(ctx.dvp, dp, opp), T);
+      if (mm && !mm.reason && mm.oppAdj) v.dvp = { group: mm.group, n: mm.n, oppAdj: mm.oppAdj };
+    }
+    if (dp && usable(ctx.rates)) {
+      const rv = safe('rates', () => summarizeRates(playerRatesV2(dp, ctx.rates, { team, opp })), T);
+      if (rv?.per36) { const k = ['PTS', 'REB', 'AST', '3PM', 'STL', 'BLK', 'TOV']; const pick = o => Object.fromEntries(k.map(x => [x, o?.[x] ?? null])); v.rates = { per36: pick(rv.per36), se36: pick(rv.se36), paceFactor: rv.paceFactor, role: rv.role, games: rv.games }; }
+    }
     const b = blowIdx.get(id); if (b && b.ok !== false) v.blowout = { role: b.role, shift: b.shift, se: b.se, source: b.source };
-    const m = minIdx.get(id); if (m) v.minutes = { mean: r(m.mean, 1), p10: r(m.p10, 1), p90: r(m.p90, 1), pPlay: r(m.pPlay, 3), role: m.role ?? null, why: m.reason ?? null };
+    const m = minIdx.get(id); if (m) v.minutes = { mean: r(m.mean, 1), p10: r(m.p10, 1), p90: r(m.p90, 1), pPlay: r(m.pPlay, 3), role: m.role ?? null, why: typeof m.reason === 'string' ? m.reason.slice(0, 120) : null };
     const f = foulIdx.get(id); if (f) v.fouls = { pFoulOut: r(f.pFoulOut), pGe5: r(f.pGe5), expMinutesLost: r(f.expMinutesLost, 2), pf36: r(f.pf36, 2) };
-    const s = shootIdx.get(id); if (s && Number.isFinite(s.mean)) v.shooting = { exp3pm: r(s.mean, 2), fg3pct: r(s.fg3pct, 3), ci90: s.fg3pctCi90 ?? null, p10: s.p10 ?? null, p90: s.p90 ?? null, pOver: s.pOver ?? null };
+    const s = shootIdx.get(id); if (s && Number.isFinite(s.mean)) v.shooting = { exp3pm: r(s.mean, 2), fg3pct: r(s.fg3pct, 3), p10: s.p10 ?? null, p90: s.p90 ?? null, pOver: s.pOver ?? null };
     if (Object.keys(v).length) { p.v2 = v; attached++; }
   }
   out.playersAttached = attached;
   const GAME_LEVEL = ['market', 'scoreDist', 'homeCourt', 'teamRatings', 'elo', 'pace', 'fourFactors', 'referees', 'situational', 'blowout', 'minutes', 'fouls', 'shooting', 'usage', 'wowy'];
-  out.modulesOk = GAME_LEVEL.filter(k => { const x = out[k]; return !!x && x.ok !== false && x.available !== false && x.pace !== null && x.hca !== null && !x.reason?.startsWith?.('ok:'); });
+  out.modulesOk = GAME_LEVEL.filter(k => { const x = out[k]; return !!x && x.ok !== false && x.available !== false && x.pace !== null && x.hca !== null && x.delta !== null; });
   return out;
 }
 
