@@ -1,8 +1,8 @@
 // Service worker: offline shell + last snapshot cache (fallback layer 5), and Web Push display.
 // Network-first for data (tags cached replies with X-SW-Cache: offline), cache-first for the app shell.
-const VER = 'v1';
+const VER = 'v2';
 const SHELL = `shell-${VER}`, DATA = `data-${VER}`;
-const SHELL_FILES = ['./', './index.html', './app.js', './sources.js', './styles.css', './manifest.json', './config.json', './sim-worker.js',
+const SHELL_FILES = ['./', './index.html', './app.js', './sources.js', './v2.js', './styles.css', './manifest.json', './config.json', './sim-worker.js',
   './core/engine/sim.js', './core/engine/market.js', './core/engine/math.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![SHELL, DATA].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

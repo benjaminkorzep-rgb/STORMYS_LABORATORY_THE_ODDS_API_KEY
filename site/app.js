@@ -3,6 +3,7 @@
 //             3) IndexedDB last-good copy  4) service-worker cache when fully offline.
 // Never calls window.claude, Firecrawl, or any LLM API.
 import { resolveSources, labelFor } from './sources.js';
+import { renderV2 } from './v2.js';
 
 const STATUS_LINE = 'This engine has not yet been run or backtested. Every number in the spec is a starting prior to be re-estimated by the walk-forward backtest.';
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
@@ -509,6 +510,7 @@ function deepDive(g) {
   // 11 reasoning
   const rs = g.reasoning || [];
   parts.push(sec(11, 'Reasoning log', rs.length ? `<ul class="list">${rs.map(r => `<li><span class="mono muted">${esc(r.at ? etClock(new Date(r.at).getTime()) : '')}</span> ${esc(r.text)}</li>`).join('')}</ul>` : '<p class="note">No changes logged since the first snapshot.</p>'));
+  parts.push(sec(12, 'Engine v2 research modules (unbacktested)', renderV2(g, S.snapshot?.method)));
   return parts.join('');
 }
 function factorTable(g) {

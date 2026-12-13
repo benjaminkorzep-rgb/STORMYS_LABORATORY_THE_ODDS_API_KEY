@@ -6,6 +6,7 @@ import { gameFromEvent, applySummary, injuriesIndex, engineInput, slateDateET, s
 import { analyzeGame, STATUS_LINE, DEFAULT_LEAGUE, ENGINE_VERSION } from './engine/index.js';
 import { LAMBDA_PRIOR } from './engine/market.js';
 import { gameParagraphs, slateParagraphs, reasoningEntry } from './narrative.js';
+import { applyV2 } from './engine/v2/slate.js';
 
 export const SCHEMA_VERSION = 2;
 const callRow = (name, r) => ({ name, url: r.url, host: r.host, status: r.status, bytes: r.bytes, ms: r.ms, ok: r.ok, error: r.error || null, attempts: r.attempts || null });
@@ -114,6 +115,10 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
     league, games, narrative: null, alerts: [], changes: [],
     trends: trends || { validated: [], exploratory: [], narrative: [], registrySize: null, lastRetest: null },
   };
+  // Engine v2 research modules: additive, display-only (analysis.v2, players[].v2, method.v2). Never blocks v1.
+  if (runEngine && daily) {
+    try { applyV2(snap, daily); } catch (e) { snap.method.v2 = { ok: false, reason: `v2 failed: ${String(e && e.message || e)}` }; }
+  }
   finalize(snap, prev, now);
   return snap;
 }
