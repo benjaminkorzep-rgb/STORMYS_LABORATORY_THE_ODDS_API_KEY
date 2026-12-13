@@ -1,0 +1,59 @@
+{
+ "locked": 0,
+ "graded": 0,
+ "decided": 0,
+ "pushes": 0,
+ "voids": 0,
+ "bySide": {
+  "over": 0,
+  "under": 0
+ },
+ "hitRate": null,
+ "flatRoi": null,
+ "model": {
+  "logLoss": null,
+  "brier": null
+ },
+ "marketOnSamePicks": {
+  "logLoss": null,
+  "brier": null
+ },
+ "clv": {
+  "price": null,
+  "prob": null,
+  "n": 0
+ },
+ "baseline": {
+  "n": 2278,
+  "hitRate": 0.475,
+  "flatRoi": -0.0814,
+  "brier": 0.24679,
+  "logLoss": 0.68672,
+  "ece": 0.0129,
+  "clv": -0.0783,
+  "promotion": {
+   "minGraded": 300,
+   "beat": [
+    "logLoss",
+    "clv"
+   ]
+  }
+ },
+ "promotion": {
+  "gradedNeeded": 300,
+  "gradedSoFar": 0,
+  "ready": false,
+  "beatsMarketLogLoss": null,
+  "beatsCloseOnClv": null,
+  "passes": false,
+  "status": "collecting: 0/300 graded"
+ },
+ "lastRun": {
+  "at": "2026-12-13T03:04:30.788Z",
+  "propFetches": [],
+  "locked": 0,
+  "skipped": {},
+  "closes": 0,
+  "graded": 0
+ }
+}
