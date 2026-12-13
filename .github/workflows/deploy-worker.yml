@@ -11,5 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: rm -rf site/core && cp -r core site/core
+      # Re-embed site/ into worker/src/static.js so the deployed page carries the current UI (v2 section included).
+      - run: node scripts/gen-static.mjs
       - run: npx --yes wrangler@4 deploy --config worker/wrangler.toml
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
