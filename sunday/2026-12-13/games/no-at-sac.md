@@ -1,8 +1,8 @@
 # NO at SAC — Sun 9:00 PM ET
 
-Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: SAC +4.5, total 230.5, ML SAC +140 / NO -166 · opened SAC +4.5, total 229.5
+**Line:** DraftKings: SAC +4.5, total 231.5, ML SAC +140 / NO -166 · opened SAC +4.5, total 229.5
 
 **Venue / TV:** Golden 1 Center · GCSEN, Pelicans.com
 
@@ -12,10 +12,10 @@ Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors wit
 |---|---|---|
 | SAC win chance | 41% (engine alone 52%) | 40% |
 | SAC margin | -4 (80%: -20 to 12) | -4.5 |
-| Total | 230.4 (80%: 207–256) | 230.5 |
+| Total | 231.3 (80%: 209–257) | 231.5 |
 | Score | SAC 115.2 – NO 114.6 | |
 
-**Spread lean:** SAC +4.5 at 51% · **Total lean:** Over 230.5 at 52% · **Forecast confidence:** C (54; describes sharpness, not betting edge)
+**Spread lean:** SAC +4.5 at 51% · **Total lean:** Over 231.5 at 53% · **Forecast confidence:** C (54; describes sharpness, not betting edge)
 
 > Model and market disagree by more than the usual range on the win chance.
 
@@ -65,22 +65,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-49 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+51 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Domantas Sabonis (SAC) | PRA | 31.5 | 21.9 (12.1–31.7) | under | 90% | -122 / -108 |
-| Darius Acuff Jr. (SAC) | PRA | 35.5 | 27.2 (18–36.4) | under | 88% | -107 / -123 |
-| Zion Williamson (NO) | PRA | 32.5 | 24.2 (14.9–33.4) | under | 87% | -120 / -110 |
-| Zion Williamson (NO) | PTS | 23.5 | 17 (9.7–24.3) | under | 87% | -113 / -113 |
-| Darius Acuff Jr. (SAC) | AST | 7.5 | 4.6 (1.2–8) | under | 86% | -101 / -130 |
+| Darius Acuff Jr. (SAC) | PRA | 36.5 (35.5) | 27.2 (18–36.4) | under | 90% | -109 / -120 |
+| Zion Williamson (NO) | PRA | 33.5 (32.5) | 24.2 (14.9–33.4) | under | 90% | -106 / -125 |
+| Domantas Sabonis (SAC) | PRA | 31.5 | 21.9 (12.1–31.7) | under | 90% | -119 / -110 |
+| Zion Williamson (NO) | PTS | 23.5 | 17 (9.7–24.3) | under | 87% | -108 / -118 |
+| Darius Acuff Jr. (SAC) | AST | 7.5 | 4.6 (1.2–8) | under | 86% | -135 / +102 |
 | Domantas Sabonis (SAC) | REB | 11.5 | 7.9 (3.1–12.7) | under | 83% | -130 / -101 |
-| Darius Acuff Jr. (SAC) | PTS | 24.5 | 19 (11.6–26.3) | under | 83% | -106 / -120 |
-| Jeremiah Fears (NO) | PRA | 25.5 | 19.2 (10.8–27.7) | under | 83% | -118 / -112 |
-| Jeremiah Fears (NO) | AST | 5.5 | 3.5 (0.5–6.5) | under | 80% | +103 / -136 |
-| Domantas Sabonis (SAC) | PTS | 14.5 | 10.9 (4.8–17) | under | 78% | -109 / -117 |
-| Jeremiah Fears (NO) | PTS | 15.5 | 12 (5.8–18.2) | under | 77% | -119 / -107 |
-| Yves Missi (NO) | REB | 5.5 | 3.8 (0.4–7.2) | under | 74% | -144 / +109 |
+| Darius Acuff Jr. (SAC) | PTS | 24.5 | 19 (11.6–26.3) | under | 83% | -116 / -110 |
+| Jeremiah Fears (NO) | AST | 5.5 | 3.5 (0.5–6.5) | under | 80% | +118 / -156 |
+| Jalen Green (NO) | PTS | 14.5 | 10.7 (4.9–16.6) | under | 80% | -112 / -114 |
+| Keegan Murray (SAC) | PTS | 13.5 (12.5) | 9.8 (4.1–15.5) | under | 80% | -103 / -123 |
+| Jeremiah Fears (NO) | PRA | 24.5 (25.5) | 19.2 (10.8–27.7) | under | 79% | -105 / -126 |
+| Michael Porter Jr. (NO) | PRA | 28.5 (24.5) | 23 (14.1–32) | under | 78% | -109 / -120 |
 
 ## Research modules (v2, unbacktested, display only)
 
@@ -96,7 +96,7 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Notes from the engine
 
-NO is the market-anchored pick at 59% to win (range 51%–66%), confidence grade C (54/100). The independent model has SAC at 52% while the no-vig market has SAC at 40% with the headline weighting the model at lambda 0.10. Model and market disagree by 0.4 SD, which is flagged and widens the range; treat it as a reason to check inputs, not a signal. Expected margin is NO by 4.0 (10–90: -20.0 to +12.0 SAC) and the expected total is 230.4 (10–90: 207–256); projected score SAC 115.2, NO 114.6. Pace projects 101.4 possessions, +2.4 vs the league pace of 99.0; overtime probability 5.4%. The blended net-rating gap is -1.4 per 100 for SAC (player layer -0.8, results layer -4.9; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 2 vs 2 days 0.0 pts; Travel miles last 72h (per 1,000) NO 2502 mi +0.8 pts (shown, not in model).
+NO is the market-anchored pick at 59% to win (range 51%–66%), confidence grade C (54/100). The independent model has SAC at 52% while the no-vig market has SAC at 40% with the headline weighting the model at lambda 0.10. Model and market disagree by 0.4 SD, which is flagged and widens the range; treat it as a reason to check inputs, not a signal. Expected margin is NO by 4.0 (10–90: -20.0 to +12.0 SAC) and the expected total is 231.3 (10–90: 209–257); projected score SAC 115.2, NO 114.6. Pace projects 101.4 possessions, +2.4 vs the league pace of 99.0; overtime probability 5.3%. The blended net-rating gap is -1.4 per 100 for SAC (player layer -0.8, results layer -4.9; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 2 vs 2 days 0.0 pts; Travel miles last 72h (per 1,000) NO 2502 mi +0.8 pts (shown, not in model).
 
 NO at SAC already rules out Ben Simmons (SAC), Karlo Matkovic (NO) and Bennedict Mathurin (NO), which is baked into every scenario. Keegan Murray (SAC) has a 70% play probability; SAC win probability goes from 52% if he plays to 52% if he sits (-0.4 pts), the spread moves +0.1 and the total 0.0, with Precious Achiuwa +6.9 min, +11.5 usage pts, +3.5 pts and Leaky Black +4.1 min, +14.7 usage pts, +1.6 pts absorbing the minutes if he sits. Across 2 lineup scenarios the entropy is 0.88 bits; the most likely branch (70%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 8:30 PM ET (T-30m before the 9:00 PM ET tip).
 

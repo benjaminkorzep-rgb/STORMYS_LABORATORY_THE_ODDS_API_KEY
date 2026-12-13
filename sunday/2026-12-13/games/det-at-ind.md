@@ -1,6 +1,6 @@
 # DET at IND — Sun 5:00 PM ET
 
-Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
 **Line:** DraftKings: IND -1.5, total 218.5, ML IND -114 / DET -104 · opened IND +1.5, total 216.5
 
@@ -71,18 +71,18 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Ivica Zubac (IND) | REB | 11.5 (10.5) | 6.9 (2.6–11.1) | under | 92% | +106 / -139 |
-| Tyrese Haliburton (IND) | AST | 6.5 | 3.7 (0.5–7) | under | 87% | -145 / +110 |
+| Tyrese Haliburton (IND) | AST | 7.5 (6.5) | 3.7 (0.5–7) | under | 93% | +113 / -149 |
+| Ivica Zubac (IND) | REB | 11.5 (10.5) | 6.9 (2.6–11.1) | under | 92% | +106 / -140 |
 | Kevin Huerter (DET) | PTS | 10.5 | 14.6 (7.8–21.3) | over | 78% | -114 / -112 |
-| Ausar Thompson (DET) | AST | 6.5 | 4.5 (1.1–7.9) | under | 77% | +111 / -146 |
-| Duncan Robinson (DET) | PRA | 18.5 | 25.2 (13.8–36.6) | over | 77% | -125 / -105 |
+| Ausar Thompson (DET) | AST | 6.5 | 4.5 (1.1–7.9) | under | 77% | +112 / -148 |
 | Ivica Zubac (IND) | PRA | 24.5 | 19.7 (11.2–28.3) | under | 76% | -125 / -105 |
 | Kevin Huerter (DET) | PRA | 17.5 | 22.1 (13.3–30.9) | over | 75% | -129 / -102 |
-| Duncan Robinson (DET) | PTS | 14.5 (13.5) | 19.2 (9.9–28.4) | over | 74% | -101 / -126 |
-| Tolu Smith (DET) | REB | 6.5 | 4.1 (0–10.3) | under | 72% | +111 / -146 |
-| Ausar Thompson (DET) | PTS | 11.5 | 14.3 (7.8–20.8) | over | 71% | -113 / -113 |
-| Aaron Nesmith (IND) | AST | 1.5 | 2.5 (0–5.1) | over | 69% | -192 / +145 |
-| Daniss Jenkins (DET) | FG3M | 1.5 | 2.3 (0.1–4.6) | over | 68% | -170 / +128 |
+| Duncan Robinson (DET) | PTS | 14.5 (13.5) | 19.2 (9.9–28.4) | over | 74% | -107 / -120 |
+| Duncan Robinson (DET) | PRA | 19.5 (18.5) | 25.2 (13.8–36.6) | over | 74% | -104 / -127 |
+| Tolu Smith (DET) | REB | 6.5 | 4.1 (0–10.3) | under | 72% | +112 / -147 |
+| Ausar Thompson (DET) | PTS | 11.5 | 14.3 (7.8–20.8) | over | 71% | -109 / -117 |
+| Daniss Jenkins (DET) | PTS | 14.5 (15.5) | 17.5 (10.3–24.7) | over | 70% | -106 / -120 |
+| Tyrese Haliburton (IND) | PRA | 26.5 (25.5) | 22.1 (11.4–32.8) | under | 70% | -105 / -126 |
 
 ## Research modules (v2, unbacktested, display only)
 

@@ -1,6 +1,6 @@
 # LAC at SA — Sun 7:00 PM ET
 
-Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
 **Line:** DraftKings: SA -6.5, total 221.5, ML SA -237 / LAC +196 · opened SA -7.5, total 221.5
 
@@ -69,7 +69,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no player prop lines for this game when this was built. They usually post during the morning.
+51 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+
+| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
+|---|---|---|---|---|---|---|
+| Tobias Harris (SA) | PTS | 9.5 | 0 (0–0) | under | 100% | -101 / -126 |
+| Tobias Harris (SA) | REB | 3.5 | 0 (0–0) | under | 100% | -115 / -115 |
+| Brandon Ingram (LAC) | PRA | 31.5 | 21.8 (13.2–30.4) | under | 93% | -113 / -116 |
+| Luke Kornet (SA) | REB | 7.5 (6.5) | 3.8 (0.3–7.3) | under | 91% | +107 / -142 |
+| Brandon Ingram (LAC) | PTS | 20.5 | 14 (7.5–20.5) | under | 90% | -123 / -103 |
+| Darius Garland (LAC) | PRA | 28.5 | 21.1 (12.5–29.6) | under | 87% | -108 / -122 |
+| Tobias Harris (SA) | FG3M | 0.5 | 0 (0–0) | under | 84% | -173 / +130 |
+| Darius Garland (LAC) | AST | 6.5 | 4.1 (0.9–7.4) | under | 83% | -139 / +106 |
+| Stephon Castle (SA) | AST | 7.5 | 5.2 (1.6–8.8) | under | 79% | -143 / +109 |
+| Isaiah Jackson (LAC) | REB | 5.5 | 3.4 (0–6.8) | under | 79% | -137 / +104 |
+| Darius Garland (LAC) | PTS | 18.5 | 14.5 (7.8–21.2) | under | 78% | -114 / -112 |
+| Stephon Castle (SA) | PRA | 36.5 | 31.4 (21.5–41.2) | under | 75% | -117 / -112 |
 
 ## Research modules (v2, unbacktested, display only)
 
