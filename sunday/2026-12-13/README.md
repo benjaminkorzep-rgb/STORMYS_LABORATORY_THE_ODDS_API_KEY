@@ -1,6 +1,6 @@
 # NBA slate — 2026-12-13
 
-Built 2026-12-13T05:32:18.557Z from free ESPN data on branch `claude/posthoc-grade-and-sunday` (engine v1 numbers, v2 research modules attached for display). **This is prep, not locked picks.** The snapshot job on the main branch rebuilds every 20 minutes with fresh lines and injuries, and the pick logger locks inside 6 hours of tip.
+Built 2026-12-13T05:36:50.512Z from free ESPN data on branch `claude/posthoc-grade-and-sunday` (engine v1 numbers, v2 research modules attached for display). **This is prep, not locked picks.** The snapshot job on the main branch rebuilds every 20 minutes with fresh lines and injuries, and the pick logger locks inside 6 hours of tip.
 
 | Tip (ET) | Game | Line | Model margin (home) | Model total | Spread lean | Total lean | Props read | Report |
 |---|---|---|---|---|---|---|---|---|

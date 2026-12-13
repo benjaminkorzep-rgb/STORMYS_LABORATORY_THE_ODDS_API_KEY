@@ -1,8 +1,8 @@
 # DET at IND — Sun 5:00 PM ET
 
-Prepared 2026-12-13T05:32:18.557Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: IND -1.5, total 218.5, ML IND -114 / DET -104 · opened IND +1.5, total 216.5
+**Line:** Draft Kings: IND -1.5, total 218.5, ML IND -114 / DET -104 · opened IND +1.5, total 216.5
 
 **Venue / TV:** Gainbridge Fieldhouse · DAZN IND
 

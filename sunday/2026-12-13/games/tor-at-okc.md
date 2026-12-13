@@ -1,8 +1,8 @@
 # TOR at OKC — Sun 3:30 PM ET
 
-Prepared 2026-12-13T05:32:18.557Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: OKC -4.5, total 223.5, ML OKC -184 / TOR +154 · opened OKC -5.5, total 224.5
+**Line:** Draft Kings: OKC -4.5, total 223.5, ML OKC -184 / TOR +154 · opened OKC -5.5, total 224.5
 
 **Venue / TV:** Paycom Center · KSBI, Thunder App
 

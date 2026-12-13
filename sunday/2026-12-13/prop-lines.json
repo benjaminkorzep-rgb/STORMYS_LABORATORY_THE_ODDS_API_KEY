@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-13T05:32:20.606Z",
+ "fetchedAt": "2026-12-13T05:36:52.620Z",
  "note": "ESPN propBets read for prep only; the pick logger re-reads before it locks",
  "stats": {
   "401910098": {
@@ -22,21 +22,21 @@
   },
   "401910100": {
    "status": 200,
-   "items": 621,
+   "items": 689,
    "offers": 0,
-   "unknownMarket": 228,
+   "unknownMarket": 285,
    "noAthlete": 0,
    "noLine": 0,
-   "oneSided": 340
+   "oneSided": 351
   },
   "401910101": {
    "status": 200,
-   "items": 10,
+   "items": 82,
    "offers": 0,
    "unknownMarket": 0,
    "noAthlete": 0,
    "noLine": 0,
-   "oneSided": 5
+   "oneSided": 41
   },
   "401910102": {
    "status": 404,

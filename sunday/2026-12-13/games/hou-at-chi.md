@@ -1,8 +1,8 @@
 # HOU at CHI — Sun 6:00 PM ET
 
-Prepared 2026-12-13T05:32:18.557Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: CHI +10.5, total 226.5, ML CHI +348 / HOU -448 · opened CHI +11.5, total 224.5
+**Line:** Draft Kings: CHI +10.5, total 226.5, ML CHI +348 / HOU -448 · opened CHI +11.5, total 224.5
 
 **Venue / TV:** United Center
 
