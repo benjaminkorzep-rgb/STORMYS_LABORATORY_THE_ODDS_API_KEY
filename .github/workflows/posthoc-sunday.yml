@@ -1,0 +1,91 @@
+# Lives only on branch claude/posthoc-grade-and-sunday. Runs on GitHub's free runners because ESPN is reachable from there.
+# 1) grade: waits for Saturday's finals, grades the frozen projections (POST-HOC CHECK, never the pick-ledger).
+# 2) sunday: builds Sunday's slate (v1 engine + v2 display modules), prop lines and markdown reports.
+# 3) refresh-early / refresh-morning: rebuild Sunday's slate around 6:30 AM and 10 AM ET with newer lines and injuries.
+# Writes only under posthoc/ and sunday/ on this branch. Does not touch snapshot.yml, main, snapshot-data or pick-ledger.
+name: posthoc-sunday
+on:
+  push:
+    branches: [claude/posthoc-grade-and-sunday]
+    paths: ["posthoc/*.mjs", "posthoc/lib/**", "sunday/*.mjs", ".github/workflows/posthoc-sunday.yml"]
+permissions: { contents: write }
+concurrency: { group: posthoc-sunday, cancel-in-progress: true }
+env:
+  GRADE_DIR: posthoc/2026-12-12
+  SLATE_DATE: "2026-12-13"
+  SLATE_DIR: sunday/2026-12-13
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Wait for finals, then grade (post-hoc)
+        env: { WAIT_MINUTES: "220" }
+        run: node posthoc/grade.mjs "$GRADE_DIR"
+      - name: Commit grades
+        run: |
+          git config user.name "posthoc-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$GRADE_DIR"; git commit -qm "post-hoc check: grade $GRADE_DIR against ESPN finals" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  sunday:
+    needs: grade
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Player data for Sunday's teams
+        env: { DAILY_OUT: "sunday/2026-12-13/daily.json" }
+        run: node sunday/build-daily-for.mjs
+      - name: Sunday slate, prop lines, reports
+        run: node sunday/build-slate.mjs "$SLATE_DIR"
+      - name: Commit Sunday prep
+        run: |
+          git config user.name "posthoc-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$SLATE_DIR"; git commit -qm "Sunday prep: $SLATE_DATE slate built $(date -u +%FT%TZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  refresh-early:
+    needs: sunday
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Wait until 11:30 UTC (6:30 AM ET) or 340 minutes
+        run: |
+          T=$(date -u -d "2026-12-13 11:30" +%s); N=$(date +%s); S=$(( T - N )); [ $S -gt 20400 ] && S=20400; [ $S -gt 0 ] && sleep $S || true
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rebuild Sunday slate with newer lines and injuries
+        run: node sunday/build-slate.mjs "$SLATE_DIR"
+      - name: Commit refresh
+        run: |
+          git config user.name "posthoc-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$SLATE_DIR"; git commit -qm "Sunday prep refresh $(date -u +%FT%TZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  refresh-morning:
+    needs: refresh-early
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Wait until 15:00 UTC (10 AM ET)
+        run: |
+          T=$(date -u -d "2026-12-13 15:00" +%s); N=$(date +%s); S=$(( T - N )); [ $S -gt 20400 ] && S=20400; [ $S -gt 0 ] && sleep $S || true
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rebuild player data and Sunday slate
+        env: { DAILY_OUT: "sunday/2026-12-13/daily.json" }
+        run: node sunday/build-daily-for.mjs && node sunday/build-slate.mjs "$SLATE_DIR"
+      - name: Commit refresh
+        run: |
+          git config user.name "posthoc-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$SLATE_DIR"; git commit -qm "Sunday prep refresh $(date -u +%FT%TZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
