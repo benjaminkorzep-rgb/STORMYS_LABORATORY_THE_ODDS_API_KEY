@@ -1,8 +1,8 @@
 # HOU at CHI — Sun 6:00 PM ET
 
-Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** Draft Kings: CHI +10.5, total 226.5, ML CHI +348 / HOU -448 · opened CHI +11.5, total 224.5
+**Line:** DraftKings: CHI +10.5, total 226.5, ML CHI +348 / HOU -448 · opened CHI +11.5, total 224.5
 
 **Venue / TV:** United Center
 
@@ -59,7 +59,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.
+48 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+
+| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
+|---|---|---|---|---|---|---|
+| Alperen Sengun (HOU) | PRA | 38.5 | 29.6 (17.3–41.9) | under | 82% | -112 / -117 |
+| Nic Claxton (CHI) | PTS | 6.5 | 10.7 (4.6–16.8) | over | 81% | -110 / -115 |
+| Amen Thompson (HOU) | PRA | 26.5 | 21 (12.3–29.6) | under | 79% | -116 / -113 |
+| Kevin Durant (HOU) | PRA | 29.5 | 23.9 (15–32.8) | under | 79% | -105 / -125 |
+| Fred VanVleet (HOU) | AST | 5.5 | 3.7 (0.6–6.8) | under | 77% | +102 / -134 |
+| Alperen Sengun (HOU) | REB | 9.5 | 7 (2.5–11.4) | under | 76% | -113 / -117 |
+| Jabari Smith Jr. (HOU) | REB | 6.5 | 4.8 (1.4–8.2) | under | 74% | +111 / -146 |
+| Buddy Hield (CHI) | PTS | 11.5 (12.5) | 15.6 (6.9–24.3) | over | 73% | -123 / -103 |
+| Alperen Sengun (HOU) | PTS | 21.5 | 17.7 (9.3–26.1) | under | 72% | -112 / -114 |
+| Fred VanVleet (HOU) | PRA | 20.5 | 17.1 (9.6–24.7) | under | 72% | -103 / -127 |
+| Kevin Durant (HOU) | PTS | 19.5 | 16.4 (9.4–23.3) | under | 72% | -115 / -111 |
+| Marcus Smart (HOU) | FG3M | 0.5 | 1.1 (0–2.7) | over | 72% | -185 / +140 |
 
 ## Research modules (v2, unbacktested, display only)
 

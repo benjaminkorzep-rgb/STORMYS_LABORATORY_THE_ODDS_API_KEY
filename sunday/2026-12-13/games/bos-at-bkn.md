@@ -1,8 +1,8 @@
 # BOS at BKN — Sun 3:00 PM ET
 
-Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** Draft Kings: BKN +8.5, total 212.5, ML BKN +261 / BOS -324 · opened BKN +8.5, total 211.5
+**Line:** DraftKings: BKN +8.5, total 212.5, ML BKN +261 / BOS -324 · opened BKN +8.5, total 211.5
 
 **Venue / TV:** Barclays Center · DAZN (YES)
 
@@ -68,7 +68,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.
+45 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+
+| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
+|---|---|---|---|---|---|---|
+| Jayson Tatum (BOS) | PRA | 40.5 (41.5) | 33 (22.9–43.2) | under | 83% | -123 / -107 |
+| Jayson Tatum (BOS) | PTS | 26.5 | 21.7 (13.8–29.5) | under | 78% | -111 / -115 |
+| Neemias Queta (BOS) | PRA | 19.5 | 15.1 (7.7–22.5) | under | 78% | -102 / -128 |
+| Paul George (BOS) | PTS | 18.5 | 14.8 (8–21.6) | under | 76% | -106 / -121 |
+| Neemias Queta (BOS) | REB | 6.5 | 4.7 (1.3–8.2) | under | 75% | -128 / -102 |
+| Danny Wolf (BKN) | PTS | 8.5 | 11.5 (5.6–17.4) | over | 74% | -103 / -124 |
+| Jayson Tatum (BOS) | AST | 6.5 | 4.8 (1.3–8.3) | under | 73% | +120 / -158 |
+| Paul George (BOS) | PRA | 26.5 | 22.3 (13.4–31.3) | under | 73% | -119 / -110 |
+| Julius Randle (BKN) | REB | 6.5 | 5 (1.5–8.5) | under | 71% | +102 / -135 |
+| Day'Ron Sharpe (BKN) | REB | 7.5 | 5.9 (2.1–9.8) | under | 70% | -143 / +108 |
+| Derrick White (BOS) | PRA | 22.5 (23.5) | 19.5 (11.7–27.3) | under | 69% | -124 / -106 |
+| Derrick White (BOS) | FG3M | 2.5 | 1.8 (0–3.7) | under | 69% | +123 / -163 |
 
 ## Research modules (v2, unbacktested, display only)
 

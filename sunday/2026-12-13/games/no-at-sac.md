@@ -1,8 +1,8 @@
 # NO at SAC — Sun 9:00 PM ET
 
-Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** Draft Kings: SAC +4.5, total 230.5, ML SAC +140 / NO -166 · opened SAC +4.5, total 229.5
+**Line:** DraftKings: SAC +4.5, total 230.5, ML SAC +140 / NO -166 · opened SAC +4.5, total 229.5
 
 **Venue / TV:** Golden 1 Center · GCSEN, Pelicans.com
 
@@ -65,7 +65,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.
+49 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+
+| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
+|---|---|---|---|---|---|---|
+| Domantas Sabonis (SAC) | PRA | 31.5 | 21.9 (12.1–31.7) | under | 90% | -122 / -108 |
+| Darius Acuff Jr. (SAC) | PRA | 35.5 | 27.2 (18–36.4) | under | 88% | -107 / -123 |
+| Zion Williamson (NO) | PRA | 32.5 | 24.2 (14.9–33.4) | under | 87% | -120 / -110 |
+| Zion Williamson (NO) | PTS | 23.5 | 17 (9.7–24.3) | under | 87% | -113 / -113 |
+| Darius Acuff Jr. (SAC) | AST | 7.5 | 4.6 (1.2–8) | under | 86% | -101 / -130 |
+| Domantas Sabonis (SAC) | REB | 11.5 | 7.9 (3.1–12.7) | under | 83% | -130 / -101 |
+| Darius Acuff Jr. (SAC) | PTS | 24.5 | 19 (11.6–26.3) | under | 83% | -106 / -120 |
+| Jeremiah Fears (NO) | PRA | 25.5 | 19.2 (10.8–27.7) | under | 83% | -118 / -112 |
+| Jeremiah Fears (NO) | AST | 5.5 | 3.5 (0.5–6.5) | under | 80% | +103 / -136 |
+| Domantas Sabonis (SAC) | PTS | 14.5 | 10.9 (4.8–17) | under | 78% | -109 / -117 |
+| Jeremiah Fears (NO) | PTS | 15.5 | 12 (5.8–18.2) | under | 77% | -119 / -107 |
+| Yves Missi (NO) | REB | 5.5 | 3.8 (0.4–7.2) | under | 74% | -144 / +109 |
 
 ## Research modules (v2, unbacktested, display only)
 

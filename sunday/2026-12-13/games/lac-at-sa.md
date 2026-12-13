@@ -1,8 +1,8 @@
 # LAC at SA — Sun 7:00 PM ET
 
-Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** Draft Kings: SA -6.5, total 221.5, ML SA -237 / LAC +196 · opened SA -7.5, total 221.5
+**Line:** DraftKings: SA -6.5, total 221.5, ML SA -237 / LAC +196 · opened SA -7.5, total 221.5
 
 **Venue / TV:** Frost Bank Center · DAZN SAS, ClipperVision
 
@@ -69,7 +69,7 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.
+ESPN had no player prop lines for this game when this was built. They usually post during the morning.
 
 ## Research modules (v2, unbacktested, display only)
 

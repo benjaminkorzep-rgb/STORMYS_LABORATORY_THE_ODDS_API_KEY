@@ -1,8 +1,8 @@
 # TOR at OKC — Sun 3:30 PM ET
 
-Prepared 2026-12-13T05:36:50.512Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T05:41:04.114Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** Draft Kings: OKC -4.5, total 223.5, ML OKC -184 / TOR +154 · opened OKC -5.5, total 224.5
+**Line:** DraftKings: OKC -4.5, total 223.5, ML OKC -184 / TOR +154 · opened OKC -5.5, total 224.5
 
 **Venue / TV:** Paycom Center · KSBI, Thunder App
 
@@ -66,7 +66,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.
+66 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+
+| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
+|---|---|---|---|---|---|---|
+| Aday Mara (OKC) | PTS | 9.5 | 14.6 (8–21.3) | over | 84% | -126 / -101 |
+| Jakob Poeltl (TOR) | REB | 8.5 | 5.6 (1.8–9.4) | under | 84% | -106 / -124 |
+| Kenrich Williams (OKC) | PTS | 7.5 | 11.7 (5.9–17.5) | over | 82% | -124 / -103 |
+| Kenrich Williams (OKC) | PRA | 13.5 | 17.8 (10.3–25.3) | over | 77% | -110 / -120 |
+| Immanuel Quickley (TOR) | AST | 6.5 | 4.6 (1.2–8.1) | under | 76% | -143 / +108 |
+| Isaiah Hartenstein (OKC) | PTS | 7.5 | 10.5 (5–15.9) | over | 76% | -145 / +114 |
+| Alex Caruso (OKC) | PTS | 7.5 (8.5) | 11.1 (4.5–17.6) | over | 76% | -130 / +102 |
+| Shai Gilgeous-Alexander (OKC) | AST | 5.5 | 3.8 (0.7–6.9) | under | 76% | +114 / -150 |
+| Aday Mara (OKC) | PRA | 19.5 (18.5) | 24.2 (15.1–33.3) | over | 75% | -108 / -122 |
+| Scottie Barnes (TOR) | AST | 5.5 | 3.9 (0.8–7) | under | 75% | -130 / -101 |
+| Scottie Barnes (TOR) | PRA | 38.5 (39.5) | 33.3 (22.9–43.6) | under | 74% | -121 / -109 |
+| Ajay Mitchell (OKC) | AST | 4.5 (3.5) | 3.1 (0.3–5.9) | under | 74% | +122 / -161 |
 
 ## Research modules (v2, unbacktested, display only)
 
