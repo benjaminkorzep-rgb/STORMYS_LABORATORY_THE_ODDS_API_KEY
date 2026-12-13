@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildSnapshot } from '../core/snapshot.js';
 import { espnPropBets } from '../core/adapters/espn.js';
-import { parseEspnPropBets } from '../posthoc/lib/ledger-sources.js';
+import { readPropLines } from '../posthoc/lib/espn-prop-lines.js';
 import { gameReport, slateIndex, slug, propCalls } from './render.mjs';
 
 const DATE = process.env.SLATE_DATE; const dir = process.argv[2];
@@ -25,7 +25,7 @@ notes.push(`ESPN calls: ${snap.source.calls.filter(c => c.ok).length}/${snap.sou
 const offersById = {}, propStats = {}, rawSample = {};
 for (const g of snap.games) {
   const pb = await espnPropBets(fetch, { eventId: g.id }); await new Promise(r => setTimeout(r, 300));
-  const { offers, stats } = pb.ok ? parseEspnPropBets(pb.data, { gameId: g.id }) : { offers: [], stats: { httpStatus: pb.status } };
+  const { offers, stats } = pb.ok ? readPropLines(pb.data, { gameId: g.id }) : { offers: [], stats: { httpStatus: pb.status } };
   offersById[g.id] = offers; propStats[g.id] = { status: pb.status, ...stats };
   // Raw shape sample (the shared parser read 0 two-sided offers on the first build): type-name counts and a few items per type.
   const items = Array.isArray(pb.data?.items) ? pb.data.items : [];

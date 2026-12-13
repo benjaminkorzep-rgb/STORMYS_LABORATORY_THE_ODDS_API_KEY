@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { espnScoreboard, espnSummary, espnPropBets } from '../core/adapters/espn.js';
 import { parseBoxPlayers, parsePickcenter } from '../engine/backfill.mjs';
-import { parseEspnPropBets } from './lib/ledger-sources.js';
+import { readPropLines } from './lib/espn-prop-lines.js';
 
 const dir = process.argv[2];
 const P = JSON.parse(readFileSync(join(dir, 'projections.json'), 'utf8'));
@@ -76,7 +76,7 @@ for (const g of P.games) {
 
   // prop lines, fetched now (after the game). Labelled as such; may be stale, closing, or gone.
   const pb = await espnPropBets(fetch, { eventId: g.id }); await sleep(300);
-  const { offers, stats } = pb.ok ? parseEspnPropBets(pb.data, { gameId: g.id }) : { offers: [], stats: { error: pb.status } };
+  const { offers, stats } = pb.ok ? readPropLines(pb.data, { gameId: g.id }) : { offers: [], stats: { error: pb.status } };
   gr.propLines = { fetched: pb.ok, status: pb.status, ...stats };
   for (const o of offers) {
     const pr = playerRows.find(x => x.game === gr.matchup && String(x.id) === String(o.playerId));
@@ -127,8 +127,8 @@ L.push('## Player projections by stat', '', 'Band = the model\'s 10th–90th per
 for (const s of STATS) { const x = H.playersByStat[s]; L.push(`| ${s.toUpperCase()} | ${x.n} | ${x.bandHitPct ?? '—'}% | ${x.mae ?? '—'} | ${x.bias ?? '—'} | ${x.overBand} | ${x.underBand} |`); }
 L.push('');
 const pl = H.propLinesByStat;
-L.push('## Versus prop lines (lines fetched after the game — may be stale or missing)', '');
-if (!pl.all.n) L.push('No two-sided prop lines were available from ESPN after the games, so there is no record against lines for this slate.', '');
+L.push('## Versus prop lines', '', 'Lines are the ESPN BET player-prop lines ESPN still served after the games (most likely the last pre-game lines; not saved before tip, so not verified). The model\'s lean is its mean versus the line.', '');
+if (!pl.all.n) L.push('ESPN served no readable player prop lines for these games after they finished.', '');
 else { L.push('| Stat | Record |', '|---|---|'); for (const s of [...STATS, 'all']) if (pl[s].n) L.push(`| ${s.toUpperCase()} | ${pct(pl[s])} |`); L.push(''); }
 L.push('## Games', '', '| Game | Final | Winner | ATS | O/U | Margin err | Total err | Note |', '|---|---|---|---|---|---|---|---|');
 for (const g of games) {

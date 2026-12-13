@@ -29,7 +29,7 @@ export function propCalls(g, offers = []) {
   return offers.map(o => {
     const p = byId.get(String(o.playerId)); const pr = p?.proj?.[o.market]; if (!pr) return null;
     const po = pOver(pr, o.line); const side = po >= 0.5 ? 'over' : 'under';
-    return { player: p.name, team: p.team, market: o.market, line: o.line, mean: pr.mean, p10: pr.p10, p90: pr.p90, side, pSide: side === 'over' ? po : 1 - po, overPrice: o.overPrice, underPrice: o.underPrice, pPlay: p.pPlay, minMean: p.min?.mean };
+    return { player: p.name, team: p.team, market: o.market, line: o.line, openLine: o.openLine ?? null, mean: pr.mean, p10: pr.p10, p90: pr.p90, side, pSide: side === 'over' ? po : 1 - po, prices: o.prices || [o.overPrice, o.underPrice], pPlay: p.pPlay, minMean: p.min?.mean };
   }).filter(Boolean).sort((a, b) => b.pSide - a.pSide);
 }
 
@@ -66,10 +66,10 @@ export function gameReport(g, snap, offers = []) {
   // props
   const calls = propCalls(g, offers);
   L.push('## Prop lines vs the model', '');
-  if (!offers.length) L.push('ESPN had no two-sided player prop lines for this game when this was built. The pick logger re-reads them before it locks.', '');
+  if (!offers.length) L.push('ESPN had no player prop lines for this game when this was built. They usually post during the morning.', '');
   else {
-    L.push(`${offers.length} two-sided lines read from ESPN. Rough model probability uses a normal curve fitted to each projection range; the logger's own edge rule decides locks.`, '', '| Player | Market | Line | Model | Lean | Model chance | Price O/U |', '|---|---|---|---|---|---|---|');
-    for (const x of calls.slice(0, 12)) L.push(`| ${x.player} (${x.team}) | ${x.market.toUpperCase()} | ${x.line} | ${x.mean} (${x.p10}–${x.p90}) | ${x.side} | ${pc(x.pSide)} | ${x.overPrice ?? '—'} / ${x.underPrice ?? '—'} |`);
+    L.push(`${offers.length} ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:`, '', '| Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |', '|---|---|---|---|---|---|---|');
+    for (const x of calls.slice(0, 12)) L.push(`| ${x.player} (${x.team}) | ${x.market.toUpperCase()} | ${x.line}${x.openLine != null && x.openLine !== x.line ? ` (${x.openLine})` : ''} | ${x.mean} (${x.p10}–${x.p90}) | ${x.side} | ${pc(x.pSide)} | ${(x.prices || []).filter(v => v != null).join(' / ') || '—'} |`);
     L.push('');
   }
   // v2 notes
