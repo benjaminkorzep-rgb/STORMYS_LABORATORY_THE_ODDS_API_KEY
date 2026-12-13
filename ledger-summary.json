@@ -8,6 +8,7 @@
   "over": 0,
   "under": 0
  },
+ "unlabelledMarket": 0,
  "hitRate": null,
  "flatRoi": null,
  "model": {
@@ -49,7 +50,7 @@
   "status": "collecting: 0/300 graded"
  },
  "lastRun": {
-  "at": "2026-12-13T05:18:37.960Z",
+  "at": "2026-12-13T05:46:54.693Z",
   "propFetches": [],
   "locked": 0,
   "skipped": {},
