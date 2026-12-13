@@ -33,7 +33,7 @@ export const MARKET_BASELINE = Object.freeze({
 });
 export const SHEET_COLUMNS = ['Pick occurrence ID', 'Snapshot or list ID', 'League', 'Game ID', 'Start UTC', 'Player ID', 'Player', 'Prop type', 'Side', 'Line', 'Decimal price', 'Book', 'Source', 'Fetched UTC', 'As-of UTC', 'Confirmed UTC', 'Model version', 'P model', 'P market power', 'P active', 'Opportunity mean', 'P >=1 carry', '3-game snaps', 'Reliability error', 'Edge', 'EV', 'Result', 'Actual', 'Close original-line odds'];
 
-const FROZEN = ['id', 'snapshotId', 'league', 'gameId', 'startUtc', 'playerId', 'player', 'team', 'market', 'side', 'line', 'decimalPrice', 'otherDecimalPrice', 'book', 'source', 'fetchedUtc', 'asOfUtc', 'confirmedUtc', 'modelVersion', 'pModel', 'pMarket', 'pActive', 'oppMean', 'edge', 'ev'];
+const FROZEN = ['id', 'snapshotId', 'league', 'gameId', 'startUtc', 'playerId', 'player', 'team', 'market', 'side', 'line', 'decimalPrice', 'otherDecimalPrice', 'book', 'source', 'fetchedUtc', 'asOfUtc', 'confirmedUtc', 'modelVersion', 'pModel', 'pMarket', 'pActive', 'oppMean', 'edge', 'ev', 'sidesLabelled'];
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const round = (x, d = 4) => (isNum(x) ? Math.round(x * 10 ** d) / 10 ** d : null);
@@ -109,6 +109,22 @@ export function offersFromSnapshot(snap) {
   return out;
 }
 
+// Market view of one offer, per side. Labelled offers: power no-vig on over/under.
+// Unlabelled pair (ESPN today: two prices, no side named, order not fixed): nothing is guessed. Each side is
+// judged against the dearer of the two prices, so the market chance used is the higher one and the price used
+// is the shorter one. A pick from such a pair can only understate its edge, never overstate it.
+export function marketSides(of) {
+  const dOver = toDecimal(of.overPrice), dUnder = toDecimal(of.underPrice);
+  const mOver = powerNoVig(dOver, dUnder);
+  if (mOver != null) return { labelled: true, over: { p: mOver, dec: dOver, other: dUnder }, under: { p: 1 - mOver, dec: dUnder, other: dOver } };
+  const pair = Array.isArray(of.prices) && of.prices.length === 2 ? of.prices.map(toDecimal) : null;
+  if (!pair || !(pair[0] > 1) || !(pair[1] > 1)) return null;
+  const qa = powerNoVig(pair[0], pair[1]);
+  if (qa == null) return null;
+  const worst = { p: Math.max(qa, 1 - qa), dec: Math.min(pair[0], pair[1]), other: Math.max(pair[0], pair[1]) };
+  return { labelled: false, over: worst, under: worst };
+}
+
 const minutesTo = (iso, now) => (Date.parse(iso) - now.getTime()) / 60000;
 
 // ------------------------------------------------------------ lock
@@ -140,17 +156,16 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
     if (taken.has(key)) { skip('alreadyLocked'); continue; }
     if (isNum(pl.pPlay) && pl.pPlay < o.minPActive) { skip('mayNotPlay'); continue; }
     const line = Number(of.line);
-    const dOver = toDecimal(of.overPrice), dUnder = toDecimal(of.underPrice);
-    const mOver = powerNoVig(dOver, dUnder);
-    if (!isNum(line) || mOver == null) { skip('noTwoSidedPrice'); continue; }
+    const mk = marketSides(of);
+    if (!isNum(line) || !mk) { skip('noTwoSidedPrice'); continue; }
     const pOver = pOverFromBand(pl.proj?.[market], line);
     if (pOver == null) { skip('noBand'); continue; }
     let best = null;
     for (const side of o.sides) {
       const pModel = side === 'over' ? pOver : 1 - pOver;
-      const pMarket = side === 'over' ? mOver : 1 - mOver;
+      const pMarket = mk[side].p;
       const edge = pModel - pMarket;
-      if (edge >= o.minEdge && (!best || edge > best.edge)) best = { side, pModel, pMarket, edge, dec: side === 'over' ? dOver : dUnder, other: side === 'over' ? dUnder : dOver };
+      if (edge >= o.minEdge && (!best || edge > best.edge)) best = { side, pModel, pMarket, edge, dec: mk[side].dec, other: mk[side].other };
     }
     if (!best) { skip('noEdge'); continue; }
     const confirmedUtc = now.toISOString();
@@ -161,7 +176,7 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
       decimalPrice: round(best.dec, 4), otherDecimalPrice: round(best.other, 4), book: of.book || null, source: of.source || null,
       fetchedUtc: of.fetchedUtc || null, asOfUtc: asOf, confirmedUtc, modelVersion,
       pModel: round(best.pModel), pMarket: round(best.pMarket), pActive: isNum(pl.pPlay) ? pl.pPlay : null,
-      oppMean: isNum(pl.min?.mean) ? pl.min.mean : null, edge: round(best.edge), ev: round(best.pModel * best.dec - 1),
+      oppMean: isNum(pl.min?.mean) ? pl.min.mean : null, edge: round(best.edge), ev: round(best.pModel * best.dec - 1), sidesLabelled: mk.labelled,
     };
     pick.hash = pickHash(pick);
     L.picks.push(Object.freeze(pick));
@@ -182,11 +197,9 @@ export function recordCloses(ledger, offers, { now = new Date() } = {}) {
     if (!(now < new Date(p.startUtc))) continue; // frozen once the game tips
     const of = byKey.get(`${p.gameId}|${p.playerId}|${p.market}|${p.line}`);
     if (!of) continue;
-    const dOver = toDecimal(of.overPrice), dUnder = toDecimal(of.underPrice);
-    const dec = p.side === 'over' ? dOver : dUnder, other = p.side === 'over' ? dUnder : dOver;
-    const pm = powerNoVig(dec, other);
-    if (!(dec > 1) || pm == null) continue;
-    ledger.closes[p.id] = { decimalPrice: round(dec), pMarket: round(pm), at: now.toISOString(), book: of.book || null };
+    const mk = marketSides(of);
+    if (!mk || !(mk[p.side].dec > 1)) continue;
+    ledger.closes[p.id] = { decimalPrice: round(mk[p.side].dec), pMarket: round(mk[p.side].p), sidesLabelled: mk.labelled, at: now.toISOString(), book: of.book || null };
     n++;
   }
   return n;
@@ -269,6 +282,9 @@ export function summarize(ledger, baseline = MARKET_BASELINE) {
     pushes: rows.filter((r) => r.g?.result === 'push').length,
     voids: rows.filter((r) => r.g?.result === 'void').length,
     bySide: Object.fromEntries(['over', 'under'].map((sd) => [sd, decided.filter((r) => r.p.side === sd).length])),
+    // Picks priced from an unlabelled pair carry the dearer side's market chance, which flatters the market in the
+    // log-loss comparison: the promotion test stays conservative while this count is above zero.
+    unlabelledMarket: decided.filter((r) => r.p.sidesLabelled === false).length,
     hitRate: round(mean(y)),
     flatRoi: round(mean(decided.map((r) => (r.g.result === 'win' ? r.p.decimalPrice - 1 : -1)))),
     model, marketOnSamePicks: market,

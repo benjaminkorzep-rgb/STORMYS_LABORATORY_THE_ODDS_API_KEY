@@ -166,3 +166,52 @@ test('ESPN box score parser reads stats and DNPs', () => {
   assert.deepEqual(r.players['111'], { played: true, pts: 25, reb: 5, ast: 7, fg3m: 3 });
   assert.deepEqual(r.players['333'], { played: false });
 });
+
+// ---------------------------------------------------------------- ESPN today: unlabelled price pairs
+import { readFileSync } from 'node:fs';
+const REAL = JSON.parse(readFileSync(new URL('./fixtures/espn-propbets-sample.json', import.meta.url)));
+
+test('real ESPN prop items: two unlabelled items per line become one line-only offer; milestones and combos skipped', () => {
+  const g = REAL.games['401910098'];
+  const { offers, stats } = parseEspnPropBets({ items: g.items }, { gameId: '401910098' });
+  assert.equal(stats.unlabelledPairs, 5);
+  assert.equal(stats.offers, 5);
+  assert.deepEqual(offers.map((o) => o.market).sort(), ['ast', 'fg3m', 'pra', 'pts', 'reb']);
+  const pts = offers.find((o) => o.market === 'pts');
+  assert.equal(pts.line, 18.5);
+  assert.equal(pts.sidesLabelled, false);
+  assert.deepEqual([...pts.prices].sort(), ['-106', '-121']);
+  assert.equal('overPrice' in pts || 'underPrice' in pts, false); // no side guessed
+  const all = Object.entries(REAL.games).flatMap(([id, v]) => parseEspnPropBets({ items: v.items }, { gameId: id }).offers);
+  assert.ok(all.length >= 25 && all.every((o) => o.sidesLabelled === false && o.prices.length === 2));
+});
+
+test('unlabelled pair: both sides judged against the dearer price, so the edge is never overstated', () => {
+  const mk = L.marketSides({ prices: ['-106', '-121'] });
+  assert.equal(mk.labelled, false);
+  const qa = L.powerNoVig(L.toDecimal(-106), L.toDecimal(-121));
+  assert.ok(Math.abs(mk.over.p - Math.max(qa, 1 - qa)) < 1e-12 && mk.over.p > 0.5);
+  assert.deepEqual(mk.over, mk.under);
+  assert.equal(mk.over.dec, Math.min(L.toDecimal(-106), L.toDecimal(-121)));
+  // labelled offers keep their sides
+  const lab = L.marketSides({ overPrice: -150, underPrice: 130 });
+  assert.ok(lab.labelled && lab.over.p > 0.55 && Math.abs(lab.over.p + lab.under.p - 1) < 1e-12);
+  assert.equal(L.marketSides({ prices: ['-110'] }), null);
+});
+
+test('locks from an unlabelled pair with the conservative market chance, and records it', () => {
+  const now = at(60);
+  const pair = offer({ overPrice: undefined, underPrice: undefined, prices: ['-121', '-106'], sidesLabelled: false });
+  const { added } = L.lockPicks(L.emptyLedger(now), snapAt(now), [pair], { now });
+  assert.equal(added.length, 1);
+  const p = added[0];
+  const worst = L.marketSides(pair).over;
+  assert.equal(p.sidesLabelled, false);
+  assert.ok(Math.abs(p.pMarket - worst.p) < 1e-4 && p.pMarket > 0.5);
+  assert.equal(p.decimalPrice, Math.round(worst.dec * 1e4) / 1e4);
+  assert.ok(Math.abs(p.edge - (p.pModel - p.pMarket)) < 1e-4);
+  assert.equal(p.hash, L.pickHash(p));
+  // a pair whose dearer side leaves under 3 points of edge is skipped, even if the cheaper side would have cleared it
+  const tight = offer({ line: 22.5, overPrice: undefined, underPrice: undefined, prices: ['-150', '+125'] });
+  assert.equal(L.lockPicks(L.emptyLedger(now), snapAt(now), [tight], { now }).added.length, 0);
+});

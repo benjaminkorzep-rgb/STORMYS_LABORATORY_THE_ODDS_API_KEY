@@ -30,33 +30,50 @@ const priceOf = (x) => {
 const lineOf = (it) => numOf(it.current?.target?.value ?? it.current?.target ?? it.target?.value ?? it.target ?? it.line ?? it.total?.value ?? it.current?.total?.value ?? it.overUnder);
 
 // json: response of espnPropBets ({ items: [...] }). Returns { offers, stats }.
+// ESPN (seen 2026-12-13) serves each two-way prop as TWO items with the same athlete, type and line and no over/under
+// label, and their order is not fixed. Such a pair becomes an offer with `prices: [a, b]` and `sidesLabelled: false`:
+// the line is kept and no side is guessed. Items that do name a side still become overPrice / underPrice.
+// "... Milestones" items are alternate one-sided ladders, not the main line, and are skipped.
 export function parseEspnPropBets(json, { gameId, fetchedUtc = new Date().toISOString(), book = 'ESPN BET' } = {}) {
   const items = Array.isArray(json?.items) ? json.items : Array.isArray(json) ? json : [];
-  const stats = { items: items.length, offers: 0, unknownMarket: 0, noAthlete: 0, noLine: 0, oneSided: 0 };
+  const stats = { items: items.length, offers: 0, unlabelledPairs: 0, unknownMarket: 0, noAthlete: 0, noLine: 0, oneSided: 0, notAPair: 0 };
   const groups = new Map();
   for (const it of items) {
-    const market = marketOf(it.type?.name || it.type?.displayName || it.name || it.market);
+    const typeName = it.type?.name || it.type?.displayName || it.name || it.market || '';
+    const market = /milestone/i.test(typeName) ? null : marketOf(typeName);
     if (!market) { stats.unknownMarket++; continue; }
     const playerId = athleteIdOf(it.athlete);
     if (!playerId) { stats.noAthlete++; continue; }
-    const line = lineOf(it);
+    const line = lineOf(it) ?? numOf(it.odds?.total?.value);
     if (!isNum(line)) { stats.noLine++; continue; }
     const k = `${playerId}|${market}|${line}`;
-    const g = groups.get(k) || { gameId: String(gameId), playerId, player: it.athlete?.displayName || null, market, line, overPrice: null, underPrice: null, book: it.provider?.name || book, source: 'espn.propBets', fetchedUtc };
+    const g = groups.get(k) || { gameId: String(gameId), playerId, player: it.athlete?.displayName || null, market, line, overPrice: null, underPrice: null, unlabelled: [], book: it.provider?.name || book, source: 'espn.propBets', fetchedUtc };
     // Shape A: one item carries both sides.
     const o = priceOf(it.current?.over ?? it.over ?? it.overOdds), u = priceOf(it.current?.under ?? it.under ?? it.underOdds);
     if (o != null) g.overPrice = o;
     if (u != null) g.underPrice = u;
-    // Shape B: one item per side, side named in the item.
     if (o == null && u == null) {
-      const side = String(it.side || it.name || it.type?.name || '').toLowerCase();
+      const side = String(it.side || it.name || '').toLowerCase();
       const p = priceOf(it.odds ?? it.current?.odds ?? it.price);
-      if (/\bover\b/.test(side)) g.overPrice = p; else if (/\bunder\b/.test(side)) g.underPrice = p;
+      // Shape B: one item per side, side named in the item.
+      if (/\bover\b/.test(side)) g.overPrice = p;
+      else if (/\bunder\b/.test(side)) g.underPrice = p;
+      // Shape C (ESPN today): one item per side, no side named.
+      else if (p != null) g.unlabelled.push(p);
     }
     groups.set(k, g);
   }
   const offers = [];
-  for (const g of groups.values()) { if (g.overPrice == null || g.underPrice == null) { stats.oneSided++; continue; } offers.push(g); }
+  for (const g of groups.values()) {
+    const { unlabelled, ...offer } = g;
+    if (g.overPrice != null && g.underPrice != null) { offers.push({ ...offer, sidesLabelled: true }); continue; }
+    if (g.overPrice == null && g.underPrice == null && unlabelled.length === 2) {
+      offers.push({ ...offer, overPrice: undefined, underPrice: undefined, prices: unlabelled, sidesLabelled: false });
+      stats.unlabelledPairs++; continue;
+    }
+    if (unlabelled.length) stats.notAPair++; else stats.oneSided++;
+  }
+  for (const o of offers) { if (o.overPrice === undefined) delete o.overPrice; if (o.underPrice === undefined) delete o.underPrice; }
   stats.offers = offers.length;
   return { offers, stats };
 }
