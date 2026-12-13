@@ -22,7 +22,10 @@ export const DEFAULTS = Object.freeze({
   minLeadMin: 2,      // never lock inside 2 minutes of tip
   maxSnapshotAgeMin: 45, // refuse to lock from a stale snapshot
   minEdge: 0.03,      // model probability must beat the no-vig market by 3 points
-  minPActive: 0.85,   // skip players who might not play
+  minPActive: 0.85,   // hold back players who might not play
+  minFormGames: 5,    // real recent minutes need at least this many logged games
+  minutesTolMin: 3,   // projected vs recent minutes: gap allowed before a lean counts as minutes-driven...
+  minutesTolPct: 0.10, // ...or this share of recent minutes, whichever is larger
   sides: ['over', 'under'],
   league: 'NBA',
 });
@@ -125,6 +128,24 @@ export function marketSides(of) {
   return { labelled: false, over: worst, under: worst };
 }
 
+// Minutes check, run on a lean before it may lock. The projection's minutes are compared with the player's real
+// recent minutes from the box-score game logs in the snapshot (form.decayed.min, weighted toward the last 5 games).
+// A lean is held back, never locked, when:
+//   status    the player has any injury designation (Day-To-Day, Questionable, ...) or a play chance under minPActive
+//   noSource  there are no real recent minutes to check against (no game log, or fewer than minFormGames games)
+//   minutes   the projection gives materially fewer minutes than recently played and the lean is an under, or
+//             materially more and the lean is an over: the lean rests on a minutes call no source confirms.
+export function minutesCheck(pl, side, o = DEFAULTS) {
+  const proj = pl?.min?.mean, recent = pl?.form?.decayed?.min, n = pl?.form?.season?.n;
+  const info = { projectedMin: isNum(proj) ? proj : null, recentMin: isNum(recent) ? recent : null, games: isNum(n) ? n : null, status: pl?.status || null };
+  const st = String(pl?.status || 'Active');
+  if (!/^active$/i.test(st) || (isNum(pl?.pPlay) && pl.pPlay < o.minPActive)) return { ok: false, reason: 'status', detail: `${st}, play chance ${pl?.pPlay ?? 'n/a'}`, ...info };
+  if (!isNum(proj) || !isNum(recent) || !(n >= o.minFormGames)) return { ok: false, reason: 'noSource', detail: 'no recent box-score minutes to check the projection against', ...info };
+  const gap = proj - recent, tol = Math.max(o.minutesTolMin, o.minutesTolPct * recent);
+  if ((side === 'under' && gap < -tol) || (side === 'over' && gap > tol)) return { ok: false, reason: 'minutes', detail: `projected ${proj} min vs ${recent} recent (${gap > 0 ? '+' : ''}${round(gap, 1)})`, ...info };
+  return { ok: true, ...info };
+}
+
 const minutesTo = (iso, now) => (Date.parse(iso) - now.getTime()) / 60000;
 
 // ------------------------------------------------------------ lock
@@ -133,11 +154,11 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
   now = new Date(now);
   const L = ledger || emptyLedger(now);
   const taken = new Set(L.picks.map((p) => pickKey(p.gameId, p.playerId, p.market)));
-  const added = [], skipped = {};
+  const added = [], skipped = {}, heldBack = [];
   const skip = (why) => { skipped[why] = (skipped[why] || 0) + 1; };
-  if (!snap || !Array.isArray(snap.games)) return { ledger: L, added, skipped: { noSnapshot: 1 } };
+  if (!snap || !Array.isArray(snap.games)) return { ledger: L, added, heldBack, skipped: { noSnapshot: 1 } };
   const asOf = snap.generatedAt;
-  if (!asOf || minutesTo(asOf, now) < -o.maxSnapshotAgeMin) return { ledger: L, added, skipped: { staleSnapshot: 1 } };
+  if (!asOf || minutesTo(asOf, now) < -o.maxSnapshotAgeMin) return { ledger: L, added, heldBack, skipped: { staleSnapshot: 1 } };
   const games = new Map(snap.games.map((g) => [String(g.id), g]));
   const modelVersion = snap.method?.engineVersion || null;
   for (const of of offers || []) {
@@ -154,7 +175,6 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
     if (!pl) { skip('noProjection'); continue; }
     const key = pickKey(g.id, pl.id, market);
     if (taken.has(key)) { skip('alreadyLocked'); continue; }
-    if (isNum(pl.pPlay) && pl.pPlay < o.minPActive) { skip('mayNotPlay'); continue; }
     const line = Number(of.line);
     const mk = marketSides(of);
     if (!isNum(line) || !mk) { skip('noTwoSidedPrice'); continue; }
@@ -168,6 +188,12 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
       if (edge >= o.minEdge && (!best || edge > best.edge)) best = { side, pModel, pMarket, edge, dec: mk[side].dec, other: mk[side].other };
     }
     if (!best) { skip('noEdge'); continue; }
+    const mc = minutesCheck(pl, best.side, o);
+    if (!mc.ok) {
+      skip(`held:${mc.reason}`);
+      heldBack.push({ gameId: String(g.id), playerId: String(pl.id), player: pl.name, team: pl.team || null, market, side: best.side, line, edge: round(best.edge), pModel: round(best.pModel), pMarket: round(best.pMarket), reason: mc.reason, detail: mc.detail, projectedMin: mc.projectedMin, recentMin: mc.recentMin });
+      continue; // not added to `taken`: a later run with confirmed minutes may still lock it before tip
+    }
     const confirmedUtc = now.toISOString();
     const pick = {
       id: sha(`${key}|${best.side}|${line}|${confirmedUtc}`).slice(0, 16),
@@ -184,7 +210,7 @@ export function lockPicks(ledger, snap, offers, { now = new Date(), ...opts } = 
   }
   L.updatedAt = now.toISOString();
   if (added.length || Object.keys(skipped).length) L.log = (L.log || []).concat([{ at: L.updatedAt, op: 'lock', added: added.length, skipped }]).slice(-500);
-  return { ledger: L, added, skipped };
+  return { ledger: L, added, heldBack, skipped };
 }
 
 // ------------------------------------------------------------ closes (latest same-line price seen before tip)

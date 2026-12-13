@@ -18,7 +18,7 @@ const LEDGER = arg('ledger', 'ledger/ledger.json');
 const OUT = arg('out', 'site/data');
 const readJSON = async (p) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
 
-const now = new Date();
+const now = new Date(arg('now', new Date().toISOString())); // --now: dry runs against a past or future slate
 const snap = await readJSON(SNAP);
 const stored = await readJSON(LEDGER);
 const before = stored ? JSON.parse(JSON.stringify(stored)) : null;
@@ -44,6 +44,11 @@ for (const g of want) {
 }
 const res = lockPicks(ledger, snap, offers, { now });
 report.locked = res.added.length; report.skipped = res.skipped;
+// Per-game count of real ESPN prop lines read: a game with 0 lines locks nothing (no placeholder picks).
+report.linesByGame = Object.fromEntries(want.map((g) => [`${g.away?.abbr} at ${g.home?.abbr}`, offers.filter((x) => String(x.gameId) === String(g.id)).length]));
+report.lockedByGame = res.added.reduce((m, p) => { const g = games.find((x) => String(x.id) === p.gameId); const k = g ? `${g.away?.abbr} at ${g.home?.abbr}` : p.gameId; m[k] = (m[k] || 0) + 1; return m; }, {});
+// Leans held back by the minutes check, biggest edge first: these are reported, never locked.
+report.heldBack = [...res.heldBack].sort((a, b) => b.edge - a.edge);
 report.closes = recordCloses(ledger, offers, { now });
 
 // Grading: games with ungraded picks that tipped over 2.5 hours ago.
@@ -67,4 +72,8 @@ await mkdir(OUT, { recursive: true });
 await writeFile(`${OUT}/ledger.json`, JSON.stringify(ledger));
 await writeFile(`${OUT}/ledger.csv`, toCsv(ledger));
 await writeFile(`${OUT}/ledger-summary.json`, JSON.stringify({ ...summary, lastRun: report }, null, 1));
-console.log(JSON.stringify({ ...report, sample: report.sample ? '(saved in ledger-summary.json)' : undefined, totals: { locked: summary.locked, decided: summary.decided, promotion: summary.promotion.status } }, null, 1));
+console.log(`picks locked this run: ${report.locked} ${JSON.stringify(report.lockedByGame)}`);
+console.log(`prop lines read by game: ${JSON.stringify(report.linesByGame)}`);
+console.log(`leans held back for unverified minutes: ${report.heldBack.length}`);
+for (const h of report.heldBack) console.log(`  HELD ${h.player} (${h.team}) ${h.market} ${h.side} ${h.line} edge ${h.edge} - ${h.reason}: ${h.detail}`);
+console.log(JSON.stringify({ ...report, heldBack: report.heldBack.length, sample: report.sample ? '(saved in ledger-summary.json)' : undefined, totals: { locked: summary.locked, decided: summary.decided, promotion: summary.promotion.status } }, null, 1));

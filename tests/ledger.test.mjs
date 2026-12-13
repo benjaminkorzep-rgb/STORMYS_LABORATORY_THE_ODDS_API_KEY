@@ -6,7 +6,7 @@ import { parseEspnPropBets, parseEspnBoxscore, marketOf } from '../core/ledger-s
 
 const TIP = '2026-12-13T00:00:00.000Z';
 const at = (minBefore) => new Date(Date.parse(TIP) - minBefore * 60000);
-const player = (over = {}) => ({ id: '111', name: 'Test Guard', team: 'IND', pPlay: 0.99, min: { mean: 32 }, proj: { pts: { mean: 24, p10: 16, p90: 32 }, reb: { mean: 4, p10: 1, p90: 7 }, ast: { mean: 6, p10: 3, p90: 9 }, fg3m: { mean: 2.5, p10: 0.5, p90: 4.5 }, pra: { mean: 34, p10: 24, p90: 44 } }, ...over });
+const player = (over = {}) => ({ id: '111', name: 'Test Guard', team: 'IND', status: 'Active', pPlay: 0.99, min: { mean: 32 }, form: { season: { min: 32, n: 20 }, decayed: { min: 32.5 } }, proj: { pts: { mean: 24, p10: 16, p90: 32 }, reb: { mean: 4, p10: 1, p90: 7 }, ast: { mean: 6, p10: 3, p90: 9 }, fg3m: { mean: 2.5, p10: 0.5, p90: 4.5 }, pra: { mean: 34, p10: 24, p90: 44 } }, ...over });
 const snapAt = (now, game = {}) => ({ generatedAt: new Date(now - 60000).toISOString(), method: { engineVersion: '1.0.0-priors' }, games: [{ id: '900', date: TIP, state: 'pre', home: {}, away: {}, analysis: { players: [player()] }, ...game }] });
 const offer = (o = {}) => ({ gameId: '900', playerId: '111', market: 'pts', line: 20.5, overPrice: -110, underPrice: -110, book: 'ESPN BET', source: 'test', fetchedUtc: at(60).toISOString(), ...o });
 
@@ -214,4 +214,49 @@ test('locks from an unlabelled pair with the conservative market chance, and rec
   // a pair whose dearer side leaves under 3 points of edge is skipped, even if the cheaper side would have cleared it
   const tight = offer({ line: 22.5, overPrice: undefined, underPrice: undefined, prices: ['-150', '+125'] });
   assert.equal(L.lockPicks(L.emptyLedger(now), snapAt(now), [tight], { now }).added.length, 0);
+});
+
+// ---------------------------------------------------------------- minutes check before any lock
+test('minutes check: injury designation, missing game logs and minutes-driven leans are held back', () => {
+  const ok = L.minutesCheck(player(), 'under');
+  assert.equal(ok.ok, true);
+  const dtd = L.minutesCheck(player({ status: 'Day-To-Day', pPlay: 0.7 }), 'over');
+  assert.deepEqual([dtd.ok, dtd.reason], [false, 'status']);
+  assert.equal(L.minutesCheck(player({ pPlay: 0.6 }), 'over').reason, 'status');
+  assert.equal(L.minutesCheck(player({ form: { season: { min: 30, n: 3 }, decayed: { min: 30 } } }), 'over').reason, 'noSource');
+  assert.equal(L.minutesCheck(player({ form: null }), 'over').reason, 'noSource');
+  // Zubac on Sunday's slate: projected 23.1 min against 26.5 recent; an under rests on that cut
+  const zubac = player({ min: { mean: 23.1 }, form: { season: { min: 25.3, n: 19 }, decayed: { min: 26.5 } } });
+  const z = L.minutesCheck(zubac, 'under');
+  assert.deepEqual([z.ok, z.reason, z.projectedMin, z.recentMin], [false, 'minutes', 23.1, 26.5]);
+  assert.equal(L.minutesCheck(zubac, 'over').ok, true); // an over is not helped by the cut
+  // the mirror case: projected minutes well above recent, an over is held
+  assert.equal(L.minutesCheck(player({ min: { mean: 36 }, form: { season: { min: 30, n: 20 }, decayed: { min: 30 } } }), 'over').reason, 'minutes');
+  // inside tolerance (max of 3 min or 10%) is fine
+  assert.equal(L.minutesCheck(player({ min: { mean: 30 }, form: { season: { min: 32, n: 20 }, decayed: { min: 32.5 } } }), 'under').ok, true);
+});
+
+test('held-back leans are reported, not locked, and can still lock on a later run once minutes check out', () => {
+  const t1 = at(120), t2 = at(40);
+  const cut = snapAt(t1, { analysis: { players: [player({ min: { mean: 25 }, proj: { ...player().proj, pts: { mean: 17, p10: 10, p90: 24 } } })] } });
+  const r1 = L.lockPicks(L.emptyLedger(t1), cut, [offer()], { now: t1 });
+  assert.equal(r1.added.length, 0);
+  assert.equal(r1.heldBack.length, 1);
+  assert.deepEqual([r1.heldBack[0].reason, r1.heldBack[0].side, r1.heldBack[0].projectedMin, r1.heldBack[0].recentMin], ['minutes', 'under', 25, 32.5]);
+  assert.equal(r1.skipped['held:minutes'], 1);
+  const dtd = L.lockPicks(L.emptyLedger(t1), snapAt(t1, { analysis: { players: [player({ status: 'Day-To-Day', pPlay: 0.7 })] } }), [offer()], { now: t1 });
+  assert.deepEqual([dtd.added.length, dtd.heldBack[0].reason], [0, 'status']);
+  // later run: player confirmed active with normal minutes -> locks
+  const r2 = L.lockPicks(r1.ledger, snapAt(t2), [offer()], { now: t2 });
+  assert.equal(r2.added.length, 1);
+  assert.ok(L.verifyLedger(r2.ledger).ok);
+});
+
+test('a game with no posted prop lines locks nothing: no placeholder picks', () => {
+  const now = at(60);
+  const twoGames = snapAt(now);
+  twoGames.games.push({ ...twoGames.games[0], id: '901' }); // like LAC at SA: projections, no lines
+  const { ledger } = L.lockPicks(L.emptyLedger(now), twoGames, [offer()], { now });
+  assert.deepEqual(ledger.picks.map((p) => p.gameId), ['900']);
+  assert.equal(L.offersFromSnapshot(twoGames).length, 0);
 });
