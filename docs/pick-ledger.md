@@ -2,7 +2,7 @@
 
 The app locks its own NBA player-prop picks before tip-off and never edits them afterwards.
 
-- **When:** each snapshot run (every 20 min) looks at games tipping in the next 90 minutes. A pick is locked once and never again for the same game, player and stat, even if the line moves. Nothing is locked inside 2 minutes of tip or from a snapshot older than 45 minutes.
+- **When:** each snapshot run (every 20 min) looks at games tipping in the next 6 hours (GitHub runs scheduled jobs hours apart, so a shorter window misses games). A pick is locked once and never again for the same game, player and stat, even if the line moves. Nothing is locked inside 2 minutes of tip or from a snapshot older than 45 minutes.
 - **What:** points, rebounds, assists, threes made and PRA. The model's chance (from the engine's projection band) is compared with the no-vig market chance (power method on both prices). A pick needs a 3-point edge and a player with at least an 85% chance to play.
 - **Lines:** ESPN's free prop feed (`espnPropBets`), plus any `props` already in the snapshot. No paid feed, no keys.
 - **Frozen:** every pick carries a sha256 hash of its fields. `verifyLedger` fails if any field changes, a pick was locked at or after tip, or a game/player/stat has two picks. The job refuses to write if the stored ledger fails, or if a run would drop or change a stored pick or grade.

@@ -42,7 +42,7 @@ test('locks a pick inside the window with frozen fields and a valid hash', () =>
 });
 
 test('never locks outside the window, after tip, from a stale snapshot, or without a two-sided price', () => {
-  const early = at(200), late = at(1), tipped = at(-5);
+  const early = at(400), late = at(1), tipped = at(-5);
   assert.equal(L.lockPicks(null, snapAt(early), [offer()], { now: early }).added.length, 0);
   assert.equal(L.lockPicks(null, snapAt(late), [offer()], { now: late }).added.length, 0);
   assert.equal(L.lockPicks(null, snapAt(tipped), [offer()], { now: tipped }).added.length, 0);

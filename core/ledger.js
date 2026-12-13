@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 export const LEDGER_SCHEMA = 'pick-ledger/1';
 export const MARKETS = ['pts', 'reb', 'ast', 'fg3m', 'pra'];
 export const DEFAULTS = Object.freeze({
-  lockWindowMin: 90,  // lock picks in the last 90 minutes before tip (injury news mostly out)
+  lockWindowMin: 360, // lock picks in the last 6 hours before tip: scheduled runs land hours apart, a tighter window misses games
   minLeadMin: 2,      // never lock inside 2 minutes of tip
   maxSnapshotAgeMin: 45, // refuse to lock from a stale snapshot
   minEdge: 0.03,      // model probability must beat the no-vig market by 3 points

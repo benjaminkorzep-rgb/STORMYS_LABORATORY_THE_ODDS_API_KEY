@@ -29,7 +29,7 @@ jobs:
           if ! grep -q "\"date\":\"$TODAY\"" site/data/daily.json 2>/dev/null; then node scripts/build-daily.mjs; else echo "daily.json is current ($TODAY)"; fi
       - name: Build snapshot
         run: node scripts/build-snapshot.mjs
-      # Pick ledger: lock picks in the last 90 min before tip, grade finals, keep every version in git history.
+      # Pick ledger: lock picks in the last 6 hours before tip, grade finals, keep every version in git history.
       # The ledger lives on its own branch `pick-ledger` and is pushed without force, so a run can only add to it.
       # It starts fresh only when that branch does not exist; any other fetch problem skips the step.
       - name: Pick ledger (lock before tip, grade finals)
