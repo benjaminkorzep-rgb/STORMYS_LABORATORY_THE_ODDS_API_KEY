@@ -29,6 +29,25 @@ jobs:
           if ! grep -q "\"date\":\"$TODAY\"" site/data/daily.json 2>/dev/null; then node scripts/build-daily.mjs; else echo "daily.json is current ($TODAY)"; fi
       - name: Build snapshot
         run: node scripts/build-snapshot.mjs
+      # Pick ledger: lock picks in the last 90 min before tip, grade finals, keep every version in git history.
+      # The ledger lives on its own branch `pick-ledger` and is pushed without force, so a run can only add to it.
+      # It starts fresh only when that branch does not exist; any other fetch problem skips the step.
+      - name: Pick ledger (lock before tip, grade finals)
+        continue-on-error: true
+        env: { TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          set -e
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          set +e; git ls-remote --exit-code --heads "$URL" pick-ledger >/dev/null; rc=$?; set -e
+          if [ $rc -eq 0 ]; then git clone -q --depth 1 --branch pick-ledger "$URL" /tmp/ledger
+          elif [ $rc -eq 2 ]; then mkdir -p /tmp/ledger && git -C /tmp/ledger init -q -b pick-ledger
+          else echo "could not reach the pick-ledger branch (rc=$rc); skipping"; exit 1; fi
+          node scripts/lock-picks.mjs --ledger /tmp/ledger/ledger.json --out /tmp/ledger-out
+          cp /tmp/ledger-out/ledger.csv /tmp/ledger-out/ledger-summary.json /tmp/ledger/
+          cd /tmp/ledger && git config user.name "snapshot-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then git commit -qm "ledger $(date -u +%FT%TZ)" && git push -q "$URL" HEAD:pick-ledger; fi
+          cp /tmp/ledger-out/ledger.json /tmp/ledger-out/ledger.csv /tmp/ledger-out/ledger-summary.json "$GITHUB_WORKSPACE/site/data/"
       - name: Copy shared core into the site
         run: rm -rf site/core && cp -r core site/core && cp probe.txt site/data/probe-actions.txt
       - name: Publish data to the snapshot-data branch
