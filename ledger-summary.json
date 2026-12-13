@@ -50,11 +50,14 @@
   "status": "collecting: 0/300 graded"
  },
  "lastRun": {
-  "at": "2026-12-13T05:46:54.693Z",
+  "at": "2026-12-13T07:05:48.420Z",
   "propFetches": [],
   "locked": 0,
   "skipped": {},
   "closes": 0,
-  "graded": 0
+  "graded": 0,
+  "linesByGame": {},
+  "lockedByGame": {},
+  "heldBack": []
  }
 }
