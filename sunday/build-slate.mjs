@@ -22,16 +22,22 @@ const errs = snap.games.filter(g => g.engineError).map(g => `${g.away.abbr} at $
 if (snap.method?.v2?.ok === false) notes.push(`v2 modules: ${snap.method.v2.reason}`);
 notes.push(`ESPN calls: ${snap.source.calls.filter(c => c.ok).length}/${snap.source.calls.length} ok`);
 
-const offersById = {}, propStats = {};
+const offersById = {}, propStats = {}, rawSample = {};
 for (const g of snap.games) {
   const pb = await espnPropBets(fetch, { eventId: g.id }); await new Promise(r => setTimeout(r, 300));
   const { offers, stats } = pb.ok ? parseEspnPropBets(pb.data, { gameId: g.id }) : { offers: [], stats: { httpStatus: pb.status } };
   offersById[g.id] = offers; propStats[g.id] = { status: pb.status, ...stats };
+  // Raw shape sample (the shared parser read 0 two-sided offers on the first build): type-name counts and a few items per type.
+  const items = Array.isArray(pb.data?.items) ? pb.data.items : [];
+  const byType = {}; for (const it of items) { const k = it.type?.name || it.type?.displayName || it.name || '?'; (byType[k] ||= []).push(it); }
+  rawSample[g.id] = { count: items.length, topKeys: items[0] ? Object.keys(items[0]) : [], types: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, v.length])),
+    samples: Object.values(byType).slice(0, 12).flatMap(v => v.slice(0, 2)) };
 }
 mkdirSync(join(dir, 'games'), { recursive: true });
 writeFileSync(join(dir, 'slate.json'), JSON.stringify(snap));
 writeFileSync(join(dir, 'prop-lines.json'), JSON.stringify({ fetchedAt: new Date().toISOString(), note: 'ESPN propBets read for prep only; the pick logger re-reads before it locks', stats: propStats, offers: offersById,
   calls: Object.fromEntries(snap.games.map(g => [g.id, propCalls(g, offersById[g.id])])) }, null, 1));
+writeFileSync(join(dir, 'prop-raw-sample.json'), JSON.stringify(rawSample, null, 1));
 for (const g of snap.games) writeFileSync(join(dir, 'games', `${slug(g)}.md`), gameReport(g, snap, offersById[g.id]));
 writeFileSync(join(dir, 'README.md'), slateIndex(snap, offersById, { notes }));
 console.log(readFileSync(join(dir, 'README.md'), 'utf8'));
