@@ -2,7 +2,7 @@
 
 > **POST-HOC CHECK, NOT A LOCKED RECORD.** The model's numbers for this slate were captured from the 2026-12-13T03:06:31.769Z snapshot, after most games had tipped. They are graded here only to learn how the model behaves. Nothing here is in the pick-ledger.
 
-Graded 2026-12-13T05:29:41.654Z against ESPN final box scores. Finals: 8/8.
+Graded 2026-12-13T05:34:18.343Z against ESPN final box scores. Finals: 8/8.
 
 ## Headline (excludes contaminated games)
 
