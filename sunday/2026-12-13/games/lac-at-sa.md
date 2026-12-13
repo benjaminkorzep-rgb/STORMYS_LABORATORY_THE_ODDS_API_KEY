@@ -1,8 +1,8 @@
 # LAC at SA — Sun 7:00 PM ET
 
-Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T15:02:25.545Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: SA -6.5, total 221.5, ML SA -237 / LAC +196 · opened SA -7.5, total 221.5
+**Line:** DraftKings: SA -7.5, total 220.5, ML SA -279 / LAC +228 · opened SA -7.5, total 221.5
 
 **Venue / TV:** Frost Bank Center · DAZN SAS, ClipperVision
 
@@ -10,12 +10,12 @@ Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors wit
 
 | | Model | Market |
 |---|---|---|
-| SA win chance | 68% (engine alone 70%) | 68% |
-| SA margin | +6.5 (80%: -10 to 23) | +6.5 |
-| Total | 221.8 (80%: 199–247) | 221.5 |
+| SA win chance | 71% (engine alone 70%) | 71% |
+| SA margin | +7.4 (80%: -9 to 23) | +7.5 |
+| Total | 220.9 (80%: 198–246) | 220.5 |
 | Score | SA 115.6 – LAC 109 | |
 
-**Spread lean:** LAC +6.5 at 50% · **Total lean:** Over 221.5 at 52% · **Forecast confidence:** B (61; describes sharpness, not betting edge)
+**Spread lean:** SA -7.5 at 50% · **Total lean:** Over 220.5 at 52% · **Forecast confidence:** B (60; describes sharpness, not betting edge)
 
 ## Availability
 
@@ -73,27 +73,27 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Tobias Harris (SA) | PTS | 9.5 | 0 (0–0) | under | 100% | -101 / -126 |
-| Tobias Harris (SA) | REB | 3.5 | 0 (0–0) | under | 100% | -115 / -115 |
-| Brandon Ingram (LAC) | PRA | 31.5 | 21.8 (13.2–30.4) | under | 93% | -113 / -116 |
-| Luke Kornet (SA) | REB | 7.5 (6.5) | 3.8 (0.3–7.3) | under | 91% | +107 / -142 |
-| Brandon Ingram (LAC) | PTS | 20.5 | 14 (7.5–20.5) | under | 90% | -123 / -103 |
-| Darius Garland (LAC) | PRA | 28.5 | 21.1 (12.5–29.6) | under | 87% | -108 / -122 |
-| Tobias Harris (SA) | FG3M | 0.5 | 0 (0–0) | under | 84% | -173 / +130 |
-| Darius Garland (LAC) | AST | 6.5 | 4.1 (0.9–7.4) | under | 83% | -139 / +106 |
-| Stephon Castle (SA) | AST | 7.5 | 5.2 (1.6–8.8) | under | 79% | -143 / +109 |
-| Isaiah Jackson (LAC) | REB | 5.5 | 3.4 (0–6.8) | under | 79% | -137 / +104 |
-| Darius Garland (LAC) | PTS | 18.5 | 14.5 (7.8–21.2) | under | 78% | -114 / -112 |
+| Tobias Harris (SA) | PTS | 9.5 | 0 (0–0) | under | 100% | -103 / -124 |
+| Tobias Harris (SA) | REB | 3.5 | 0 (0–0) | under | 100% | -118 / -112 |
+| Luke Kornet (SA) | REB | 7.5 (6.5) | 3.8 (0.3–7.3) | under | 91% | +106 / -139 |
+| Brandon Ingram (LAC) | PRA | 30.5 (31.5) | 21.8 (13.2–30.4) | under | 90% | -124 / -106 |
+| Brandon Ingram (LAC) | PTS | 20.5 | 14 (7.5–20.5) | under | 90% | -111 / -115 |
+| Tobias Harris (SA) | FG3M | 0.5 | 0 (0–0) | under | 84% | -171 / +129 |
+| Darius Garland (LAC) | PRA | 27.5 (28.5) | 21.1 (12.5–29.6) | under | 83% | -117 / -113 |
+| Darius Garland (LAC) | AST | 6.5 | 4.1 (0.9–7.4) | under | 83% | -120 / -110 |
+| Stephon Castle (SA) | AST | 7.5 | 5.2 (1.6–8.8) | under | 79% | -133 / +101 |
+| Julian Champagnie (SA) | PTS | 11.5 (12.5) | 15.9 (8.7–23.1) | over | 78% | -128 / +100 |
+| Darius Garland (LAC) | PTS | 18.5 | 14.5 (7.8–21.2) | under | 78% | -106 / -120 |
 | Stephon Castle (SA) | PRA | 36.5 | 31.4 (21.5–41.2) | under | 75% | -117 / -112 |
 
 ## Research modules (v2, unbacktested, display only)
 
 - Team ratings: SA +9.5 margin, 74% win, total 221.4.
 - Elo: SA 87% win, SA by 11.6.
-- Score distribution: SA 68% win, overtime 5%.
+- Score distribution: SA 71% win, overtime 5%.
 - Pace: 110.8 possessions (80%: 104.1–117.5).
 - Biggest four-factor edge: LAC eFG% (LAC 0.534, SA allows 0.511).
-- Blowout risk (15+): 31%.
+- Blowout risk (15+): 33%.
 - Spot, SA: After a loss.
 - Spot, SA: First home game after a road trip.
 - Spot, LAC: Revenge spot.
@@ -101,9 +101,9 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Notes from the engine
 
-SA is the market-anchored pick at 68% to win (range 61%–75%), confidence grade B (61/100). The independent model has SA at 70% while the no-vig market has SA at 68% with the headline weighting the model at lambda 0.10. The gap is 0.0 SD, inside the disagreement threshold. Expected margin is SA by 6.5 (10–90: -10.0 to +23.0 SA) and the expected total is 221.8 (10–90: 199–247); projected score SA 115.6, LAC 109.0. Pace projects 99.4 possessions, +0.4 vs the league pace of 99.0; overtime probability 4.8%. The blended net-rating gap is +5.5 per 100 for SA (player layer +1.8, results layer +13.5; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 2 days -0.9 pts; Eastward jet lag (per hour) LAC +2 h +1.4 pts (shown, not in model); Travel miles last 72h (per 1,000) LAC 1209 mi +0.4 pts (shown, not in model).
+SA is the market-anchored pick at 71% to win (range 63%–78%), confidence grade B (60/100). The independent model has SA at 70% while the no-vig market has SA at 71% with the headline weighting the model at lambda 0.10. The gap is -0.1 SD, inside the disagreement threshold. Expected margin is SA by 7.4 (10–90: -9.0 to +23.0 SA) and the expected total is 220.9 (10–90: 198–246); projected score SA 115.6, LAC 109.0. Pace projects 99.4 possessions, +0.4 vs the league pace of 99.0; overtime probability 4.9%. The blended net-rating gap is +5.5 per 100 for SA (player layer +1.8, results layer +13.5; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 2 days -0.9 pts; Eastward jet lag (per hour) LAC +2 h +1.4 pts (shown, not in model); Travel miles last 72h (per 1,000) LAC 1209 mi +0.4 pts (shown, not in model).
 
-LAC at SA already rules out De'Aaron Fox (SA), Tobias Harris (SA), Keldon Johnson (SA), Yanic Konan Niederhauser (LAC), Bradley Beal (LAC) and Jordan Miller (LAC), which is baked into every scenario. Victor Wembanyama (SA) has a 70% play probability (market-implied 20%); SA win probability goes from 71% if he plays to 67% if he sits (+4.9 pts), the spread moves -1.7 and the total 0.0, with Dylan Harper +4.8 min, +20.4 usage pts, +4.4 pts and Jordan McLaughlin +4.2 min, +55.1 usage pts, +2.4 pts absorbing the minutes if he sits. Dylan Harper (SA) has a 70% play probability (market-implied 0%); SA win probability goes from 70% if he plays to 69% if he sits (+1.2 pts), the spread moves -0.4 and the total 0.0, with Stephon Castle +4.3 min, +8.6 usage pts, +3.2 pts and Devin Vassell +4.3 min, +9.0 usage pts, +2.3 pts absorbing the minutes if he sits. If Wembanyama and Harper both sit (9.0% joint probability) SA is at 66% with a margin of +5.0 and a total of 224.6. Across 4 lineup scenarios the entropy is 1.76 bits; the most likely branch (49%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 6:30 PM ET (T-30m before the 7:00 PM ET tip).
+LAC at SA already rules out De'Aaron Fox (SA), Tobias Harris (SA), Keldon Johnson (SA), Yanic Konan Niederhauser (LAC), Bradley Beal (LAC) and Jordan Miller (LAC), which is baked into every scenario. Victor Wembanyama (SA) has a 70% play probability (market-implied 85%); SA win probability goes from 71% if he plays to 67% if he sits (+4.9 pts), the spread moves -1.7 and the total 0.0, with Dylan Harper +4.8 min, +20.4 usage pts, +4.4 pts and Jordan McLaughlin +4.2 min, +55.1 usage pts, +2.4 pts absorbing the minutes if he sits. Dylan Harper (SA) has a 70% play probability (market-implied 100%); SA win probability goes from 70% if he plays to 69% if he sits (+1.2 pts), the spread moves -0.4 and the total 0.0, with Stephon Castle +4.3 min, +8.6 usage pts, +3.2 pts and Devin Vassell +4.3 min, +9.0 usage pts, +2.3 pts absorbing the minutes if he sits. If Wembanyama and Harper both sit (9.0% joint probability) SA is at 66% with a margin of +5.0 and a total of 224.6. Across 4 lineup scenarios the entropy is 1.76 bits; the most likely branch (49%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 6:30 PM ET (T-30m before the 7:00 PM ET tip).
 
 Top SA projections (mean [10–90]): Victor Wembanyama 31.6 [28–35] MIN, 31.7 [22–41] PTS, 10.1 [5–15] REB, 3.0 [0–6] AST, 2.5 [0–5] 3PM; Dylan Harper 31.9 [20–44] MIN, 21.3 [10–32] PTS, 5.2 [1–9] REB, 4.0 [1–7] AST, 1.6 [0–4] 3PM. Top LAC projections (mean [10–90]): Darius Garland 25.3 [21–30] MIN, 14.5 [8–21] PTS, 2.5 [0–5] REB, 4.1 [1–7] AST, 1.7 [0–4] 3PM; Brandon Ingram 27.1 [23–32] MIN, 14.0 [8–21] PTS, 4.6 [1–8] REB, 3.3 [0–6] AST, 1.4 [0–3] 3PM. Biggest minute changes vs baseline: De'Aaron Fox -28.7 (28.7 to 0.0), Keldon Johnson -20.7 (20.7 to 0.0) and Yanic Konan Niederhauser -12.6 (12.6 to 0.0). Caps applied: Victor Wembanyama loses 2.5 min to blowout risk; Stephon Castle loses 2.5 min to blowout risk; Devin Vassell loses 2.5 min to blowout risk; Julian Champagnie carries a 18% foul-trouble risk. No player prop lines are attached for LAC at SA; a player-markets odds pull would add them as market context.
 

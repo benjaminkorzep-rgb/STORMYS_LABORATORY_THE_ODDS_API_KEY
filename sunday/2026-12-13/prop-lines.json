@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-13T11:21:19.139Z",
+ "fetchedAt": "2026-12-13T15:02:27.708Z",
  "note": "ESPN propBets read for prep only; the pick logger re-reads before it locks",
  "stats": {
   "401910098": {
    "status": 200,
-   "items": 884,
-   "read": 39,
-   "skippedType": 806,
+   "items": 735,
+   "read": 34,
+   "skippedType": 667,
    "noAthlete": 0,
    "noLine": 0,
    "notAPair": 0
@@ -22,9 +22,9 @@
   },
   "401910100": {
    "status": 200,
-   "items": 966,
+   "items": 1000,
    "read": 53,
-   "skippedType": 860,
+   "skippedType": 894,
    "noAthlete": 0,
    "noLine": 0,
    "notAPair": 0
@@ -32,26 +32,26 @@
   "401910101": {
    "status": 200,
    "items": 1000,
-   "read": 68,
-   "skippedType": 864,
+   "read": 67,
+   "skippedType": 866,
    "noAthlete": 0,
    "noLine": 0,
    "notAPair": 0
   },
   "401910102": {
    "status": 200,
-   "items": 829,
+   "items": 946,
    "read": 51,
-   "skippedType": 727,
+   "skippedType": 844,
    "noAthlete": 0,
    "noLine": 0,
    "notAPair": 0
   },
   "401910103": {
    "status": 200,
-   "items": 938,
+   "items": 1000,
    "read": 51,
-   "skippedType": 836,
+   "skippedType": 898,
    "noAthlete": 0,
    "noLine": 0,
    "notAPair": 0
@@ -66,10 +66,10 @@
     "line": 19.5,
     "openLine": 19.5,
     "prices": [
-     "-123",
-     "-104"
+     "-118",
+     "-108"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -77,13 +77,13 @@
     "gameId": "401910098",
     "playerId": "3078576",
     "market": "pts",
-    "line": 14.5,
+    "line": 15.5,
     "openLine": 15.5,
     "prices": [
-     "-121",
-     "-106"
+     "-112",
+     "-114"
     ],
-    "lastUpdated": "2026-12-13T07:44Z",
+    "lastUpdated": "2026-12-13T16:57Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -91,27 +91,13 @@
     "gameId": "401910098",
     "playerId": "4065648",
     "market": "pts",
-    "line": 25.5,
+    "line": 26.5,
     "openLine": 26.5,
     "prices": [
-     "-124",
-     "-103"
+     "-122",
+     "-105"
     ],
-    "lastUpdated": "2026-12-13T12:22Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910098",
-    "playerId": "4066354",
-    "market": "pts",
-    "line": 15.5,
-    "openLine": 14.5,
-    "prices": [
-     "-103",
-     "-124"
-    ],
-    "lastUpdated": "2026-12-13T08:34Z",
+    "lastUpdated": "2026-12-13T17:19Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -122,10 +108,10 @@
     "line": 16.5,
     "openLine": 15.5,
     "prices": [
-     "-105",
-     "-121"
+     "-101",
+     "-127"
     ],
-    "lastUpdated": "2026-12-13T13:20Z",
+    "lastUpdated": "2026-12-13T16:57Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -136,10 +122,10 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-126",
-     "-101"
+     "-123",
+     "-104"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -150,10 +136,10 @@
     "line": 13.5,
     "openLine": 12.5,
     "prices": [
-     "-116",
-     "-109"
+     "-115",
+     "-111"
     ],
-    "lastUpdated": "2026-12-13T09:28Z",
+    "lastUpdated": "2026-12-13T16:57Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -164,10 +150,10 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-122",
-     "-105"
+     "-106",
+     "-120"
     ],
-    "lastUpdated": "2026-12-13T09:17Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -178,10 +164,10 @@
     "line": 4.5,
     "openLine": 3.5,
     "prices": [
-     "+106",
+     "+107",
      "-140"
     ],
-    "lastUpdated": "2026-12-13T08:45Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -192,10 +178,10 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-120",
-     "-110"
+     "-153",
+     "+116"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -206,24 +192,10 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "+107",
-     "-141"
+     "-101",
+     "-130"
     ],
-    "lastUpdated": "2026-12-13T08:33Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910098",
-    "playerId": "4066354",
-    "market": "ast",
-    "line": 4.5,
-    "openLine": 4.5,
-    "prices": [
-     "-113",
-     "-116"
-    ],
-    "lastUpdated": "2026-12-13T08:33Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -234,10 +206,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-157",
-     "+119"
+     "-151",
+     "+114"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -248,10 +220,10 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-108",
-     "-121"
+     "+103",
+     "-135"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -262,10 +234,10 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-114",
-     "-115"
+     "-112",
+     "-117"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -273,13 +245,13 @@
     "gameId": "401910098",
     "playerId": "5107173",
     "market": "ast",
-    "line": 1.5,
+    "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-189",
-     "+142"
+     "+136",
+     "-180"
     ],
-    "lastUpdated": "2026-12-13T09:17Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -290,10 +262,10 @@
     "line": 5.5,
     "openLine": 6.5,
     "prices": [
-     "-152",
-     "+115"
+     "-149",
+     "+113"
     ],
-    "lastUpdated": "2026-12-13T13:30Z",
+    "lastUpdated": "2026-12-13T17:35Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -301,13 +273,13 @@
     "gameId": "401910098",
     "playerId": "3078576",
     "market": "reb",
-    "line": 2.5,
+    "line": 3.5,
     "openLine": 2.5,
     "prices": [
-     "-155",
-     "+118"
+     "+125",
+     "-165"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:41Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -318,24 +290,10 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-147",
-     "+111"
+     "-143",
+     "+108"
     ],
-    "lastUpdated": "2026-12-13T10:23Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910098",
-    "playerId": "4066354",
-    "market": "reb",
-    "line": 2.5,
-    "openLine": 3.5,
-    "prices": [
-     "-129",
-     "-102"
-    ],
-    "lastUpdated": "2026-12-13T08:33Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -349,7 +307,7 @@
      "-101",
      "-131"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -360,10 +318,10 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-145",
-     "+110"
+     "-144",
+     "+109"
     ],
-    "lastUpdated": "2026-12-13T13:30Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -374,10 +332,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+114",
-     "-151"
+     "+125",
+     "-165"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -388,10 +346,10 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-131",
-     "+100"
+     "-122",
+     "-108"
     ],
-    "lastUpdated": "2026-12-13T09:17Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -405,7 +363,7 @@
      "-139",
      "+106"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -416,10 +374,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+128",
-     "-169"
+     "+110",
+     "-145"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -430,24 +388,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-147",
-     "+112"
+     "-162",
+     "+123"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910098",
-    "playerId": "4066354",
-    "market": "fg3m",
-    "line": 2.5,
-    "openLine": 2.5,
-    "prices": [
-     "+104",
-     "-137"
-    ],
-    "lastUpdated": "2026-12-13T08:33Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -458,10 +402,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+100",
-     "-132"
+     "+101",
+     "-133"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -472,10 +416,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+135",
-     "-178"
+     "+124",
+     "-164"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -486,10 +430,10 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-154",
-     "+117"
+     "-134",
+     "+102"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -500,10 +444,10 @@
     "line": 30.5,
     "openLine": 30.5,
     "prices": [
-     "-120",
-     "-110"
+     "-112",
+     "-118"
     ],
-    "lastUpdated": "2026-12-13T07:43Z",
+    "lastUpdated": "2026-12-13T17:39Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -511,11 +455,11 @@
     "gameId": "401910098",
     "playerId": "3078576",
     "market": "pra",
-    "line": 22.5,
+    "line": 23.5,
     "openLine": 23.5,
     "prices": [
-     "-119",
-     "-111"
+     "-126",
+     "-105"
     ],
     "lastUpdated": "2026-12-13T07:44Z",
     "sidesLabelled": false,
@@ -525,7 +469,7 @@
     "gameId": "401910098",
     "playerId": "4065648",
     "market": "pra",
-    "line": 40.5,
+    "line": 41.5,
     "openLine": 41.5,
     "prices": [
      "-116",
@@ -537,29 +481,15 @@
    },
    {
     "gameId": "401910098",
-    "playerId": "4066354",
-    "market": "pra",
-    "line": 22.5,
-    "openLine": 22.5,
-    "prices": [
-     "-119",
-     "-111"
-    ],
-    "lastUpdated": "2026-12-13T08:34Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910098",
     "playerId": "4397688",
     "market": "pra",
     "line": 23.5,
     "openLine": 22.5,
     "prices": [
-     "-122",
-     "-108"
+     "-119",
+     "-110"
     ],
-    "lastUpdated": "2026-12-13T11:03Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -570,10 +500,10 @@
     "line": 20.5,
     "openLine": 20.5,
     "prices": [
-     "-124",
-     "-106"
+     "-118",
+     "-111"
     ],
-    "lastUpdated": "2026-12-13T07:44Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -584,10 +514,10 @@
     "line": 19.5,
     "openLine": 19.5,
     "prices": [
-     "-125",
-     "-105"
+     "-118",
+     "-112"
     ],
-    "lastUpdated": "2026-12-13T09:22Z",
+    "lastUpdated": "2026-12-13T14:35Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -595,13 +525,13 @@
     "gameId": "401910098",
     "playerId": "5107173",
     "market": "pra",
-    "line": 17.5,
+    "line": 16.5,
     "openLine": 16.5,
     "prices": [
-     "-103",
-     "-128"
+     "-116",
+     "-113"
     ],
-    "lastUpdated": "2026-12-13T13:30Z",
+    "lastUpdated": "2026-12-13T17:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    }
@@ -614,10 +544,10 @@
     "line": 7.5,
     "openLine": 8.5,
     "prices": [
-     "-125",
-     "-102"
+     "-132",
+     "+104"
     ],
-    "lastUpdated": "2026-12-13T10:34Z",
+    "lastUpdated": "2026-12-13T17:40Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -642,8 +572,8 @@
     "line": 10.5,
     "openLine": 9.5,
     "prices": [
-     "-113",
-     "-113"
+     "-108",
+     "-118"
     ],
     "lastUpdated": "2026-12-13T07:41Z",
     "sidesLabelled": false,
@@ -656,10 +586,10 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-143",
-     "+112"
+     "-145",
+     "+113"
     ],
-    "lastUpdated": "2026-12-13T10:17Z",
+    "lastUpdated": "2026-12-13T17:38Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -670,10 +600,10 @@
     "line": 31.5,
     "openLine": 29.5,
     "prices": [
-     "-103",
-     "-124"
+     "-106",
+     "-120"
     ],
-    "lastUpdated": "2026-12-13T10:39Z",
+    "lastUpdated": "2026-12-13T17:26Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -684,8 +614,8 @@
     "line": 16.5,
     "openLine": 16.5,
     "prices": [
-     "-118",
-     "-108"
+     "-123",
+     "-104"
     ],
     "lastUpdated": "2026-12-13T07:41Z",
     "sidesLabelled": false,
@@ -698,8 +628,8 @@
     "line": 15.5,
     "openLine": 15.5,
     "prices": [
-     "-117",
-     "-109"
+     "-111",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T10:17Z",
     "sidesLabelled": false,
@@ -709,13 +639,13 @@
     "gameId": "401910099",
     "playerId": "4433134",
     "market": "pts",
-    "line": 25.5,
+    "line": 24.5,
     "openLine": 26.5,
     "prices": [
-     "-103",
-     "-123"
+     "-114",
+     "-112"
     ],
-    "lastUpdated": "2026-12-13T12:33Z",
+    "lastUpdated": "2026-12-13T13:31Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -740,10 +670,10 @@
     "line": 9.5,
     "openLine": 10.5,
     "prices": [
-     "-128",
+     "-129",
      "+101"
     ],
-    "lastUpdated": "2026-12-13T13:31Z",
+    "lastUpdated": "2026-12-13T17:20Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -754,8 +684,8 @@
     "line": 17.5,
     "openLine": 18.5,
     "prices": [
-     "-113",
-     "-112"
+     "-110",
+     "-116"
     ],
     "lastUpdated": "2026-12-13T10:34Z",
     "sidesLabelled": false,
@@ -765,13 +695,13 @@
     "gameId": "401910099",
     "playerId": "5093267",
     "market": "pts",
-    "line": 8.5,
+    "line": 9.5,
     "openLine": 8.5,
     "prices": [
-     "-124",
-     "-103"
+     "-102",
+     "-125"
     ],
-    "lastUpdated": "2026-12-13T07:37Z",
+    "lastUpdated": "2026-12-13T15:40Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -793,13 +723,13 @@
     "gameId": "401910099",
     "playerId": "5174983",
     "market": "pts",
-    "line": 10.5,
+    "line": 9.5,
     "openLine": 9.5,
     "prices": [
-     "+108",
-     "-138"
+     "-136",
+     "+106"
     ],
-    "lastUpdated": "2026-12-13T08:08Z",
+    "lastUpdated": "2026-12-13T15:58Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -810,8 +740,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-112",
-     "-117"
+     "-116",
+     "-113"
     ],
     "lastUpdated": "2026-12-13T08:08Z",
     "sidesLabelled": false,
@@ -821,13 +751,13 @@
     "gameId": "401910099",
     "playerId": "4222252",
     "market": "ast",
-    "line": 2.5,
+    "line": 3.5,
     "openLine": 2.5,
     "prices": [
-     "-170",
-     "+129"
+     "+129",
+     "-171"
     ],
-    "lastUpdated": "2026-12-13T08:08Z",
+    "lastUpdated": "2026-12-13T16:38Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -838,8 +768,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "+110",
-     "-145"
+     "+102",
+     "-134"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -866,8 +796,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-138",
-     "+105"
+     "-122",
+     "-108"
     ],
     "lastUpdated": "2026-12-13T12:31Z",
     "sidesLabelled": false,
@@ -880,8 +810,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-123",
-     "-107"
+     "-127",
+     "-103"
     ],
     "lastUpdated": "2026-12-13T07:40Z",
     "sidesLabelled": false,
@@ -894,8 +824,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-165",
-     "+125"
+     "-141",
+     "+107"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -908,8 +838,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-138",
-     "+105"
+     "-128",
+     "-103"
     ],
     "lastUpdated": "2026-12-13T11:33Z",
     "sidesLabelled": false,
@@ -922,10 +852,10 @@
     "line": 4.5,
     "openLine": 3.5,
     "prices": [
-     "+122",
-     "-161"
+     "+121",
+     "-160"
     ],
-    "lastUpdated": "2026-12-13T14:01Z",
+    "lastUpdated": "2026-12-13T15:57Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -936,8 +866,8 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-111",
-     "-119"
+     "-115",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T07:37Z",
     "sidesLabelled": false,
@@ -950,8 +880,8 @@
     "line": 10.5,
     "openLine": 10.5,
     "prices": [
-     "-110",
-     "-120"
+     "-112",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:07Z",
     "sidesLabelled": false,
@@ -964,8 +894,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "+102",
-     "-134"
+     "+112",
+     "-148"
     ],
     "lastUpdated": "2026-12-13T08:07Z",
     "sidesLabelled": false,
@@ -978,8 +908,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-116",
-     "-113"
+     "-120",
+     "-110"
     ],
     "lastUpdated": "2026-12-13T07:37Z",
     "sidesLabelled": false,
@@ -992,8 +922,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-137",
-     "+104"
+     "-136",
+     "+103"
     ],
     "lastUpdated": "2026-12-13T07:37Z",
     "sidesLabelled": false,
@@ -1006,8 +936,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-123",
-     "-107"
+     "-124",
+     "-106"
     ],
     "lastUpdated": "2026-12-13T07:39Z",
     "sidesLabelled": false,
@@ -1020,8 +950,8 @@
     "line": 2.5,
     "openLine": 3.5,
     "prices": [
-     "-166",
-     "+125"
+     "-172",
+     "+130"
     ],
     "lastUpdated": "2026-12-13T10:37Z",
     "sidesLabelled": false,
@@ -1034,8 +964,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "+125",
-     "-165"
+     "+127",
+     "-167"
     ],
     "lastUpdated": "2026-12-13T10:20Z",
     "sidesLabelled": false,
@@ -1048,8 +978,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-125",
-     "-106"
+     "-129",
+     "-102"
     ],
     "lastUpdated": "2026-12-13T08:07Z",
     "sidesLabelled": false,
@@ -1062,8 +992,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-127",
-     "-104"
+     "-125",
+     "-105"
     ],
     "lastUpdated": "2026-12-13T07:37Z",
     "sidesLabelled": false,
@@ -1090,8 +1020,8 @@
     "line": 7.5,
     "openLine": 6.5,
     "prices": [
-     "-116",
-     "-113"
+     "-121",
+     "-109"
     ],
     "lastUpdated": "2026-12-13T08:07Z",
     "sidesLabelled": false,
@@ -1118,8 +1048,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+127",
-     "-168"
+     "+128",
+     "-170"
     ],
     "lastUpdated": "2026-12-13T08:01Z",
     "sidesLabelled": false,
@@ -1132,8 +1062,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-181",
-     "+136"
+     "-191",
+     "+144"
     ],
     "lastUpdated": "2026-12-13T08:01Z",
     "sidesLabelled": false,
@@ -1146,8 +1076,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-113",
-     "-117"
+     "-116",
+     "-113"
     ],
     "lastUpdated": "2026-12-13T07:31Z",
     "sidesLabelled": false,
@@ -1160,10 +1090,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-169",
-     "+128"
+     "-160",
+     "+121"
     ],
-    "lastUpdated": "2026-12-13T07:31Z",
+    "lastUpdated": "2026-12-13T17:26Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1174,8 +1104,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+136",
-     "-181"
+     "+138",
+     "-183"
     ],
     "lastUpdated": "2026-12-13T07:31Z",
     "sidesLabelled": false,
@@ -1189,7 +1119,7 @@
     "openLine": 2.5,
     "prices": [
      "+114",
-     "-150"
+     "-151"
     ],
     "lastUpdated": "2026-12-13T08:01Z",
     "sidesLabelled": false,
@@ -1202,10 +1132,10 @@
     "line": 1.5,
     "openLine": 2.5,
     "prices": [
-     "-193",
-     "+145"
+     "-190",
+     "+143"
     ],
-    "lastUpdated": "2026-12-13T07:36Z",
+    "lastUpdated": "2026-12-13T17:27Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1230,8 +1160,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+139",
-     "-184"
+     "+143",
+     "-190"
     ],
     "lastUpdated": "2026-12-13T07:34Z",
     "sidesLabelled": false,
@@ -1244,8 +1174,8 @@
     "line": 14.5,
     "openLine": 14.5,
     "prices": [
-     "-114",
-     "-116"
+     "-116",
+     "-113"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1258,10 +1188,10 @@
     "line": 21.5,
     "openLine": 21.5,
     "prices": [
-     "-122",
-     "-108"
+     "-128",
+     "-103"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T17:38Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1269,13 +1199,13 @@
     "gameId": "401910099",
     "playerId": "4278073",
     "market": "pra",
-    "line": 40.5,
+    "line": 41.5,
     "openLine": 39.5,
     "prices": [
-     "-125",
-     "-106"
+     "-105",
+     "-125"
     ],
-    "lastUpdated": "2026-12-13T10:31Z",
+    "lastUpdated": "2026-12-13T17:41Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1283,13 +1213,13 @@
     "gameId": "401910099",
     "playerId": "4395625",
     "market": "pra",
-    "line": 24.5,
+    "line": 25.5,
     "openLine": 24.5,
     "prices": [
-     "-123",
-     "-107"
+     "-106",
+     "-125"
     ],
-    "lastUpdated": "2026-12-13T10:43Z",
+    "lastUpdated": "2026-12-13T11:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1300,8 +1230,8 @@
     "line": 26.5,
     "openLine": 27.5,
     "prices": [
-     "-124",
-     "-106"
+     "-110",
+     "-120"
     ],
     "lastUpdated": "2026-12-13T11:33Z",
     "sidesLabelled": false,
@@ -1314,8 +1244,8 @@
     "line": 37.5,
     "openLine": 39.5,
     "prices": [
-     "-122",
-     "-108"
+     "-112",
+     "-118"
     ],
     "lastUpdated": "2026-12-13T10:34Z",
     "sidesLabelled": false,
@@ -1328,8 +1258,8 @@
     "line": 25.5,
     "openLine": 25.5,
     "prices": [
-     "-119",
-     "-111"
+     "-109",
+     "-121"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1347,7 +1277,7 @@
      "-119",
      "-107"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T15:06Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1358,8 +1288,8 @@
     "line": 14.5,
     "openLine": 13.5,
     "prices": [
-     "-107",
-     "-120"
+     "-102",
+     "-125"
     ],
     "lastUpdated": "2026-12-13T08:51Z",
     "sidesLabelled": false,
@@ -1372,8 +1302,8 @@
     "line": 13.5,
     "openLine": 13.5,
     "prices": [
-     "-122",
-     "-104"
+     "-108",
+     "-118"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1386,8 +1316,8 @@
     "line": 11.5,
     "openLine": 11.5,
     "prices": [
-     "-117",
-     "-109"
+     "-109",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1397,13 +1327,13 @@
     "gameId": "401910100",
     "playerId": "4066372",
     "market": "pts",
-    "line": 10.5,
+    "line": 9.5,
     "openLine": 10.5,
     "prices": [
-     "-114",
-     "-112"
+     "-132",
+     "+103"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1414,8 +1344,8 @@
     "line": 17.5,
     "openLine": 17.5,
     "prices": [
-     "-113",
-     "-113"
+     "-114",
+     "-112"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1428,10 +1358,10 @@
     "line": 12.5,
     "openLine": 11.5,
     "prices": [
-     "+101",
-     "-129"
+     "-104",
+     "-123"
     ],
-    "lastUpdated": "2026-12-13T13:21Z",
+    "lastUpdated": "2026-12-13T15:04Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1439,13 +1369,13 @@
     "gameId": "401910100",
     "playerId": "4396909",
     "market": "pts",
-    "line": 12.5,
+    "line": 11.5,
     "openLine": 12.5,
     "prices": [
-     "-104",
-     "-123"
+     "-128",
+     "+100"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T15:09Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1453,13 +1383,13 @@
     "gameId": "401910100",
     "playerId": "4396993",
     "market": "pts",
-    "line": 15.5,
+    "line": 14.5,
     "openLine": 15.5,
     "prices": [
-     "-106",
-     "-121"
+     "-125",
+     "-102"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T16:29Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1467,13 +1397,13 @@
     "gameId": "401910100",
     "playerId": "4397882",
     "market": "pts",
-    "line": 8.5,
+    "line": 7.5,
     "openLine": 8.5,
     "prices": [
-     "+102",
-     "-130"
+     "-135",
+     "+106"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T17:49Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1498,8 +1428,8 @@
     "line": 14.5,
     "openLine": 15.5,
     "prices": [
-     "-106",
-     "-120"
+     "-121",
+     "-106"
     ],
     "lastUpdated": "2026-12-13T12:29Z",
     "sidesLabelled": false,
@@ -1512,8 +1442,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-169",
-     "+128"
+     "-161",
+     "+122"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1540,8 +1470,8 @@
     "line": 1.5,
     "openLine": 2.5,
     "prices": [
-     "-176",
-     "+133"
+     "-161",
+     "+122"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1554,8 +1484,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-102",
-     "-129"
+     "+101",
+     "-133"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1568,8 +1498,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-154",
-     "+117"
+     "-155",
+     "+118"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1582,8 +1512,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-134",
-     "+102"
+     "-144",
+     "+109"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1596,10 +1526,10 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-194",
-     "+146"
+     "-180",
+     "+136"
     ],
-    "lastUpdated": "2026-12-13T08:51Z",
+    "lastUpdated": "2026-12-13T16:02Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1607,13 +1537,13 @@
     "gameId": "401910100",
     "playerId": "4396993",
     "market": "ast",
-    "line": 7.5,
+    "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "+113",
-     "-149"
+     "-147",
+     "+112"
     ],
-    "lastUpdated": "2026-12-13T11:11Z",
+    "lastUpdated": "2026-12-13T16:03Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1621,13 +1551,13 @@
     "gameId": "401910100",
     "playerId": "4684742",
     "market": "ast",
-    "line": 6.5,
+    "line": 5.5,
     "openLine": 6.5,
     "prices": [
-     "+112",
-     "-148"
+     "-154",
+     "+117"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T16:29Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1638,8 +1568,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-104",
-     "-127"
+     "-108",
+     "-122"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1652,8 +1582,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-123",
-     "-107"
+     "-122",
+     "-108"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1666,8 +1596,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-102",
-     "-129"
+     "-106",
+     "-124"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1680,8 +1610,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-143",
-     "+108"
+     "-137",
+     "+104"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1697,7 +1627,7 @@
      "+106",
      "-140"
     ],
-    "lastUpdated": "2026-12-13T08:51Z",
+    "lastUpdated": "2026-12-13T16:50Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1722,8 +1652,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-117",
-     "-112"
+     "-113",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1736,8 +1666,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-120",
-     "-109"
+     "-125",
+     "-105"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1747,13 +1677,13 @@
     "gameId": "401910100",
     "playerId": "4396909",
     "market": "reb",
-    "line": 4.5,
+    "line": 3.5,
     "openLine": 4.5,
     "prices": [
-     "+109",
-     "-144"
+     "-158",
+     "+120"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T17:16Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1761,13 +1691,13 @@
     "gameId": "401910100",
     "playerId": "4396993",
     "market": "reb",
-    "line": 3.5,
+    "line": 2.5,
     "openLine": 3.5,
     "prices": [
-     "+115",
-     "-152"
+     "-175",
+     "+132"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T16:06Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1778,10 +1708,10 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "+112",
-     "-147"
+     "+105",
+     "-139"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T15:23Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1792,8 +1722,8 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "+107",
-     "-140"
+     "+110",
+     "-145"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1820,8 +1750,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+103",
-     "-136"
+     "+108",
+     "-142"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1834,10 +1764,10 @@
     "line": 3.5,
     "openLine": 2.5,
     "prices": [
-     "+132",
-     "-174"
+     "+133",
+     "-175"
     ],
-    "lastUpdated": "2026-12-13T13:09Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1848,8 +1778,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+102",
-     "-135"
+     "+109",
+     "-143"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1862,8 +1792,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+112",
-     "-148"
+     "+105",
+     "-138"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1890,8 +1820,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+115",
-     "-152"
+     "+119",
+     "-157"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1918,8 +1848,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-187",
-     "+141"
+     "-182",
+     "+138"
     ],
     "lastUpdated": "2026-12-13T09:41Z",
     "sidesLabelled": false,
@@ -1932,8 +1862,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-182",
-     "+137"
+     "-191",
+     "+144"
     ],
     "lastUpdated": "2026-12-13T08:10Z",
     "sidesLabelled": false,
@@ -1946,10 +1876,10 @@
     "line": 28.5,
     "openLine": 28.5,
     "prices": [
-     "-123",
-     "-107"
+     "-120",
+     "-109"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T15:04Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1963,7 +1893,7 @@
      "-104",
      "-127"
     ],
-    "lastUpdated": "2026-12-13T13:09Z",
+    "lastUpdated": "2026-12-13T17:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -1974,8 +1904,8 @@
     "line": 24.5,
     "openLine": 24.5,
     "prices": [
-     "-125",
-     "-105"
+     "-119",
+     "-111"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -1988,10 +1918,10 @@
     "line": 17.5,
     "openLine": 17.5,
     "prices": [
-     "-129",
-     "-102"
+     "-111",
+     "-118"
     ],
-    "lastUpdated": "2026-12-13T12:29Z",
+    "lastUpdated": "2026-12-13T14:08Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2002,8 +1932,8 @@
     "line": 24.5,
     "openLine": 24.5,
     "prices": [
-     "-111",
-     "-119"
+     "-112",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:51Z",
     "sidesLabelled": false,
@@ -2013,13 +1943,13 @@
     "gameId": "401910100",
     "playerId": "4395712",
     "market": "pra",
-    "line": 20.5,
+    "line": 21.5,
     "openLine": 20.5,
     "prices": [
-     "-119",
-     "-111"
+     "-109",
+     "-121"
     ],
-    "lastUpdated": "2026-12-13T08:04Z",
+    "lastUpdated": "2026-12-13T16:29Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2030,8 +1960,8 @@
     "line": 18.5,
     "openLine": 18.5,
     "prices": [
-     "-125",
-     "-105"
+     "-113",
+     "-116"
     ],
     "lastUpdated": "2026-12-13T08:04Z",
     "sidesLabelled": false,
@@ -2041,13 +1971,13 @@
     "gameId": "401910100",
     "playerId": "4396993",
     "market": "pra",
-    "line": 26.5,
+    "line": 25.5,
     "openLine": 25.5,
     "prices": [
-     "-105",
-     "-126"
+     "-114",
+     "-116"
     ],
-    "lastUpdated": "2026-12-13T13:09Z",
+    "lastUpdated": "2026-12-13T14:59Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2055,13 +1985,13 @@
     "gameId": "401910100",
     "playerId": "4684742",
     "market": "pra",
-    "line": 26.5,
+    "line": 25.5,
     "openLine": 26.5,
     "prices": [
-     "-104",
-     "-126"
+     "-126",
+     "-104"
     ],
-    "lastUpdated": "2026-12-13T08:10Z",
+    "lastUpdated": "2026-12-13T17:31Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2072,8 +2002,8 @@
     "line": 22.5,
     "openLine": 22.5,
     "prices": [
-     "-103",
-     "-128"
+     "-115",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T12:29Z",
     "sidesLabelled": false,
@@ -2088,8 +2018,8 @@
     "line": 20.5,
     "openLine": 19.5,
     "prices": [
-     "-108",
-     "-118"
+     "-104",
+     "-122"
     ],
     "lastUpdated": "2026-12-13T10:00Z",
     "sidesLabelled": false,
@@ -2099,13 +2029,13 @@
     "gameId": "401910101",
     "playerId": "2990984",
     "market": "pts",
-    "line": 12.5,
+    "line": 11.5,
     "openLine": 12.5,
     "prices": [
-     "-106",
-     "-120"
+     "-126",
+     "-101"
     ],
-    "lastUpdated": "2026-12-13T09:47Z",
+    "lastUpdated": "2026-12-13T17:24Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2113,13 +2043,13 @@
     "gameId": "401910101",
     "playerId": "2990992",
     "market": "pts",
-    "line": 5.5,
+    "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-134",
-     "+105"
+     "+104",
+     "-133"
     ],
-    "lastUpdated": "2026-12-13T14:04Z",
+    "lastUpdated": "2026-12-13T17:44Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2144,8 +2074,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-116",
-     "-110"
+     "-119",
+     "-107"
     ],
     "lastUpdated": "2026-12-13T08:19Z",
     "sidesLabelled": false,
@@ -2158,10 +2088,10 @@
     "line": 12.5,
     "openLine": 11.5,
     "prices": [
-     "-104",
-     "-122"
+     "+100",
+     "-128"
     ],
-    "lastUpdated": "2026-12-13T09:47Z",
+    "lastUpdated": "2026-12-13T17:50Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2169,13 +2099,13 @@
     "gameId": "401910101",
     "playerId": "4397189",
     "market": "pts",
-    "line": 12.5,
+    "line": 11.5,
     "openLine": 12.5,
     "prices": [
-     "-101",
-     "-126"
+     "-122",
+     "-104"
     ],
-    "lastUpdated": "2026-12-13T08:18Z",
+    "lastUpdated": "2026-12-13T17:24Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2183,13 +2113,13 @@
     "gameId": "401910101",
     "playerId": "4432639",
     "market": "pts",
-    "line": 13.5,
+    "line": 12.5,
     "openLine": 13.5,
     "prices": [
-     "-111",
-     "-114"
+     "-119",
+     "-107"
     ],
-    "lastUpdated": "2026-12-13T08:30Z",
+    "lastUpdated": "2026-12-13T16:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2197,11 +2127,11 @@
     "gameId": "401910101",
     "playerId": "4432822",
     "market": "pts",
-    "line": 7.5,
+    "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-119",
-     "-107"
+     "-118",
+     "-108"
     ],
     "lastUpdated": "2026-12-13T08:20Z",
     "sidesLabelled": false,
@@ -2214,8 +2144,8 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-119",
-     "-107"
+     "-117",
+     "-109"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2239,13 +2169,13 @@
     "gameId": "401910101",
     "playerId": "4711272",
     "market": "pts",
-    "line": 7.5,
+    "line": 8.5,
     "openLine": 7.5,
     "prices": [
-     "-126",
-     "-101"
+     "-109",
+     "-117"
     ],
-    "lastUpdated": "2026-12-13T08:30Z",
+    "lastUpdated": "2026-12-13T16:03Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2256,8 +2186,8 @@
     "line": 16.5,
     "openLine": 15.5,
     "prices": [
-     "-102",
-     "-124"
+     "-111",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T14:04Z",
     "sidesLabelled": false,
@@ -2270,8 +2200,8 @@
     "line": 21.5,
     "openLine": 21.5,
     "prices": [
-     "-118",
-     "-108"
+     "-122",
+     "-105"
     ],
     "lastUpdated": "2026-12-13T14:04Z",
     "sidesLabelled": false,
@@ -2284,8 +2214,8 @@
     "line": 12.5,
     "openLine": 12.5,
     "prices": [
-     "-123",
-     "-104"
+     "-111",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T08:18Z",
     "sidesLabelled": false,
@@ -2298,8 +2228,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-142",
-     "+108"
+     "-136",
+     "+103"
     ],
     "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
@@ -2312,8 +2242,8 @@
     "line": 1.5,
     "openLine": 2.5,
     "prices": [
-     "-172",
-     "+130"
+     "-177",
+     "+134"
     ],
     "lastUpdated": "2026-12-13T08:36Z",
     "sidesLabelled": false,
@@ -2326,8 +2256,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-107",
-     "-123"
+     "-112",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
@@ -2354,8 +2284,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "+108",
-     "-143"
+     "+110",
+     "-145"
     ],
     "lastUpdated": "2026-12-13T08:34Z",
     "sidesLabelled": false,
@@ -2368,24 +2298,10 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-142",
-     "+108"
+     "-137",
+     "+104"
     ],
     "lastUpdated": "2026-12-13T08:34Z",
-    "sidesLabelled": false,
-    "source": "espn.propBets (line only)"
-   },
-   {
-    "gameId": "401910101",
-    "playerId": "4432639",
-    "market": "ast",
-    "line": 1.5,
-    "openLine": 1.5,
-    "prices": [
-     "-125",
-     "-105"
-    ],
-    "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2410,8 +2326,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+132",
-     "-174"
+     "+133",
+     "-176"
     ],
     "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
@@ -2424,8 +2340,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "+121",
-     "-160"
+     "+123",
+     "-162"
     ],
     "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
@@ -2438,8 +2354,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-156",
-     "+118"
+     "-157",
+     "+119"
     ],
     "lastUpdated": "2026-12-13T08:34Z",
     "sidesLabelled": false,
@@ -2452,8 +2368,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-133",
-     "+101"
+     "-127",
+     "-103"
     ],
     "lastUpdated": "2026-12-13T08:31Z",
     "sidesLabelled": false,
@@ -2480,8 +2396,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "+114",
-     "-151"
+     "+101",
+     "-133"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2508,8 +2424,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+137",
-     "-181"
+     "+134",
+     "-177"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2522,8 +2438,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-106",
-     "-124"
+     "-115",
+     "-114"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2536,8 +2452,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-112",
-     "-118"
+     "-114",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T08:33Z",
     "sidesLabelled": false,
@@ -2550,8 +2466,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-105",
-     "-126"
+     "-103",
+     "-128"
     ],
     "lastUpdated": "2026-12-13T08:33Z",
     "sidesLabelled": false,
@@ -2564,8 +2480,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-133",
-     "+101"
+     "-138",
+     "+105"
     ],
     "lastUpdated": "2026-12-13T08:33Z",
     "sidesLabelled": false,
@@ -2578,10 +2494,10 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "+103",
-     "-135"
+     "+117",
+     "-155"
     ],
-    "lastUpdated": "2026-12-13T08:30Z",
+    "lastUpdated": "2026-12-13T17:47Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2592,8 +2508,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-148",
-     "+112"
+     "-134",
+     "+102"
     ],
     "lastUpdated": "2026-12-13T08:33Z",
     "sidesLabelled": false,
@@ -2606,8 +2522,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-116",
-     "-113"
+     "-114",
+     "-116"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2620,8 +2536,8 @@
     "line": 7.5,
     "openLine": 6.5,
     "prices": [
-     "+114",
-     "-151"
+     "+103",
+     "-136"
     ],
     "lastUpdated": "2026-12-13T14:04Z",
     "sidesLabelled": false,
@@ -2634,10 +2550,10 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-154",
-     "+117"
+     "-153",
+     "+116"
     ],
-    "lastUpdated": "2026-12-13T13:56Z",
+    "lastUpdated": "2026-12-13T15:52Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2648,8 +2564,8 @@
     "line": 9.5,
     "openLine": 9.5,
     "prices": [
-     "-136",
-     "+103"
+     "-115",
+     "-114"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2662,8 +2578,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-107",
-     "-123"
+     "-101",
+     "-131"
     ],
     "lastUpdated": "2026-12-13T08:33Z",
     "sidesLabelled": false,
@@ -2676,8 +2592,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-124",
-     "-106"
+     "-129",
+     "-102"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2760,8 +2676,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+169",
-     "-226"
+     "+146",
+     "-194"
     ],
     "lastUpdated": "2026-12-13T08:16Z",
     "sidesLabelled": false,
@@ -2774,8 +2690,8 @@
     "line": 0.5,
     "openLine": 0.5,
     "prices": [
-     "-221",
-     "+165"
+     "-226",
+     "+169"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2788,8 +2704,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-137",
-     "+104"
+     "-139",
+     "+105"
     ],
     "lastUpdated": "2026-12-13T08:30Z",
     "sidesLabelled": false,
@@ -2802,8 +2718,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-179",
-     "+135"
+     "-173",
+     "+131"
     ],
     "lastUpdated": "2026-12-13T08:16Z",
     "sidesLabelled": false,
@@ -2830,8 +2746,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+132",
-     "-174"
+     "+127",
+     "-168"
     ],
     "lastUpdated": "2026-12-13T08:16Z",
     "sidesLabelled": false,
@@ -2858,8 +2774,8 @@
     "line": 17.5,
     "openLine": 17.5,
     "prices": [
-     "-121",
-     "-109"
+     "-117",
+     "-113"
     ],
     "lastUpdated": "2026-12-13T08:35Z",
     "sidesLabelled": false,
@@ -2869,11 +2785,11 @@
     "gameId": "401910101",
     "playerId": "2990992",
     "market": "pra",
-    "line": 10.5,
+    "line": 11.5,
     "openLine": 11.5,
     "prices": [
-     "-132",
-     "+101"
+     "-103",
+     "-128"
     ],
     "lastUpdated": "2026-12-13T13:10Z",
     "sidesLabelled": false,
@@ -2900,8 +2816,8 @@
     "line": 13.5,
     "openLine": 12.5,
     "prices": [
-     "-102",
-     "-129"
+     "-104",
+     "-127"
     ],
     "lastUpdated": "2026-12-13T09:51Z",
     "sidesLabelled": false,
@@ -2914,8 +2830,8 @@
     "line": 19.5,
     "openLine": 18.5,
     "prices": [
-     "-109",
-     "-121"
+     "-104",
+     "-127"
     ],
     "lastUpdated": "2026-12-13T09:47Z",
     "sidesLabelled": false,
@@ -2925,13 +2841,13 @@
     "gameId": "401910101",
     "playerId": "4397189",
     "market": "pra",
-    "line": 21.5,
+    "line": 20.5,
     "openLine": 21.5,
     "prices": [
-     "-108",
-     "-122"
+     "-121",
+     "-109"
     ],
-    "lastUpdated": "2026-12-13T08:34Z",
+    "lastUpdated": "2026-12-13T17:39Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2939,13 +2855,13 @@
     "gameId": "401910101",
     "playerId": "4432639",
     "market": "pra",
-    "line": 21.5,
+    "line": 20.5,
     "openLine": 21.5,
     "prices": [
-     "-121",
-     "-109"
+     "-123",
+     "-107"
     ],
-    "lastUpdated": "2026-12-13T08:32Z",
+    "lastUpdated": "2026-12-13T17:16Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2953,13 +2869,13 @@
     "gameId": "401910101",
     "playerId": "4432822",
     "market": "pra",
-    "line": 12.5,
+    "line": 13.5,
     "openLine": 12.5,
     "prices": [
-     "-111",
+     "-110",
      "-119"
     ],
-    "lastUpdated": "2026-12-13T08:34Z",
+    "lastUpdated": "2026-12-13T17:39Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2970,8 +2886,8 @@
     "line": 15.5,
     "openLine": 15.5,
     "prices": [
-     "-126",
-     "-105"
+     "-123",
+     "-107"
     ],
     "lastUpdated": "2026-12-13T08:32Z",
     "sidesLabelled": false,
@@ -2984,10 +2900,10 @@
     "line": 27.5,
     "openLine": 26.5,
     "prices": [
-     "-105",
-     "-125"
+     "-109",
+     "-121"
     ],
-    "lastUpdated": "2026-12-13T14:18Z",
+    "lastUpdated": "2026-12-13T16:03Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -2998,8 +2914,8 @@
     "line": 23.5,
     "openLine": 23.5,
     "prices": [
-     "-109",
-     "-120"
+     "-120",
+     "-110"
     ],
     "lastUpdated": "2026-12-13T08:34Z",
     "sidesLabelled": false,
@@ -3009,13 +2925,13 @@
     "gameId": "401910101",
     "playerId": "4871144",
     "market": "pra",
-    "line": 39.5,
+    "line": 38.5,
     "openLine": 38.5,
     "prices": [
-     "-108",
-     "-122"
+     "-121",
+     "-109"
     ],
-    "lastUpdated": "2026-12-13T10:00Z",
+    "lastUpdated": "2026-12-13T16:33Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3023,11 +2939,11 @@
     "gameId": "401910101",
     "playerId": "4871145",
     "market": "pra",
-    "line": 28.5,
+    "line": 27.5,
     "openLine": 27.5,
     "prices": [
-     "-107",
-     "-123"
+     "-117",
+     "-112"
     ],
     "lastUpdated": "2026-12-13T10:01Z",
     "sidesLabelled": false,
@@ -3056,8 +2972,8 @@
     "line": 9.5,
     "openLine": 9.5,
     "prices": [
-     "-101",
-     "-126"
+     "-103",
+     "-124"
     ],
     "lastUpdated": "2026-12-13T12:31Z",
     "sidesLabelled": false,
@@ -3070,8 +2986,8 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-125",
-     "-102"
+     "-124",
+     "-103"
     ],
     "lastUpdated": "2026-12-13T11:52Z",
     "sidesLabelled": false,
@@ -3084,8 +3000,8 @@
     "line": 20.5,
     "openLine": 20.5,
     "prices": [
-     "-123",
-     "-103"
+     "-111",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3098,8 +3014,8 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-109",
-     "-117"
+     "-105",
+     "-121"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3123,11 +3039,11 @@
     "gameId": "401910102",
     "playerId": "4066648",
     "market": "pts",
-    "line": 11.5,
+    "line": 12.5,
     "openLine": 12.5,
     "prices": [
-     "-128",
-     "+101"
+     "-105",
+     "-121"
     ],
     "lastUpdated": "2026-12-13T12:14Z",
     "sidesLabelled": false,
@@ -3137,13 +3053,13 @@
     "gameId": "401910102",
     "playerId": "4395630",
     "market": "pts",
-    "line": 14.5,
+    "line": 15.5,
     "openLine": 15.5,
     "prices": [
-     "-122",
-     "-104"
+     "-116",
+     "-110"
     ],
-    "lastUpdated": "2026-12-13T11:09Z",
+    "lastUpdated": "2026-12-13T10:44Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3154,8 +3070,8 @@
     "line": 18.5,
     "openLine": 18.5,
     "prices": [
-     "-114",
-     "-112"
+     "-106",
+     "-120"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3168,8 +3084,8 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-114",
-     "-112"
+     "-111",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3179,13 +3095,13 @@
     "gameId": "401910102",
     "playerId": "4592479",
     "market": "pts",
-    "line": 12.5,
+    "line": 11.5,
     "openLine": 12.5,
     "prices": [
-     "+100",
-     "-128"
+     "-128",
+     "+100"
     ],
-    "lastUpdated": "2026-12-13T12:32Z",
+    "lastUpdated": "2026-12-13T16:27Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3196,10 +3112,10 @@
     "line": 22.5,
     "openLine": 22.5,
     "prices": [
-     "-105",
+     "-104",
      "-122"
     ],
-    "lastUpdated": "2026-12-13T11:09Z",
+    "lastUpdated": "2026-12-13T16:58Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3210,8 +3126,8 @@
     "line": 8.5,
     "openLine": 8.5,
     "prices": [
-     "-106",
-     "-121"
+     "-103",
+     "-124"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3238,8 +3154,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "+118",
-     "-156"
+     "+119",
+     "-157"
     ],
     "lastUpdated": "2026-12-13T11:58Z",
     "sidesLabelled": false,
@@ -3252,8 +3168,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+115",
-     "-152"
+     "+114",
+     "-150"
     ],
     "lastUpdated": "2026-12-13T11:58Z",
     "sidesLabelled": false,
@@ -3266,8 +3182,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-106",
-     "-124"
+     "-111",
+     "-118"
     ],
     "lastUpdated": "2026-12-13T11:59Z",
     "sidesLabelled": false,
@@ -3280,8 +3196,8 @@
     "line": 6.5,
     "openLine": 6.5,
     "prices": [
-     "-139",
-     "+106"
+     "-120",
+     "-110"
     ],
     "lastUpdated": "2026-12-13T11:58Z",
     "sidesLabelled": false,
@@ -3294,8 +3210,8 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-143",
-     "+109"
+     "-133",
+     "+101"
     ],
     "lastUpdated": "2026-12-13T12:14Z",
     "sidesLabelled": false,
@@ -3308,10 +3224,10 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+142",
-     "-189"
+     "+143",
+     "-190"
     ],
-    "lastUpdated": "2026-12-13T11:58Z",
+    "lastUpdated": "2026-12-13T15:03Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3322,8 +3238,8 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-149",
-     "+113"
+     "-147",
+     "+111"
     ],
     "lastUpdated": "2026-12-13T11:57Z",
     "sidesLabelled": false,
@@ -3336,8 +3252,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-115",
-     "-115"
+     "-118",
+     "-112"
     ],
     "lastUpdated": "2026-12-13T12:00Z",
     "sidesLabelled": false,
@@ -3350,10 +3266,10 @@
     "line": 7.5,
     "openLine": 6.5,
     "prices": [
-     "+107",
-     "-142"
+     "+106",
+     "-139"
     ],
-    "lastUpdated": "2026-12-13T13:59Z",
+    "lastUpdated": "2026-12-13T17:18Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3378,7 +3294,7 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "-101",
+     "+100",
      "-131"
     ],
     "lastUpdated": "2026-12-13T11:57Z",
@@ -3392,10 +3308,10 @@
     "line": 4.5,
     "openLine": 4.5,
     "prices": [
-     "+118",
-     "-156"
+     "+121",
+     "-160"
     ],
-    "lastUpdated": "2026-12-13T11:57Z",
+    "lastUpdated": "2026-12-13T17:45Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3403,13 +3319,13 @@
     "gameId": "401910102",
     "playerId": "4066648",
     "market": "reb",
-    "line": 4.5,
+    "line": 5.5,
     "openLine": 4.5,
     "prices": [
-     "-156",
-     "+118"
+     "+119",
+     "-157"
     ],
-    "lastUpdated": "2026-12-13T12:32Z",
+    "lastUpdated": "2026-12-13T16:47Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3420,8 +3336,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-139",
-     "+105"
+     "-137",
+     "+104"
     ],
     "lastUpdated": "2026-12-13T12:00Z",
     "sidesLabelled": false,
@@ -3434,8 +3350,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-104",
-     "-126"
+     "+115",
+     "-152"
     ],
     "lastUpdated": "2026-12-13T11:57Z",
     "sidesLabelled": false,
@@ -3445,13 +3361,13 @@
     "gameId": "401910102",
     "playerId": "4432170",
     "market": "reb",
-    "line": 5.5,
+    "line": 4.5,
     "openLine": 5.5,
     "prices": [
-     "-137",
-     "+104"
+     "-147",
+     "+112"
     ],
-    "lastUpdated": "2026-12-13T11:57Z",
+    "lastUpdated": "2026-12-13T15:58Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3462,8 +3378,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-129",
-     "-102"
+     "-134",
+     "+101"
     ],
     "lastUpdated": "2026-12-13T12:00Z",
     "sidesLabelled": false,
@@ -3476,8 +3392,8 @@
     "line": 6.5,
     "openLine": 5.5,
     "prices": [
-     "+113",
-     "-149"
+     "+112",
+     "-148"
     ],
     "lastUpdated": "2026-12-13T12:27Z",
     "sidesLabelled": false,
@@ -3490,8 +3406,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-139",
-     "+106"
+     "-147",
+     "+112"
     ],
     "lastUpdated": "2026-12-13T11:57Z",
     "sidesLabelled": false,
@@ -3504,8 +3420,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+135",
-     "-178"
+     "+140",
+     "-185"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3518,8 +3434,8 @@
     "line": 0.5,
     "openLine": 0.5,
     "prices": [
-     "-173",
-     "+130"
+     "-171",
+     "+129"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3532,8 +3448,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-131",
-     "+100"
+     "-135",
+     "+103"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3546,8 +3462,8 @@
     "line": 0.5,
     "openLine": 0.5,
     "prices": [
-     "-226",
-     "+169"
+     "-225",
+     "+168"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3560,8 +3476,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-126",
-     "-104"
+     "-130",
+     "-101"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3585,13 +3501,13 @@
     "gameId": "401910102",
     "playerId": "4395630",
     "market": "fg3m",
-    "line": 1.5,
+    "line": 2.5,
     "openLine": 1.5,
     "prices": [
-     "-189",
-     "+142"
+     "+138",
+     "-182"
     ],
-    "lastUpdated": "2026-12-13T11:09Z",
+    "lastUpdated": "2026-12-13T17:47Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3616,8 +3532,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-152",
-     "+115"
+     "-149",
+     "+113"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3644,8 +3560,8 @@
     "line": 0.5,
     "openLine": 0.5,
     "prices": [
-     "-220",
-     "+165"
+     "-202",
+     "+151"
     ],
     "lastUpdated": "2026-12-13T11:09Z",
     "sidesLabelled": false,
@@ -3658,8 +3574,8 @@
     "line": 16.5,
     "openLine": 16.5,
     "prices": [
-     "-122",
-     "-108"
+     "-123",
+     "-107"
     ],
     "lastUpdated": "2026-12-13T12:01Z",
     "sidesLabelled": false,
@@ -3669,13 +3585,13 @@
     "gameId": "401910102",
     "playerId": "3913176",
     "market": "pra",
-    "line": 31.5,
+    "line": 30.5,
     "openLine": 31.5,
     "prices": [
-     "-113",
-     "-116"
+     "-124",
+     "-106"
     ],
-    "lastUpdated": "2026-12-13T12:02Z",
+    "lastUpdated": "2026-12-13T17:25Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3686,8 +3602,8 @@
     "line": 13.5,
     "openLine": 13.5,
     "prices": [
-     "-112",
-     "-118"
+     "-113",
+     "-116"
     ],
     "lastUpdated": "2026-12-13T12:02Z",
     "sidesLabelled": false,
@@ -3697,13 +3613,13 @@
     "gameId": "401910102",
     "playerId": "4395630",
     "market": "pra",
-    "line": 22.5,
+    "line": 23.5,
     "openLine": 22.5,
     "prices": [
      "-112",
-     "-118"
+     "-117"
     ],
-    "lastUpdated": "2026-12-13T12:01Z",
+    "lastUpdated": "2026-12-13T17:47Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3711,13 +3627,13 @@
     "gameId": "401910102",
     "playerId": "4396907",
     "market": "pra",
-    "line": 28.5,
+    "line": 27.5,
     "openLine": 28.5,
     "prices": [
-     "-108",
-     "-122"
+     "-117",
+     "-113"
     ],
-    "lastUpdated": "2026-12-13T12:02Z",
+    "lastUpdated": "2026-12-13T16:59Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3742,7 +3658,7 @@
     "line": 13.5,
     "openLine": 13.5,
     "prices": [
-     "-113",
+     "-114",
      "-116"
     ],
     "lastUpdated": "2026-12-13T12:02Z",
@@ -3758,8 +3674,8 @@
     "line": 14.5,
     "openLine": 13.5,
     "prices": [
-     "-104",
-     "-123"
+     "-112",
+     "-114"
     ],
     "lastUpdated": "2026-12-13T11:05Z",
     "sidesLabelled": false,
@@ -3772,8 +3688,8 @@
     "line": 14.5,
     "openLine": 14.5,
     "prices": [
-     "-111",
-     "-115"
+     "-103",
+     "-124"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -3786,8 +3702,8 @@
     "line": 15.5,
     "openLine": 14.5,
     "prices": [
-     "-111",
-     "-115"
+     "-106",
+     "-120"
     ],
     "lastUpdated": "2026-12-13T11:16Z",
     "sidesLabelled": false,
@@ -3815,7 +3731,7 @@
     "openLine": 16.5,
     "prices": [
      "-114",
-     "-112"
+     "-111"
     ],
     "lastUpdated": "2026-12-13T10:59Z",
     "sidesLabelled": false,
@@ -3828,8 +3744,8 @@
     "line": 23.5,
     "openLine": 23.5,
     "prices": [
-     "-108",
-     "-118"
+     "-113",
+     "-113"
     ],
     "lastUpdated": "2026-12-13T10:54Z",
     "sidesLabelled": false,
@@ -3842,8 +3758,8 @@
     "line": 12.5,
     "openLine": 12.5,
     "prices": [
-     "-105",
-     "-121"
+     "-108",
+     "-118"
     ],
     "lastUpdated": "2026-12-13T10:58Z",
     "sidesLabelled": false,
@@ -3867,13 +3783,13 @@
     "gameId": "401910103",
     "playerId": "4594327",
     "market": "pts",
-    "line": 13.5,
+    "line": 12.5,
     "openLine": 12.5,
     "prices": [
-     "-103",
-     "-123"
+     "-128",
+     "+101"
     ],
-    "lastUpdated": "2026-12-13T11:07Z",
+    "lastUpdated": "2026-12-13T11:15Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3884,8 +3800,8 @@
     "line": 10.5,
     "openLine": 10.5,
     "prices": [
-     "+102",
-     "-130"
+     "+101",
+     "-129"
     ],
     "lastUpdated": "2026-12-13T11:08Z",
     "sidesLabelled": false,
@@ -3895,13 +3811,13 @@
     "gameId": "401910103",
     "playerId": "5061589",
     "market": "pts",
-    "line": 5.5,
+    "line": 4.5,
     "openLine": 5.5,
     "prices": [
-     "-113",
-     "-112"
+     "-124",
+     "-103"
     ],
-    "lastUpdated": "2026-12-13T08:26Z",
+    "lastUpdated": "2026-12-13T17:02Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3909,13 +3825,13 @@
     "gameId": "401910103",
     "playerId": "5142620",
     "market": "pts",
-    "line": 24.5,
+    "line": 25.5,
     "openLine": 24.5,
     "prices": [
-     "-116",
-     "-110"
+     "-106",
+     "-121"
     ],
-    "lastUpdated": "2026-12-13T08:26Z",
+    "lastUpdated": "2026-12-13T17:27Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -3926,8 +3842,8 @@
     "line": 14.5,
     "openLine": 15.5,
     "prices": [
-     "-112",
-     "-113"
+     "-117",
+     "-109"
     ],
     "lastUpdated": "2026-12-13T10:59Z",
     "sidesLabelled": false,
@@ -3941,7 +3857,7 @@
     "openLine": 2.5,
     "prices": [
      "-182",
-     "+137"
+     "+138"
     ],
     "lastUpdated": "2026-12-13T11:18Z",
     "sidesLabelled": false,
@@ -3982,8 +3898,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "+132",
-     "-175"
+     "+137",
+     "-181"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -3996,8 +3912,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "+100",
-     "-131"
+     "-105",
+     "-125"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4024,8 +3940,8 @@
     "line": 7.5,
     "openLine": 7.5,
     "prices": [
-     "-135",
-     "+102"
+     "-127",
+     "-104"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4035,13 +3951,13 @@
     "gameId": "401910103",
     "playerId": "5144091",
     "market": "ast",
-    "line": 5.5,
+    "line": 4.5,
     "openLine": 5.5,
     "prices": [
-     "+118",
-     "-156"
+     "-161",
+     "+122"
     ],
-    "lastUpdated": "2026-12-13T08:26Z",
+    "lastUpdated": "2026-12-13T17:02Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -4052,8 +3968,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-101",
-     "-131"
+     "-108",
+     "-122"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4094,8 +4010,8 @@
     "line": 2.5,
     "openLine": 2.5,
     "prices": [
-     "-117",
-     "-112"
+     "-113",
+     "-117"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4136,8 +4052,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "-142",
-     "+108"
+     "-145",
+     "+110"
     ],
     "lastUpdated": "2026-12-13T11:01Z",
     "sidesLabelled": false,
@@ -4164,8 +4080,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "+115",
-     "-152"
+     "+111",
+     "-146"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4178,8 +4094,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-144",
-     "+109"
+     "-145",
+     "+110"
     ],
     "lastUpdated": "2026-12-13T11:12Z",
     "sidesLabelled": false,
@@ -4192,8 +4108,8 @@
     "line": 5.5,
     "openLine": 5.5,
     "prices": [
-     "-126",
-     "-105"
+     "-131",
+     "-101"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4206,8 +4122,8 @@
     "line": 3.5,
     "openLine": 3.5,
     "prices": [
-     "+109",
-     "-144"
+     "+113",
+     "-149"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4220,8 +4136,8 @@
     "line": 3.5,
     "openLine": 4.5,
     "prices": [
-     "-160",
-     "+122"
+     "-155",
+     "+117"
     ],
     "lastUpdated": "2026-12-13T11:10Z",
     "sidesLabelled": false,
@@ -4276,10 +4192,10 @@
     "line": 3.5,
     "openLine": 2.5,
     "prices": [
-     "+133",
-     "-176"
+     "+129",
+     "-171"
     ],
-    "lastUpdated": "2026-12-13T10:59Z",
+    "lastUpdated": "2026-12-13T17:02Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -4290,8 +4206,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "-156",
-     "+118"
+     "-155",
+     "+117"
     ],
     "lastUpdated": "2026-12-13T10:54Z",
     "sidesLabelled": false,
@@ -4318,8 +4234,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+107",
-     "-141"
+     "+109",
+     "-143"
     ],
     "lastUpdated": "2026-12-13T08:26Z",
     "sidesLabelled": false,
@@ -4346,8 +4262,8 @@
     "line": 1.5,
     "openLine": 1.5,
     "prices": [
-     "+132",
-     "-175"
+     "+135",
+     "-179"
     ],
     "lastUpdated": "2026-12-13T10:55Z",
     "sidesLabelled": false,
@@ -4357,13 +4273,13 @@
     "gameId": "401910103",
     "playerId": "3064440",
     "market": "pra",
-    "line": 18.5,
+    "line": 19.5,
     "openLine": 18.5,
     "prices": [
-     "-125",
-     "-106"
+     "-112",
+     "-117"
     ],
-    "lastUpdated": "2026-12-13T11:15Z",
+    "lastUpdated": "2026-12-13T11:18Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -4374,8 +4290,8 @@
     "line": 31.5,
     "openLine": 31.5,
     "prices": [
-     "-119",
-     "-110"
+     "-115",
+     "-114"
     ],
     "lastUpdated": "2026-12-13T08:27Z",
     "sidesLabelled": false,
@@ -4388,8 +4304,8 @@
     "line": 10.5,
     "openLine": 10.5,
     "prices": [
-     "-119",
-     "-111"
+     "-122",
+     "-107"
     ],
     "lastUpdated": "2026-12-13T10:54Z",
     "sidesLabelled": false,
@@ -4402,8 +4318,8 @@
     "line": 28.5,
     "openLine": 24.5,
     "prices": [
-     "-109",
-     "-120"
+     "-114",
+     "-115"
     ],
     "lastUpdated": "2026-12-13T10:58Z",
     "sidesLabelled": false,
@@ -4416,8 +4332,8 @@
     "line": 33.5,
     "openLine": 32.5,
     "prices": [
-     "-106",
-     "-125"
+     "-110",
+     "-119"
     ],
     "lastUpdated": "2026-12-13T11:13Z",
     "sidesLabelled": false,
@@ -4427,13 +4343,13 @@
     "gameId": "401910103",
     "playerId": "4437244",
     "market": "pra",
-    "line": 20.5,
+    "line": 21.5,
     "openLine": 21.5,
     "prices": [
-     "-127",
-     "-104"
+     "-104",
+     "-127"
     ],
-    "lastUpdated": "2026-12-13T11:13Z",
+    "lastUpdated": "2026-12-13T16:59Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -4444,10 +4360,10 @@
     "line": 36.5,
     "openLine": 35.5,
     "prices": [
-     "-109",
-     "-120"
+     "-119",
+     "-111"
     ],
-    "lastUpdated": "2026-12-13T11:18Z",
+    "lastUpdated": "2026-12-13T16:30Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    },
@@ -4458,10 +4374,10 @@
     "line": 24.5,
     "openLine": 25.5,
     "prices": [
-     "-105",
-     "-126"
+     "-104",
+     "-127"
     ],
-    "lastUpdated": "2026-12-13T11:07Z",
+    "lastUpdated": "2026-12-13T16:22Z",
     "sidesLabelled": false,
     "source": "espn.propBets (line only)"
    }
@@ -4473,19 +4389,55 @@
     "player": "Jayson Tatum",
     "team": "BOS",
     "market": "pra",
-    "line": 40.5,
+    "line": 41.5,
     "openLine": 41.5,
     "mean": 33,
     "p10": 22.9,
     "p90": 43.2,
     "side": "under",
-    "pSide": 0.8281605394033889,
+    "pSide": 0.8584041860426993,
     "prices": [
      "-116",
      "-113"
     ],
     "pPlay": 0.995,
     "minMean": 32.7
+   },
+   {
+    "player": "Jayson Tatum",
+    "team": "BOS",
+    "market": "pts",
+    "line": 26.5,
+    "openLine": 26.5,
+    "mean": 21.7,
+    "p10": 13.8,
+    "p90": 29.5,
+    "side": "under",
+    "pSide": 0.7833603922186163,
+    "prices": [
+     "-122",
+     "-105"
+    ],
+    "pPlay": 0.995,
+    "minMean": 32.7
+   },
+   {
+    "player": "Derrick White",
+    "team": "BOS",
+    "market": "pra",
+    "line": 23.5,
+    "openLine": 23.5,
+    "mean": 19.5,
+    "p10": 11.7,
+    "p90": 27.3,
+    "side": "under",
+    "pSide": 0.7444673069239767,
+    "prices": [
+     "-126",
+     "-105"
+    ],
+    "pPlay": 0.995,
+    "minMean": 28
    },
    {
     "player": "Danny Wolf",
@@ -4499,11 +4451,29 @@
     "side": "over",
     "pSide": 0.7426737198019877,
     "prices": [
-     "-122",
-     "-105"
+     "-106",
+     "-120"
     ],
     "pPlay": 0.995,
     "minMean": 24.4
+   },
+   {
+    "player": "Derrick White",
+    "team": "BOS",
+    "market": "pts",
+    "line": 15.5,
+    "openLine": 15.5,
+    "mean": 12.5,
+    "p10": 6.5,
+    "p90": 18.4,
+    "side": "under",
+    "pSide": 0.7409039194251261,
+    "prices": [
+     "-112",
+     "-114"
+    ],
+    "pPlay": 0.995,
+    "minMean": 28
    },
    {
     "player": "Jayson Tatum",
@@ -4517,26 +4487,8 @@
     "side": "under",
     "pSide": 0.7331747017877716,
     "prices": [
-     "+107",
-     "-141"
-    ],
-    "pPlay": 0.995,
-    "minMean": 32.7
-   },
-   {
-    "player": "Jayson Tatum",
-    "team": "BOS",
-    "market": "pts",
-    "line": 25.5,
-    "openLine": 26.5,
-    "mean": 21.7,
-    "p10": 13.8,
-    "p90": 29.5,
-    "side": "under",
-    "pSide": 0.7324843716710805,
-    "prices": [
-     "-124",
-     "-103"
+     "-101",
+     "-130"
     ],
     "pPlay": 0.995,
     "minMean": 32.7
@@ -4553,29 +4505,11 @@
     "side": "under",
     "pSide": 0.7028348762135276,
     "prices": [
-     "-145",
-     "+110"
+     "-144",
+     "+109"
     ],
     "pPlay": 0.995,
     "minMean": 24
-   },
-   {
-    "player": "Derrick White",
-    "team": "BOS",
-    "market": "pra",
-    "line": 22.5,
-    "openLine": 23.5,
-    "mean": 19.5,
-    "p10": 11.7,
-    "p90": 27.3,
-    "side": "under",
-    "pSide": 0.6889529384342346,
-    "prices": [
-     "-119",
-     "-111"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28
    },
    {
     "player": "Derrick White",
@@ -4589,8 +4523,8 @@
     "side": "under",
     "pSide": 0.6861234761957995,
     "prices": [
-     "+128",
-     "-169"
+     "+110",
+     "-145"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -4607,101 +4541,11 @@
     "side": "under",
     "pSide": 0.6836205992211513,
     "prices": [
-     "+106",
+     "+107",
      "-140"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
-   },
-   {
-    "player": "Payton Pritchard",
-    "team": "BOS",
-    "market": "ast",
-    "line": 4.5,
-    "openLine": 4.5,
-    "mean": 3.4,
-    "p10": 0.5,
-    "p90": 6.4,
-    "side": "under",
-    "pSide": 0.6836205992211513,
-    "prices": [
-     "-113",
-     "-116"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28.2
-   },
-   {
-    "player": "Danny Wolf",
-    "team": "BKN",
-    "market": "ast",
-    "line": 1.5,
-    "openLine": 2.5,
-    "mean": 2.3,
-    "p10": 0,
-    "p90": 4.7,
-    "side": "over",
-    "pSide": 0.6686742196929694,
-    "prices": [
-     "-189",
-     "+142"
-    ],
-    "pPlay": 0.995,
-    "minMean": 24.4
-   },
-   {
-    "player": "Derrick White",
-    "team": "BOS",
-    "market": "pts",
-    "line": 14.5,
-    "openLine": 15.5,
-    "mean": 12.5,
-    "p10": 6.5,
-    "p90": 18.4,
-    "side": "under",
-    "pSide": 0.6666771769603967,
-    "prices": [
-     "-121",
-     "-106"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28
-   },
-   {
-    "player": "Payton Pritchard",
-    "team": "BOS",
-    "market": "pts",
-    "line": 15.5,
-    "openLine": 14.5,
-    "mean": 13.4,
-    "p10": 7.2,
-    "p90": 19.7,
-    "side": "under",
-    "pSide": 0.6666145261756838,
-    "prices": [
-     "-103",
-     "-124"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28.2
-   },
-   {
-    "player": "Derrick White",
-    "team": "BOS",
-    "market": "reb",
-    "line": 2.5,
-    "openLine": 2.5,
-    "mean": 3.4,
-    "p10": 0.6,
-    "p90": 6.3,
-    "side": "over",
-    "pSide": 0.6571451277970981,
-    "prices": [
-     "-155",
-     "+118"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28
    },
    {
     "player": "Mikel Brown Jr.",
@@ -4715,8 +4559,8 @@
     "side": "under",
     "pSide": 0.6533230060515989,
     "prices": [
-     "+135",
-     "-178"
+     "+124",
+     "-164"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -4733,8 +4577,8 @@
     "side": "under",
     "pSide": 0.6533230060515987,
     "prices": [
-     "-114",
-     "-115"
+     "-112",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -4751,47 +4595,11 @@
     "side": "under",
     "pSide": 0.6496774707744359,
     "prices": [
-     "-120",
-     "-110"
+     "-153",
+     "+116"
     ],
     "pPlay": 0.995,
     "minMean": 28
-   },
-   {
-    "player": "Payton Pritchard",
-    "team": "BOS",
-    "market": "reb",
-    "line": 2.5,
-    "openLine": 3.5,
-    "mean": 3.3,
-    "p10": 0.5,
-    "p90": 6.1,
-    "side": "over",
-    "pSide": 0.6428706991974604,
-    "prices": [
-     "-129",
-     "-102"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28.2
-   },
-   {
-    "player": "Payton Pritchard",
-    "team": "BOS",
-    "market": "pra",
-    "line": 22.5,
-    "openLine": 22.5,
-    "mean": 20.2,
-    "p10": 12.1,
-    "p90": 28.3,
-    "side": "under",
-    "pSide": 0.6420271422761223,
-    "prices": [
-     "-119",
-     "-111"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28.2
    },
    {
     "player": "Day'Ron Sharpe",
@@ -4805,29 +4613,29 @@
     "side": "over",
     "pSide": 0.637845663238159,
     "prices": [
-     "-126",
-     "-101"
+     "-123",
+     "-104"
     ],
     "pPlay": 0.995,
     "minMean": 24
    },
    {
-    "player": "Payton Pritchard",
-    "team": "BOS",
-    "market": "fg3m",
-    "line": 2.5,
-    "openLine": 2.5,
-    "mean": 2,
-    "p10": 0,
-    "p90": 4.1,
-    "side": "under",
-    "pSide": 0.6226928158196455,
+    "player": "Danny Wolf",
+    "team": "BKN",
+    "market": "pra",
+    "line": 16.5,
+    "openLine": 16.5,
+    "mean": 18.7,
+    "p10": 10.7,
+    "p90": 26.8,
+    "side": "over",
+    "pSide": 0.636914487443033,
     "prices": [
-     "+104",
-     "-137"
+     "-116",
+     "-113"
     ],
     "pPlay": 0.995,
-    "minMean": 28.2
+    "minMean": 24.4
    },
    {
     "player": "Trey Murphy III",
@@ -4841,8 +4649,8 @@
     "side": "under",
     "pSide": 0.6226928158196455,
     "prices": [
-     "+100",
-     "-132"
+     "+101",
+     "-133"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -4859,8 +4667,8 @@
     "side": "under",
     "pSide": 0.6207913506814091,
     "prices": [
-     "-120",
-     "-110"
+     "-112",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -4877,8 +4685,8 @@
     "side": "under",
     "pSide": 0.6148517815566366,
     "prices": [
-     "-147",
-     "+111"
+     "-143",
+     "+108"
     ],
     "pPlay": 0.995,
     "minMean": 32.7
@@ -4895,8 +4703,8 @@
     "side": "under",
     "pSide": 0.6041356651918346,
     "prices": [
-     "-122",
-     "-108"
+     "-119",
+     "-110"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -4913,8 +4721,8 @@
     "side": "under",
     "pSide": 0.5996404344561956,
     "prices": [
-     "-105",
-     "-121"
+     "-101",
+     "-127"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -4931,8 +4739,8 @@
     "side": "under",
     "pSide": 0.5993181755006208,
     "prices": [
-     "-124",
-     "-106"
+     "-118",
+     "-111"
     ],
     "pPlay": 0.995,
     "minMean": 24
@@ -4949,8 +4757,8 @@
     "side": "under",
     "pSide": 0.5905030402052414,
     "prices": [
-     "-108",
-     "-121"
+     "+103",
+     "-135"
     ],
     "pPlay": 0.995,
     "minMean": 24
@@ -4967,26 +4775,8 @@
     "side": "over",
     "pSide": 0.5823116239329796,
     "prices": [
-     "-154",
-     "+117"
-    ],
-    "pPlay": 0.995,
-    "minMean": 24.4
-   },
-   {
-    "player": "Danny Wolf",
-    "team": "BKN",
-    "market": "pra",
-    "line": 17.5,
-    "openLine": 16.5,
-    "mean": 18.7,
-    "p10": 10.7,
-    "p90": 26.8,
-    "side": "over",
-    "pSide": 0.5757493510752072,
-    "prices": [
-     "-103",
-     "-128"
+     "-134",
+     "+102"
     ],
     "pPlay": 0.995,
     "minMean": 24.4
@@ -5003,8 +4793,8 @@
     "side": "under",
     "pSide": 0.5726290017791874,
     "prices": [
-     "-152",
-     "+115"
+     "-149",
+     "+113"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -5021,8 +4811,8 @@
     "side": "under",
     "pSide": 0.5726290017791874,
     "prices": [
-     "-131",
-     "+100"
+     "-122",
+     "-108"
     ],
     "pPlay": 0.995,
     "minMean": 24.4
@@ -5039,8 +4829,8 @@
     "side": "under",
     "pSide": 0.5726290017791874,
     "prices": [
-     "-125",
-     "-105"
+     "-118",
+     "-112"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -5082,6 +4872,24 @@
     "minMean": 28
    },
    {
+    "player": "Danny Wolf",
+    "team": "BKN",
+    "market": "ast",
+    "line": 2.5,
+    "openLine": 2.5,
+    "mean": 2.3,
+    "p10": 0,
+    "p90": 4.7,
+    "side": "under",
+    "pSide": 0.5434241193956229,
+    "prices": [
+     "+136",
+     "-180"
+    ],
+    "pPlay": 0.995,
+    "minMean": 24.4
+   },
+   {
     "player": "Mikel Brown Jr.",
     "team": "BKN",
     "market": "pts",
@@ -5093,8 +4901,8 @@
     "side": "under",
     "pSide": 0.5329460458410815,
     "prices": [
-     "-116",
-     "-109"
+     "-115",
+     "-111"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -5111,8 +4919,8 @@
     "side": "under",
     "pSide": 0.5227097695204097,
     "prices": [
-     "-147",
-     "+112"
+     "-162",
+     "+123"
     ],
     "pPlay": 0.995,
     "minMean": 32.7
@@ -5129,11 +4937,29 @@
     "side": "over",
     "pSide": 0.5204408968902583,
     "prices": [
-     "+114",
-     "-151"
+     "+125",
+     "-165"
     ],
     "pPlay": 0.995,
     "minMean": 23
+   },
+   {
+    "player": "Derrick White",
+    "team": "BOS",
+    "market": "reb",
+    "line": 3.5,
+    "openLine": 2.5,
+    "mean": 3.4,
+    "p10": 0.6,
+    "p90": 6.3,
+    "side": "under",
+    "pSide": 0.5179324266746774,
+    "prices": [
+     "+125",
+     "-165"
+    ],
+    "pPlay": 0.995,
+    "minMean": 28
    },
    {
     "player": "Julius Randle",
@@ -5147,8 +4973,8 @@
     "side": "over",
     "pSide": 0.512940685090433,
     "prices": [
-     "-123",
-     "-104"
+     "-118",
+     "-108"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -5165,14 +4991,32 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-157",
-     "+119"
+     "-151",
+     "+114"
     ],
     "pPlay": 0.995,
     "minMean": 28
    }
   ],
   "401910099": [
+   {
+    "player": "Aday Mara",
+    "team": "OKC",
+    "market": "pts",
+    "line": 9.5,
+    "openLine": 9.5,
+    "mean": 14.6,
+    "p10": 8,
+    "p90": 21.3,
+    "side": "over",
+    "pSide": 0.8371481662504069,
+    "prices": [
+     "-136",
+     "+106"
+    ],
+    "pPlay": 0.995,
+    "minMean": 26
+   },
    {
     "player": "Jakob Poeltl",
     "team": "TOR",
@@ -5185,8 +5029,8 @@
     "side": "under",
     "pSide": 0.8359595827929244,
     "prices": [
-     "-111",
-     "-119"
+     "-115",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 22.3
@@ -5210,22 +5054,22 @@
     "minMean": 22.9
    },
    {
-    "player": "Aday Mara",
+    "player": "Shai Gilgeous-Alexander",
     "team": "OKC",
-    "market": "pts",
-    "line": 10.5,
-    "openLine": 9.5,
-    "mean": 14.6,
-    "p10": 8,
-    "p90": 21.3,
-    "side": "over",
-    "pSide": 0.7852647185059687,
+    "market": "pra",
+    "line": 41.5,
+    "openLine": 39.5,
+    "mean": 35.3,
+    "p10": 24.6,
+    "p90": 46.1,
+    "side": "under",
+    "pSide": 0.7700762242974515,
     "prices": [
-     "+108",
-     "-138"
+     "-105",
+     "-125"
     ],
     "pPlay": 0.995,
-    "minMean": 26
+    "minMean": 27.5
    },
    {
     "player": "Immanuel Quickley",
@@ -5239,8 +5083,8 @@
     "side": "under",
     "pSide": 0.7598293854985045,
     "prices": [
-     "-138",
-     "+105"
+     "-122",
+     "-108"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -5257,8 +5101,8 @@
     "side": "over",
     "pSide": 0.7597233925727999,
     "prices": [
-     "-143",
-     "+112"
+     "-145",
+     "+113"
     ],
     "pPlay": 0.995,
     "minMean": 26
@@ -5275,8 +5119,8 @@
     "side": "over",
     "pSide": 0.7593882550691256,
     "prices": [
-     "-125",
-     "-102"
+     "-132",
+     "+104"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
@@ -5293,8 +5137,8 @@
     "side": "under",
     "pSide": 0.7588968014379525,
     "prices": [
-     "+110",
-     "-145"
+     "+102",
+     "-134"
     ],
     "pPlay": 0.995,
     "minMean": 27.5
@@ -5311,29 +5155,11 @@
     "side": "under",
     "pSide": 0.7458283560289506,
     "prices": [
-     "-123",
-     "-107"
+     "-127",
+     "-103"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
-   },
-   {
-    "player": "Shai Gilgeous-Alexander",
-    "team": "OKC",
-    "market": "pra",
-    "line": 40.5,
-    "openLine": 39.5,
-    "mean": 35.3,
-    "p10": 24.6,
-    "p90": 46.1,
-    "side": "under",
-    "pSide": 0.7323344137105948,
-    "prices": [
-     "-125",
-     "-106"
-    ],
-    "pPlay": 0.995,
-    "minMean": 27.5
    },
    {
     "player": "Allen Graves",
@@ -5365,8 +5191,8 @@
     "side": "under",
     "pSide": 0.7085708257608019,
     "prices": [
-     "-103",
-     "-124"
+     "-106",
+     "-120"
     ],
     "pPlay": 0.995,
     "minMean": 27.5
@@ -5383,29 +5209,11 @@
     "side": "under",
     "pSide": 0.6984783256631869,
     "prices": [
-     "-122",
-     "-108"
+     "-112",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
-   },
-   {
-    "player": "Collin Murray-Boyles",
-    "team": "TOR",
-    "market": "pts",
-    "line": 8.5,
-    "openLine": 8.5,
-    "mean": 11.6,
-    "p10": 3.6,
-    "p90": 19.7,
-    "side": "over",
-    "pSide": 0.6891692311218459,
-    "prices": [
-     "-124",
-     "-103"
-    ],
-    "pPlay": 0.7,
-    "minMean": 22.5
    },
    {
     "player": "Scottie Barnes",
@@ -5419,8 +5227,8 @@
     "side": "under",
     "pSide": 0.6829577107428346,
     "prices": [
-     "-123",
-     "-107"
+     "-124",
+     "-106"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
@@ -5437,8 +5245,8 @@
     "side": "under",
     "pSide": 0.6802883708495311,
     "prices": [
-     "-110",
-     "-120"
+     "-112",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 26
@@ -5455,8 +5263,8 @@
     "side": "under",
     "pSide": 0.6725750364562683,
     "prices": [
-     "-124",
-     "-106"
+     "-110",
+     "-120"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -5473,8 +5281,8 @@
     "side": "over",
     "pSide": 0.6617458018594428,
     "prices": [
-     "-181",
-     "+136"
+     "-191",
+     "+144"
     ],
     "pPlay": 0.995,
     "minMean": 27.5
@@ -5498,6 +5306,24 @@
     "minMean": 24.2
    },
    {
+    "player": "Collin Murray-Boyles",
+    "team": "TOR",
+    "market": "pts",
+    "line": 9.5,
+    "openLine": 8.5,
+    "mean": 11.6,
+    "p10": 3.6,
+    "p90": 19.7,
+    "side": "over",
+    "pSide": 0.6309249773170258,
+    "prices": [
+     "-102",
+     "-125"
+    ],
+    "pPlay": 0.7,
+    "minMean": 22.5
+   },
+   {
     "player": "Alex Caruso",
     "team": "OKC",
     "market": "pra",
@@ -5509,8 +5335,8 @@
     "side": "over",
     "pSide": 0.6304498491816527,
     "prices": [
-     "-114",
-     "-116"
+     "-116",
+     "-113"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
@@ -5527,29 +5353,11 @@
     "side": "over",
     "pSide": 0.6120927347547455,
     "prices": [
-     "-166",
-     "+125"
+     "-172",
+     "+130"
     ],
     "pPlay": 0.995,
     "minMean": 23.9
-   },
-   {
-    "player": "Isaiah Hartenstein",
-    "team": "OKC",
-    "market": "ast",
-    "line": 2.5,
-    "openLine": 2.5,
-    "mean": 3.1,
-    "p10": 0.3,
-    "p90": 5.9,
-    "side": "over",
-    "pSide": 0.6081908972720689,
-    "prices": [
-     "-170",
-     "+129"
-    ],
-    "pPlay": 0.995,
-    "minMean": 26
    },
    {
     "player": "Shai Gilgeous-Alexander",
@@ -5563,8 +5371,8 @@
     "side": "under",
     "pSide": 0.5995174255628335,
     "prices": [
-     "+102",
-     "-134"
+     "+112",
+     "-148"
     ],
     "pPlay": 0.995,
     "minMean": 27.5
@@ -5581,7 +5389,7 @@
     "side": "over",
     "pSide": 0.5960139449299133,
     "prices": [
-     "-128",
+     "-129",
      "+101"
     ],
     "pPlay": 0.995,
@@ -5600,7 +5408,7 @@
     "pSide": 0.5942217310643287,
     "prices": [
      "+114",
-     "-150"
+     "-151"
     ],
     "pPlay": 0.995,
     "minMean": 23.9
@@ -5653,8 +5461,8 @@
     "side": "under",
     "pSide": 0.5901077313877383,
     "prices": [
-     "-119",
-     "-111"
+     "-109",
+     "-121"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -5671,29 +5479,29 @@
     "side": "over",
     "pSide": 0.5801753307215782,
     "prices": [
-     "+127",
-     "-168"
+     "+128",
+     "-170"
     ],
     "pPlay": 0.995,
     "minMean": 22.9
    },
    {
-    "player": "Scottie Barnes",
-    "team": "TOR",
-    "market": "pts",
-    "line": 25.5,
-    "openLine": 26.5,
-    "mean": 24.2,
-    "p10": 15.8,
-    "p90": 32.7,
+    "player": "Isaiah Hartenstein",
+    "team": "OKC",
+    "market": "ast",
+    "line": 3.5,
+    "openLine": 2.5,
+    "mean": 3.1,
+    "p10": 0.3,
+    "p90": 5.9,
     "side": "under",
-    "pSide": 0.5781464037916346,
+    "pSide": 0.5726290017791872,
     "prices": [
-     "-103",
-     "-123"
+     "+129",
+     "-171"
     ],
     "pPlay": 0.995,
-    "minMean": 28.3
+    "minMean": 26
    },
    {
     "player": "Ajay Mitchell",
@@ -5707,8 +5515,8 @@
     "side": "under",
     "pSide": 0.5726290017791872,
     "prices": [
-     "-165",
-     "+125"
+     "-141",
+     "+107"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -5743,8 +5551,8 @@
     "side": "under",
     "pSide": 0.5693619566189959,
     "prices": [
-     "-169",
-     "+128"
+     "-160",
+     "+121"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -5761,8 +5569,8 @@
     "side": "under",
     "pSide": 0.567835695235751,
     "prices": [
-     "+136",
-     "-181"
+     "+138",
+     "-183"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
@@ -5779,8 +5587,8 @@
     "side": "over",
     "pSide": 0.5619275787633897,
     "prices": [
-     "-118",
-     "-108"
+     "-123",
+     "-104"
     ],
     "pPlay": 0.995,
     "minMean": 26.3
@@ -5797,8 +5605,8 @@
     "side": "over",
     "pSide": 0.5550934114199761,
     "prices": [
-     "-193",
-     "+145"
+     "-190",
+     "+143"
     ],
     "pPlay": 0.995,
     "minMean": 24.1
@@ -5815,8 +5623,8 @@
     "side": "over",
     "pSide": 0.5542835087425922,
     "prices": [
-     "-122",
-     "-108"
+     "-128",
+     "-103"
     ],
     "pPlay": 0.995,
     "minMean": 26
@@ -5833,8 +5641,8 @@
     "side": "under",
     "pSide": 0.5485693884037439,
     "prices": [
-     "+122",
-     "-161"
+     "+121",
+     "-160"
     ],
     "pPlay": 0.995,
     "minMean": 22.9
@@ -5851,8 +5659,8 @@
     "side": "under",
     "pSide": 0.5485693884037439,
     "prices": [
-     "-116",
-     "-113"
+     "-121",
+     "-109"
     ],
     "pPlay": 0.995,
     "minMean": 26
@@ -5869,26 +5677,8 @@
     "side": "over",
     "pSide": 0.5450139177326373,
     "prices": [
-     "-116",
-     "-113"
-    ],
-    "pPlay": 0.995,
-    "minMean": 26.3
-   },
-   {
-    "player": "RJ Barrett",
-    "team": "TOR",
-    "market": "pra",
-    "line": 24.5,
-    "openLine": 24.5,
-    "mean": 25.2,
-    "p10": 15.7,
-    "p90": 34.7,
-    "side": "over",
-    "pSide": 0.5376148042825772,
-    "prices": [
-     "-123",
-     "-107"
+     "-120",
+     "-110"
     ],
     "pPlay": 0.995,
     "minMean": 26.3
@@ -5905,8 +5695,8 @@
     "side": "under",
     "pSide": 0.5319187200519677,
     "prices": [
-     "+139",
-     "-184"
+     "+143",
+     "-190"
     ],
     "pPlay": 0.995,
     "minMean": 24.2
@@ -5923,8 +5713,8 @@
     "side": "over",
     "pSide": 0.529187953342751,
     "prices": [
-     "-113",
-     "-117"
+     "-116",
+     "-113"
     ],
     "pPlay": 0.995,
     "minMean": 26.3
@@ -5941,8 +5731,8 @@
     "side": "over",
     "pSide": 0.525977170115816,
     "prices": [
-     "-113",
-     "-113"
+     "-108",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 22.3
@@ -5959,8 +5749,8 @@
     "side": "under",
     "pSide": 0.523225322273243,
     "prices": [
-     "-117",
-     "-109"
+     "-111",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -5977,11 +5767,29 @@
     "side": "under",
     "pSide": 0.5208576805049839,
     "prices": [
-     "-112",
-     "-117"
+     "-116",
+     "-113"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
+   },
+   {
+    "player": "Scottie Barnes",
+    "team": "TOR",
+    "market": "pts",
+    "line": 24.5,
+    "openLine": 26.5,
+    "mean": 24.2,
+    "p10": 15.8,
+    "p90": 32.7,
+    "side": "under",
+    "pSide": 0.5181444987164691,
+    "prices": [
+     "-114",
+     "-112"
+    ],
+    "pPlay": 0.995,
+    "minMean": 28.3
    },
    {
     "player": "Ja'Kobe Walter",
@@ -5995,8 +5803,8 @@
     "side": "under",
     "pSide": 0.5179324266746774,
     "prices": [
-     "+125",
-     "-165"
+     "+127",
+     "-167"
     ],
     "pPlay": 0.995,
     "minMean": 24.1
@@ -6013,8 +5821,8 @@
     "side": "over",
     "pSide": 0.5176234505666031,
     "prices": [
-     "-137",
-     "+104"
+     "-136",
+     "+103"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -6031,11 +5839,29 @@
     "side": "under",
     "pSide": 0.5170363668980726,
     "prices": [
-     "-138",
-     "+105"
+     "-128",
+     "-103"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
+   },
+   {
+    "player": "RJ Barrett",
+    "team": "TOR",
+    "market": "pra",
+    "line": 25.5,
+    "openLine": 24.5,
+    "mean": 25.2,
+    "p10": 15.7,
+    "p90": 34.7,
+    "side": "under",
+    "pSide": 0.5161402208934627,
+    "prices": [
+     "-106",
+     "-125"
+    ],
+    "pPlay": 0.995,
+    "minMean": 26.3
    },
    {
     "player": "Ajay Mitchell",
@@ -6049,8 +5875,8 @@
     "side": "under",
     "pSide": 0.5140038805501681,
     "prices": [
-     "-113",
-     "-112"
+     "-110",
+     "-116"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -6067,8 +5893,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-125",
-     "-106"
+     "-129",
+     "-102"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -6085,8 +5911,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-127",
-     "-104"
+     "-125",
+     "-105"
     ],
     "pPlay": 0.7,
     "minMean": 22.5
@@ -6112,24 +5938,6 @@
   ],
   "401910100": [
    {
-    "player": "Tyrese Haliburton",
-    "team": "IND",
-    "market": "ast",
-    "line": 7.5,
-    "openLine": 6.5,
-    "mean": 3.7,
-    "p10": 0.5,
-    "p90": 7,
-    "side": "under",
-    "pSide": 0.9329812968010847,
-    "prices": [
-     "+113",
-     "-149"
-    ],
-    "pPlay": 0.7,
-    "minMean": 24.4
-   },
-   {
     "player": "Ivica Zubac",
     "team": "IND",
     "market": "reb",
@@ -6148,40 +5956,40 @@
     "minMean": 23.1
    },
    {
+    "player": "Tyrese Haliburton",
+    "team": "IND",
+    "market": "ast",
+    "line": 6.5,
+    "openLine": 6.5,
+    "mean": 3.7,
+    "p10": 0.5,
+    "p90": 7,
+    "side": "under",
+    "pSide": 0.865216732611277,
+    "prices": [
+     "-147",
+     "+112"
+    ],
+    "pPlay": 0.7,
+    "minMean": 24.4
+   },
+   {
     "player": "Kevin Huerter",
     "team": "DET",
     "market": "pts",
-    "line": 10.5,
+    "line": 9.5,
     "openLine": 10.5,
     "mean": 14.6,
     "p10": 7.8,
     "p90": 21.3,
     "side": "over",
-    "pSide": 0.7818312620288098,
+    "pSide": 0.8335388509973036,
     "prices": [
-     "-114",
-     "-112"
+     "-132",
+     "+103"
     ],
     "pPlay": 0.995,
     "minMean": 31.2
-   },
-   {
-    "player": "Ausar Thompson",
-    "team": "DET",
-    "market": "ast",
-    "line": 6.5,
-    "openLine": 6.5,
-    "mean": 4.5,
-    "p10": 1.1,
-    "p90": 7.9,
-    "side": "under",
-    "pSide": 0.7745224708424914,
-    "prices": [
-     "+112",
-     "-148"
-    ],
-    "pPlay": 0.995,
-    "minMean": 30.1
    },
    {
     "player": "Ivica Zubac",
@@ -6195,8 +6003,8 @@
     "side": "under",
     "pSide": 0.7640647079353078,
     "prices": [
-     "-125",
-     "-105"
+     "-119",
+     "-111"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -6213,8 +6021,8 @@
     "side": "over",
     "pSide": 0.7485313269708318,
     "prices": [
-     "-129",
-     "-102"
+     "-111",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 31.2
@@ -6231,8 +6039,8 @@
     "side": "over",
     "pSide": 0.7425221782144975,
     "prices": [
-     "-107",
-     "-120"
+     "-102",
+     "-125"
     ],
     "pPlay": 0.995,
     "minMean": 32.5
@@ -6267,8 +6075,8 @@
     "side": "under",
     "pSide": 0.7248144136319259,
     "prices": [
-     "+112",
-     "-147"
+     "+105",
+     "-139"
     ],
     "pPlay": 0.995,
     "minMean": 18.9
@@ -6303,29 +6111,11 @@
     "side": "over",
     "pSide": 0.7033148381963183,
     "prices": [
-     "-106",
-     "-120"
+     "-121",
+     "-106"
     ],
     "pPlay": 0.995,
     "minMean": 31.6
-   },
-   {
-    "player": "Tyrese Haliburton",
-    "team": "IND",
-    "market": "pra",
-    "line": 26.5,
-    "openLine": 25.5,
-    "mean": 22.1,
-    "p10": 11.4,
-    "p90": 32.8,
-    "side": "under",
-    "pSide": 0.7008934862467754,
-    "prices": [
-     "-105",
-     "-126"
-    ],
-    "pPlay": 0.7,
-    "minMean": 24.4
    },
    {
     "player": "Aaron Nesmith",
@@ -6339,11 +6129,29 @@
     "side": "over",
     "pSide": 0.6923593128978396,
     "prices": [
-     "-194",
-     "+146"
+     "-180",
+     "+136"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
+   },
+   {
+    "player": "Tyrese Haliburton",
+    "team": "IND",
+    "market": "reb",
+    "line": 2.5,
+    "openLine": 3.5,
+    "mean": 3.7,
+    "p10": 0.5,
+    "p90": 6.8,
+    "side": "over",
+    "pSide": 0.6872925301820232,
+    "prices": [
+     "-175",
+     "+132"
+    ],
+    "pPlay": 0.7,
+    "minMean": 24.4
    },
    {
     "player": "Daniss Jenkins",
@@ -6357,8 +6165,8 @@
     "side": "over",
     "pSide": 0.6756771386672231,
     "prices": [
-     "-182",
-     "+137"
+     "-191",
+     "+144"
     ],
     "pPlay": 0.995,
     "minMean": 31.6
@@ -6375,11 +6183,29 @@
     "side": "under",
     "pSide": 0.6672430874876154,
     "prices": [
-     "+107",
-     "-140"
+     "+110",
+     "-145"
     ],
     "pPlay": 0.995,
     "minMean": 30.1
+   },
+   {
+    "player": "Tyrese Haliburton",
+    "team": "IND",
+    "market": "pra",
+    "line": 25.5,
+    "openLine": 25.5,
+    "mean": 22.1,
+    "p10": 11.4,
+    "p90": 32.8,
+    "side": "under",
+    "pSide": 0.6580714620752952,
+    "prices": [
+     "-114",
+     "-116"
+    ],
+    "pPlay": 0.7,
+    "minMean": 24.4
    },
    {
     "player": "Pascal Siakam",
@@ -6393,8 +6219,8 @@
     "side": "under",
     "pSide": 0.6552771447131089,
     "prices": [
-     "-123",
-     "-107"
+     "-120",
+     "-109"
     ],
     "pPlay": 0.995,
     "minMean": 26.5
@@ -6411,8 +6237,8 @@
     "side": "over",
     "pSide": 0.6533230060515989,
     "prices": [
-     "-103",
-     "-128"
+     "-115",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 31.6
@@ -6429,11 +6255,29 @@
     "side": "under",
     "pSide": 0.6511152598306132,
     "prices": [
-     "-123",
-     "-107"
+     "-122",
+     "-108"
     ],
     "pPlay": 0.995,
     "minMean": 26.5
+   },
+   {
+    "player": "Ausar Thompson",
+    "team": "DET",
+    "market": "ast",
+    "line": 5.5,
+    "openLine": 6.5,
+    "mean": 4.5,
+    "p10": 1.1,
+    "p90": 7.9,
+    "side": "under",
+    "pSide": 0.6468803530169818,
+    "prices": [
+     "-154",
+     "+117"
+    ],
+    "pPlay": 0.995,
+    "minMean": 30.1
    },
    {
     "player": "John Collins",
@@ -6447,8 +6291,8 @@
     "side": "over",
     "pSide": 0.6448484753322402,
     "prices": [
-     "-122",
-     "-104"
+     "-108",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 26.6
@@ -6465,11 +6309,29 @@
     "side": "over",
     "pSide": 0.6359016233749342,
     "prices": [
-     "-102",
-     "-129"
+     "-106",
+     "-124"
     ],
     "pPlay": 0.995,
     "minMean": 32.5
+   },
+   {
+    "player": "Tolu Smith",
+    "team": "DET",
+    "market": "pts",
+    "line": 7.5,
+    "openLine": 8.5,
+    "mean": 11.1,
+    "p10": 0,
+    "p90": 26.7,
+    "side": "over",
+    "pSide": 0.6351681266049976,
+    "prices": [
+     "-135",
+     "+106"
+    ],
+    "pPlay": 0.995,
+    "minMean": 18.9
    },
    {
     "player": "Kevin Huerter",
@@ -6501,8 +6363,8 @@
     "side": "over",
     "pSide": 0.6171572248711367,
     "prices": [
-     "-176",
-     "+133"
+     "-161",
+     "+122"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -6519,8 +6381,8 @@
     "side": "under",
     "pSide": 0.6138511783619441,
     "prices": [
-     "-104",
-     "-127"
+     "-108",
+     "-122"
     ],
     "pPlay": 0.995,
     "minMean": 31.6
@@ -6537,8 +6399,8 @@
     "side": "over",
     "pSide": 0.6101077314918548,
     "prices": [
-     "-120",
-     "-109"
+     "-125",
+     "-105"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -6555,8 +6417,8 @@
     "side": "over",
     "pSide": 0.6036752417139275,
     "prices": [
-     "+102",
-     "-135"
+     "+109",
+     "-143"
     ],
     "pPlay": 0.995,
     "minMean": 26.6
@@ -6573,29 +6435,11 @@
     "side": "over",
     "pSide": 0.6011403437397717,
     "prices": [
-     "+112",
-     "-148"
+     "+105",
+     "-138"
     ],
     "pPlay": 0.995,
     "minMean": 31.2
-   },
-   {
-    "player": "Tolu Smith",
-    "team": "DET",
-    "market": "pts",
-    "line": 8.5,
-    "openLine": 8.5,
-    "mean": 11.1,
-    "p10": 0,
-    "p90": 26.7,
-    "side": "over",
-    "pSide": 0.5985440645073296,
-    "prices": [
-     "+102",
-     "-130"
-    ],
-    "pPlay": 0.995,
-    "minMean": 18.9
    },
    {
     "player": "Isaiah Joe",
@@ -6609,8 +6453,8 @@
     "side": "over",
     "pSide": 0.5946026610638826,
     "prices": [
-     "-113",
-     "-113"
+     "-114",
+     "-112"
     ],
     "pPlay": 0.995,
     "minMean": 29.1
@@ -6627,8 +6471,8 @@
     "side": "under",
     "pSide": 0.5845639666846121,
     "prices": [
-     "-134",
-     "+102"
+     "-144",
+     "+109"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -6637,16 +6481,16 @@
     "player": "Aaron Nesmith",
     "team": "IND",
     "market": "reb",
-    "line": 4.5,
+    "line": 3.5,
     "openLine": 4.5,
     "mean": 4,
     "p10": 0.9,
     "p90": 7,
-    "side": "under",
+    "side": "over",
     "pSide": 0.5831981181218636,
     "prices": [
-     "+109",
-     "-144"
+     "-158",
+     "+120"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
@@ -6717,8 +6561,8 @@
     "side": "under",
     "pSide": 0.573669633200883,
     "prices": [
-     "-143",
-     "+108"
+     "-137",
+     "+104"
     ],
     "pPlay": 0.995,
     "minMean": 26.6
@@ -6735,8 +6579,8 @@
     "side": "over",
     "pSide": 0.5713686143088297,
     "prices": [
-     "-154",
-     "+117"
+     "-155",
+     "+118"
     ],
     "pPlay": 0.995,
     "minMean": 29.1
@@ -6753,8 +6597,8 @@
     "side": "over",
     "pSide": 0.5622554098209775,
     "prices": [
-     "-111",
-     "-119"
+     "-112",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 29.1
@@ -6771,8 +6615,8 @@
     "side": "over",
     "pSide": 0.5576743795229577,
     "prices": [
-     "-169",
-     "+128"
+     "-161",
+     "+122"
     ],
     "pPlay": 0.995,
     "minMean": 26.5
@@ -6789,8 +6633,8 @@
     "side": "over",
     "pSide": 0.5566136047807593,
     "prices": [
-     "+115",
-     "-152"
+     "+119",
+     "-157"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -6807,8 +6651,8 @@
     "side": "over",
     "pSide": 0.5553055805982969,
     "prices": [
-     "+101",
-     "-129"
+     "-104",
+     "-123"
     ],
     "pPlay": 0.995,
     "minMean": 29.7
@@ -6825,8 +6669,8 @@
     "side": "under",
     "pSide": 0.553652480015655,
     "prices": [
-     "-102",
-     "-129"
+     "+101",
+     "-133"
     ],
     "pPlay": 0.995,
     "minMean": 31.2
@@ -6843,8 +6687,8 @@
     "side": "over",
     "pSide": 0.553652480015655,
     "prices": [
-     "-187",
-     "+141"
+     "-182",
+     "+138"
     ],
     "pPlay": 0.7,
     "minMean": 24.4
@@ -6861,29 +6705,29 @@
     "side": "under",
     "pSide": 0.5522847869631922,
     "prices": [
-     "-117",
-     "-109"
+     "-109",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
    },
    {
-    "player": "Tyrese Haliburton",
+    "player": "Aaron Nesmith",
     "team": "IND",
     "market": "pts",
-    "line": 15.5,
-    "openLine": 15.5,
-    "mean": 14.7,
-    "p10": 6.8,
-    "p90": 22.6,
-    "side": "under",
-    "pSide": 0.5516266867635041,
+    "line": 11.5,
+    "openLine": 12.5,
+    "mean": 12.1,
+    "p10": 6.2,
+    "p90": 18,
+    "side": "over",
+    "pSide": 0.5518442102676269,
     "prices": [
-     "-106",
-     "-121"
+     "-128",
+     "+100"
     ],
-    "pPlay": 0.7,
-    "minMean": 24.4
+    "pPlay": 0.995,
+    "minMean": 28.3
    },
    {
     "player": "Isaiah Joe",
@@ -6897,29 +6741,11 @@
     "side": "over",
     "pSide": 0.5485693884037439,
     "prices": [
-     "-117",
-     "-112"
+     "-113",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 29.1
-   },
-   {
-    "player": "Andrew Nembhard",
-    "team": "IND",
-    "market": "pra",
-    "line": 20.5,
-    "openLine": 20.5,
-    "mean": 21.3,
-    "p10": 12.5,
-    "p90": 30.1,
-    "side": "over",
-    "pSide": 0.5463719025137638,
-    "prices": [
-     "-119",
-     "-111"
-    ],
-    "pPlay": 0.995,
-    "minMean": 29.7
    },
    {
     "player": "Duncan Robinson",
@@ -6938,60 +6764,6 @@
     ],
     "pPlay": 0.995,
     "minMean": 32.5
-   },
-   {
-    "player": "Aaron Nesmith",
-    "team": "IND",
-    "market": "pts",
-    "line": 12.5,
-    "openLine": 12.5,
-    "mean": 12.1,
-    "p10": 6.2,
-    "p90": 18,
-    "side": "under",
-    "pSide": 0.5346171545282231,
-    "prices": [
-     "-104",
-     "-123"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28.3
-   },
-   {
-    "player": "Ausar Thompson",
-    "team": "DET",
-    "market": "pra",
-    "line": 26.5,
-    "openLine": 26.5,
-    "mean": 25.9,
-    "p10": 16.6,
-    "p90": 35.2,
-    "side": "under",
-    "pSide": 0.5329460458410815,
-    "prices": [
-     "-104",
-     "-126"
-    ],
-    "pPlay": 0.995,
-    "minMean": 30.1
-   },
-   {
-    "player": "Tyrese Haliburton",
-    "team": "IND",
-    "market": "reb",
-    "line": 3.5,
-    "openLine": 3.5,
-    "mean": 3.7,
-    "p10": 0.5,
-    "p90": 6.8,
-    "side": "over",
-    "pSide": 0.5324242565749248,
-    "prices": [
-     "+115",
-     "-152"
-    ],
-    "pPlay": 0.7,
-    "minMean": 24.4
    },
    {
     "player": "Aaron Nesmith",
@@ -7023,11 +6795,29 @@
     "side": "over",
     "pSide": 0.529187953342751,
     "prices": [
-     "+103",
-     "-136"
+     "+108",
+     "-142"
     ],
     "pPlay": 0.995,
     "minMean": 26.5
+   },
+   {
+    "player": "Ausar Thompson",
+    "team": "DET",
+    "market": "pra",
+    "line": 25.5,
+    "openLine": 26.5,
+    "mean": 25.9,
+    "p10": 16.6,
+    "p90": 35.2,
+    "side": "over",
+    "pSide": 0.5219779520924354,
+    "prices": [
+     "-126",
+     "-104"
+    ],
+    "pPlay": 0.995,
+    "minMean": 30.1
    },
    {
     "player": "Duncan Robinson",
@@ -7041,11 +6831,47 @@
     "side": "under",
     "pSide": 0.5179324266746774,
     "prices": [
-     "+132",
-     "-174"
+     "+133",
+     "-175"
     ],
     "pPlay": 0.995,
     "minMean": 32.5
+   },
+   {
+    "player": "Tyrese Haliburton",
+    "team": "IND",
+    "market": "pts",
+    "line": 14.5,
+    "openLine": 15.5,
+    "mean": 14.7,
+    "p10": 6.8,
+    "p90": 22.6,
+    "side": "over",
+    "pSide": 0.512940685090433,
+    "prices": [
+     "-125",
+     "-102"
+    ],
+    "pPlay": 0.7,
+    "minMean": 24.4
+   },
+   {
+    "player": "Andrew Nembhard",
+    "team": "IND",
+    "market": "pra",
+    "line": 21.5,
+    "openLine": 20.5,
+    "mean": 21.3,
+    "p10": 12.5,
+    "p90": 30.1,
+    "side": "under",
+    "pSide": 0.5116176036858417,
+    "prices": [
+     "-109",
+     "-121"
+    ],
+    "pPlay": 0.995,
+    "minMean": 29.7
    },
    {
     "player": "Aaron Nesmith",
@@ -7059,32 +6885,14 @@
     "side": "over",
     "pSide": 0.5066392680422258,
     "prices": [
-     "-125",
-     "-105"
+     "-113",
+     "-116"
     ],
     "pPlay": 0.995,
     "minMean": 28.3
    }
   ],
   "401910101": [
-   {
-    "player": "Alperen Sengun",
-    "team": "HOU",
-    "market": "pra",
-    "line": 39.5,
-    "openLine": 38.5,
-    "mean": 29.6,
-    "p10": 17.3,
-    "p90": 41.9,
-    "side": "under",
-    "pSide": 0.8488353420890853,
-    "prices": [
-     "-108",
-     "-122"
-    ],
-    "pPlay": 0.995,
-    "minMean": 28
-   },
    {
     "player": "Amen Thompson",
     "team": "HOU",
@@ -7097,11 +6905,29 @@
     "side": "under",
     "pSide": 0.8322204413577374,
     "prices": [
-     "-105",
-     "-125"
+     "-109",
+     "-121"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
+   },
+   {
+    "player": "Alperen Sengun",
+    "team": "HOU",
+    "market": "pra",
+    "line": 38.5,
+    "openLine": 38.5,
+    "mean": 29.6,
+    "p10": 17.3,
+    "p90": 41.9,
+    "side": "under",
+    "pSide": 0.8231053374392528,
+    "prices": [
+     "-121",
+     "-109"
+    ],
+    "pPlay": 0.995,
+    "minMean": 28
    },
    {
     "player": "Nic Claxton",
@@ -7115,8 +6941,8 @@
     "side": "over",
     "pSide": 0.8112047019909008,
     "prices": [
-     "-116",
-     "-110"
+     "-119",
+     "-107"
     ],
     "pPlay": 0.995,
     "minMean": 20.5
@@ -7133,8 +6959,8 @@
     "side": "under",
     "pSide": 0.7935315609943283,
     "prices": [
-     "+114",
-     "-151"
+     "+103",
+     "-136"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -7169,8 +6995,8 @@
     "side": "under",
     "pSide": 0.7751733127487026,
     "prices": [
-     "-108",
-     "-118"
+     "-104",
+     "-122"
     ],
     "pPlay": 0.995,
     "minMean": 26.9
@@ -7223,8 +7049,8 @@
     "side": "under",
     "pSide": 0.7642202762711696,
     "prices": [
-     "-136",
-     "+103"
+     "-115",
+     "-114"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -7259,11 +7085,47 @@
     "side": "under",
     "pSide": 0.7391574986992284,
     "prices": [
-     "+103",
-     "-135"
+     "+117",
+     "-155"
     ],
     "pPlay": 0.995,
     "minMean": 25.2
+   },
+   {
+    "player": "Buddy Hield",
+    "team": "CHI",
+    "market": "pts",
+    "line": 11.5,
+    "openLine": 12.5,
+    "mean": 15.6,
+    "p10": 6.9,
+    "p90": 24.3,
+    "side": "over",
+    "pSide": 0.727053391523606,
+    "prices": [
+     "-126",
+     "-101"
+    ],
+    "pPlay": 0.995,
+    "minMean": 24.5
+   },
+   {
+    "player": "Jalen Smith",
+    "team": "CHI",
+    "market": "pts",
+    "line": 11.5,
+    "openLine": 12.5,
+    "mean": 14.8,
+    "p10": 7.6,
+    "p90": 22,
+    "side": "over",
+    "pSide": 0.7215171086662011,
+    "prices": [
+     "-122",
+     "-104"
+    ],
+    "pPlay": 0.995,
+    "minMean": 23.3
    },
    {
     "player": "Alperen Sengun",
@@ -7277,8 +7139,8 @@
     "side": "under",
     "pSide": 0.7189504008932044,
     "prices": [
-     "-118",
-     "-108"
+     "-122",
+     "-105"
     ],
     "pPlay": 0.995,
     "minMean": 28
@@ -7331,29 +7193,11 @@
     "side": "under",
     "pSide": 0.7077327926256249,
     "prices": [
-     "-133",
-     "+101"
+     "-127",
+     "-103"
     ],
     "pPlay": 0.995,
     "minMean": 28
-   },
-   {
-    "player": "Isaac Okoro",
-    "team": "CHI",
-    "market": "pts",
-    "line": 7.5,
-    "openLine": 8.5,
-    "mean": 10.1,
-    "p10": 4,
-    "p90": 16.2,
-    "side": "over",
-    "pSide": 0.7075402991109982,
-    "prices": [
-     "-119",
-     "-107"
-    ],
-    "pPlay": 0.995,
-    "minMean": 24.9
    },
    {
     "player": "Alperen Sengun",
@@ -7385,29 +7229,11 @@
     "side": "over",
     "pSide": 0.6997715286091925,
     "prices": [
-     "-121",
-     "-109"
+     "-117",
+     "-113"
     ],
     "pPlay": 0.995,
     "minMean": 24.5
-   },
-   {
-    "player": "Marcus Smart",
-    "team": "HOU",
-    "market": "pts",
-    "line": 5.5,
-    "openLine": 6.5,
-    "mean": 7.4,
-    "p10": 2.7,
-    "p90": 12.2,
-    "side": "over",
-    "pSide": 0.6958844315573067,
-    "prices": [
-     "-134",
-     "+105"
-    ],
-    "pPlay": 0.995,
-    "minMean": 20.8
    },
    {
     "player": "Tari Eason",
@@ -7421,8 +7247,8 @@
     "side": "over",
     "pSide": 0.6958844315573066,
     "prices": [
-     "-221",
-     "+165"
+     "-226",
+     "+169"
     ],
     "pPlay": 0.995,
     "minMean": 20
@@ -7439,62 +7265,8 @@
     "side": "over",
     "pSide": 0.6923593128978396,
     "prices": [
-     "-172",
-     "+130"
-    ],
-    "pPlay": 0.995,
-    "minMean": 24.5
-   },
-   {
-    "player": "Isaac Okoro",
-    "team": "CHI",
-    "market": "pra",
-    "line": 12.5,
-    "openLine": 12.5,
-    "mean": 15.7,
-    "p10": 7.3,
-    "p90": 24.1,
-    "side": "over",
-    "pSide": 0.6872925301820232,
-    "prices": [
-     "-111",
-     "-119"
-    ],
-    "pPlay": 0.995,
-    "minMean": 24.9
-   },
-   {
-    "player": "Marcus Smart",
-    "team": "HOU",
-    "market": "pra",
-    "line": 10.5,
-    "openLine": 11.5,
-    "mean": 12.9,
-    "p10": 6.2,
-    "p90": 19.5,
-    "side": "over",
-    "pSide": 0.6781372323839061,
-    "prices": [
-     "-132",
-     "+101"
-    ],
-    "pPlay": 0.995,
-    "minMean": 20.8
-   },
-   {
-    "player": "Buddy Hield",
-    "team": "CHI",
-    "market": "pts",
-    "line": 12.5,
-    "openLine": 12.5,
-    "mean": 15.6,
-    "p10": 6.9,
-    "p90": 24.3,
-    "side": "over",
-    "pSide": 0.6760301911217997,
-    "prices": [
-     "-106",
-     "-120"
+     "-177",
+     "+134"
     ],
     "pPlay": 0.995,
     "minMean": 24.5
@@ -7511,8 +7283,8 @@
     "side": "under",
     "pSide": 0.6713326777841773,
     "prices": [
-     "+121",
-     "-160"
+     "+123",
+     "-162"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -7529,8 +7301,8 @@
     "side": "over",
     "pSide": 0.6686742196929694,
     "prices": [
-     "-142",
-     "+108"
+     "-137",
+     "+104"
     ],
     "pPlay": 0.995,
     "minMean": 23.3
@@ -7547,8 +7319,8 @@
     "side": "over",
     "pSide": 0.668194557604614,
     "prices": [
-     "-102",
-     "-129"
+     "-104",
+     "-127"
     ],
     "pPlay": 0.995,
     "minMean": 20.5
@@ -7565,8 +7337,8 @@
     "side": "under",
     "pSide": 0.6677607794959395,
     "prices": [
-     "+108",
-     "-143"
+     "+110",
+     "-145"
     ],
     "pPlay": 0.995,
     "minMean": 21.6
@@ -7583,8 +7355,8 @@
     "side": "under",
     "pSide": 0.6677607794959395,
     "prices": [
-     "+114",
-     "-151"
+     "+101",
+     "-133"
     ],
     "pPlay": 0.995,
     "minMean": 26.9
@@ -7601,29 +7373,11 @@
     "side": "over",
     "pSide": 0.6599903019558084,
     "prices": [
-     "-104",
-     "-122"
+     "+100",
+     "-128"
     ],
     "pPlay": 0.995,
     "minMean": 21.6
-   },
-   {
-    "player": "Jalen Smith",
-    "team": "CHI",
-    "market": "pts",
-    "line": 12.5,
-    "openLine": 12.5,
-    "mean": 14.8,
-    "p10": 7.6,
-    "p90": 22,
-    "side": "over",
-    "pSide": 0.6588651653343046,
-    "prices": [
-     "-101",
-     "-126"
-    ],
-    "pPlay": 0.995,
-    "minMean": 23.3
    },
    {
     "player": "Fred VanVleet",
@@ -7673,8 +7427,8 @@
     "side": "over",
     "pSide": 0.6517397108266406,
     "prices": [
-     "-156",
-     "+118"
+     "-157",
+     "+119"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -7691,29 +7445,11 @@
     "side": "over",
     "pSide": 0.6496774707744359,
     "prices": [
-     "-148",
-     "+112"
+     "-134",
+     "+102"
     ],
     "pPlay": 0.995,
     "minMean": 24.9
-   },
-   {
-    "player": "Jabari Smith Jr.",
-    "team": "HOU",
-    "market": "pra",
-    "line": 21.5,
-    "openLine": 21.5,
-    "mean": 19.1,
-    "p10": 11.1,
-    "p90": 27.1,
-    "side": "under",
-    "pSide": 0.6496774707744359,
-    "prices": [
-     "-121",
-     "-109"
-    ],
-    "pPlay": 0.995,
-    "minMean": 25.2
    },
    {
     "player": "Tari Eason",
@@ -7727,8 +7463,8 @@
     "side": "under",
     "pSide": 0.6448484753322401,
     "prices": [
-     "-116",
-     "-113"
+     "-114",
+     "-116"
     ],
     "pPlay": 0.995,
     "minMean": 20
@@ -7763,47 +7499,65 @@
     "side": "over",
     "pSide": 0.6428706991974604,
     "prices": [
-     "-179",
-     "+135"
+     "-173",
+     "+131"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
    },
    {
-    "player": "Josh Giddey",
+    "player": "Isaac Okoro",
     "team": "CHI",
-    "market": "pra",
-    "line": 28.5,
-    "openLine": 27.5,
-    "mean": 25.6,
-    "p10": 14.8,
-    "p90": 36.4,
-    "side": "under",
-    "pSide": 0.6346168293574495,
+    "market": "pts",
+    "line": 8.5,
+    "openLine": 8.5,
+    "mean": 10.1,
+    "p10": 4,
+    "p90": 16.2,
+    "side": "over",
+    "pSide": 0.6316139469050641,
     "prices": [
-     "-107",
-     "-123"
+     "-118",
+     "-108"
     ],
     "pPlay": 0.995,
-    "minMean": 27.8
+    "minMean": 24.9
    },
    {
-    "player": "Reed Sheppard",
-    "team": "HOU",
-    "market": "pts",
-    "line": 7.5,
-    "openLine": 7.5,
-    "mean": 8.8,
-    "p10": 3.5,
-    "p90": 14.1,
+    "player": "Isaac Okoro",
+    "team": "CHI",
+    "market": "pra",
+    "line": 13.5,
+    "openLine": 12.5,
+    "mean": 15.7,
+    "p10": 7.3,
+    "p90": 24.1,
     "side": "over",
-    "pSide": 0.6233647950278736,
+    "pSide": 0.6314253424293066,
     "prices": [
-     "-126",
-     "-101"
+     "-110",
+     "-119"
     ],
     "pPlay": 0.995,
-    "minMean": 17.9
+    "minMean": 24.9
+   },
+   {
+    "player": "Jalen Smith",
+    "team": "CHI",
+    "market": "pra",
+    "line": 20.5,
+    "openLine": 21.5,
+    "mean": 23,
+    "p10": 13.2,
+    "p90": 32.7,
+    "side": "over",
+    "pSide": 0.6287670309749381,
+    "prices": [
+     "-121",
+     "-109"
+    ],
+    "pPlay": 0.995,
+    "minMean": 23.3
    },
    {
     "player": "Tre Jones",
@@ -7817,8 +7571,8 @@
     "side": "over",
     "pSide": 0.6175362673962994,
     "prices": [
-     "-105",
-     "-126"
+     "-103",
+     "-128"
     ],
     "pPlay": 0.995,
     "minMean": 21.6
@@ -7835,11 +7589,29 @@
     "side": "over",
     "pSide": 0.6092561326604721,
     "prices": [
-     "-109",
-     "-121"
+     "-104",
+     "-127"
     ],
     "pPlay": 0.995,
     "minMean": 21.6
+   },
+   {
+    "player": "Marcus Smart",
+    "team": "HOU",
+    "market": "pra",
+    "line": 11.5,
+    "openLine": 11.5,
+    "mean": 12.9,
+    "p10": 6.2,
+    "p90": 19.5,
+    "side": "over",
+    "pSide": 0.6063388269453351,
+    "prices": [
+     "-103",
+     "-128"
+    ],
+    "pPlay": 0.995,
+    "minMean": 20.8
    },
    {
     "player": "Buddy Hield",
@@ -7860,22 +7632,22 @@
     "minMean": 24.5
    },
    {
-    "player": "Jabari Smith Jr.",
+    "player": "Marcus Smart",
     "team": "HOU",
-    "market": "ast",
-    "line": 1.5,
-    "openLine": 1.5,
-    "mean": 1.9,
-    "p10": 0,
-    "p90": 4.2,
+    "market": "pts",
+    "line": 6.5,
+    "openLine": 6.5,
+    "mean": 7.4,
+    "p10": 2.7,
+    "p90": 12.2,
     "side": "over",
-    "pSide": 0.5964214174839544,
+    "pSide": 0.5959238579716862,
     "prices": [
-     "-125",
-     "-105"
+     "+104",
+     "-133"
     ],
     "pPlay": 0.995,
-    "minMean": 25.2
+    "minMean": 20.8
    },
    {
     "player": "Nic Claxton",
@@ -7889,8 +7661,8 @@
     "side": "under",
     "pSide": 0.5949438347948228,
     "prices": [
-     "-112",
-     "-118"
+     "-114",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 20.5
@@ -7907,26 +7679,44 @@
     "side": "over",
     "pSide": 0.5937936662467955,
     "prices": [
-     "+137",
-     "-181"
+     "+134",
+     "-177"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
    },
    {
+    "player": "Josh Giddey",
+    "team": "CHI",
+    "market": "pra",
+    "line": 27.5,
+    "openLine": 27.5,
+    "mean": 25.6,
+    "p10": 14.8,
+    "p90": 36.4,
+    "side": "under",
+    "pSide": 0.5891849885913594,
+    "prices": [
+     "-117",
+     "-112"
+    ],
+    "pPlay": 0.995,
+    "minMean": 27.8
+   },
+   {
     "player": "Jabari Smith Jr.",
     "team": "HOU",
-    "market": "pts",
-    "line": 13.5,
-    "openLine": 13.5,
-    "mean": 12.4,
-    "p10": 6.3,
-    "p90": 18.4,
+    "market": "pra",
+    "line": 20.5,
+    "openLine": 21.5,
+    "mean": 19.1,
+    "p10": 11.1,
+    "p90": 27.1,
     "side": "under",
-    "pSide": 0.5921192505900957,
+    "pSide": 0.5887234317148717,
     "prices": [
-     "-111",
-     "-114"
+     "-123",
+     "-107"
     ],
     "pPlay": 0.995,
     "minMean": 25.2
@@ -7961,8 +7751,8 @@
     "side": "over",
     "pSide": 0.5803649784321383,
     "prices": [
-     "-123",
-     "-104"
+     "-111",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 27.8
@@ -7979,29 +7769,11 @@
     "side": "over",
     "pSide": 0.5781464037916346,
     "prices": [
-     "-106",
-     "-124"
+     "-115",
+     "-114"
     ],
     "pPlay": 0.995,
     "minMean": 23.4
-   },
-   {
-    "player": "Jalen Smith",
-    "team": "CHI",
-    "market": "pra",
-    "line": 21.5,
-    "openLine": 21.5,
-    "mean": 23,
-    "p10": 13.2,
-    "p90": 32.7,
-    "side": "over",
-    "pSide": 0.5781464037916346,
-    "prices": [
-     "-108",
-     "-122"
-    ],
-    "pPlay": 0.995,
-    "minMean": 23.3
    },
    {
     "player": "Jalen Smith",
@@ -8015,8 +7787,8 @@
     "side": "under",
     "pSide": 0.577169721459029,
     "prices": [
-     "-133",
-     "+101"
+     "-138",
+     "+105"
     ],
     "pPlay": 0.995,
     "minMean": 23.3
@@ -8033,8 +7805,8 @@
     "side": "under",
     "pSide": 0.5762169992331287,
     "prices": [
-     "-107",
-     "-123"
+     "-101",
+     "-131"
     ],
     "pPlay": 0.995,
     "minMean": 27.8
@@ -8051,8 +7823,8 @@
     "side": "under",
     "pSide": 0.5713686143088297,
     "prices": [
-     "-142",
-     "+108"
+     "-136",
+     "+103"
     ],
     "pPlay": 0.995,
     "minMean": 26.9
@@ -8069,8 +7841,8 @@
     "side": "under",
     "pSide": 0.5656676547990144,
     "prices": [
-     "+169",
-     "-226"
+     "+146",
+     "-194"
     ],
     "pPlay": 0.995,
     "minMean": 24.9
@@ -8087,8 +7859,8 @@
     "side": "over",
     "pSide": 0.5522847869631922,
     "prices": [
-     "+132",
-     "-174"
+     "+133",
+     "-176"
     ],
     "pPlay": 0.995,
     "minMean": 20
@@ -8105,8 +7877,8 @@
     "side": "over",
     "pSide": 0.5472266528699741,
     "prices": [
-     "-119",
-     "-107"
+     "-117",
+     "-109"
     ],
     "pPlay": 0.995,
     "minMean": 20
@@ -8123,8 +7895,8 @@
     "side": "under",
     "pSide": 0.5329460458410815,
     "prices": [
-     "-124",
-     "-106"
+     "-129",
+     "-102"
     ],
     "pPlay": 0.995,
     "minMean": 26.9
@@ -8159,11 +7931,29 @@
     "side": "over",
     "pSide": 0.529187953342751,
     "prices": [
-     "+132",
-     "-174"
+     "+127",
+     "-168"
     ],
     "pPlay": 0.995,
     "minMean": 27.8
+   },
+   {
+    "player": "Reed Sheppard",
+    "team": "HOU",
+    "market": "pts",
+    "line": 8.5,
+    "openLine": 7.5,
+    "mean": 8.8,
+    "p10": 3.5,
+    "p90": 14.1,
+    "side": "over",
+    "pSide": 0.5289130809893476,
+    "prices": [
+     "-109",
+     "-117"
+    ],
+    "pPlay": 0.995,
+    "minMean": 17.9
    },
    {
     "player": "Marcus Smart",
@@ -8177,8 +7967,8 @@
     "side": "under",
     "pSide": 0.5208576805049839,
     "prices": [
-     "-107",
-     "-123"
+     "-112",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 20.8
@@ -8195,8 +7985,8 @@
     "side": "over",
     "pSide": 0.52017216924278,
     "prices": [
-     "-102",
-     "-124"
+     "-111",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -8231,11 +8021,29 @@
     "side": "under",
     "pSide": 0.5133634267806043,
     "prices": [
-     "-126",
-     "-105"
+     "-123",
+     "-107"
     ],
     "pPlay": 0.995,
     "minMean": 20
+   },
+   {
+    "player": "Jabari Smith Jr.",
+    "team": "HOU",
+    "market": "pts",
+    "line": 12.5,
+    "openLine": 13.5,
+    "mean": 12.4,
+    "p10": 6.3,
+    "p90": 18.4,
+    "side": "under",
+    "pSide": 0.5084497331675443,
+    "prices": [
+     "-119",
+     "-107"
+    ],
+    "pPlay": 0.995,
+    "minMean": 25.2
    },
    {
     "player": "Matas Buzelis",
@@ -8249,8 +8057,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-154",
-     "+117"
+     "-153",
+     "+116"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -8267,8 +8075,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-137",
-     "+104"
+     "-139",
+     "+105"
     ],
     "pPlay": 0.995,
     "minMean": 17.9
@@ -8285,8 +8093,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-109",
-     "-120"
+     "-120",
+     "-110"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -8305,8 +8113,8 @@
     "side": "under",
     "pSide": 1,
     "prices": [
-     "-101",
-     "-126"
+     "-103",
+     "-124"
     ],
     "pPlay": 0.003,
     "minMean": 0
@@ -8323,29 +8131,11 @@
     "side": "under",
     "pSide": 0.9999999999987119,
     "prices": [
-     "-115",
-     "-115"
+     "-118",
+     "-112"
     ],
     "pPlay": 0.003,
     "minMean": 0
-   },
-   {
-    "player": "Brandon Ingram",
-    "team": "LAC",
-    "market": "pra",
-    "line": 31.5,
-    "openLine": 31.5,
-    "mean": 21.8,
-    "p10": 13.2,
-    "p90": 30.4,
-    "side": "under",
-    "pSide": 0.9258289692540731,
-    "prices": [
-     "-113",
-     "-116"
-    ],
-    "pPlay": 0.995,
-    "minMean": 27.1
    },
    {
     "player": "Luke Kornet",
@@ -8359,11 +8149,29 @@
     "side": "under",
     "pSide": 0.9122479119628509,
     "prices": [
-     "+107",
-     "-142"
+     "+106",
+     "-139"
     ],
     "pPlay": 0.995,
     "minMean": 18.1
+   },
+   {
+    "player": "Brandon Ingram",
+    "team": "LAC",
+    "market": "pra",
+    "line": 30.5,
+    "openLine": 31.5,
+    "mean": 21.8,
+    "p10": 13.2,
+    "p90": 30.4,
+    "side": "under",
+    "pSide": 0.9025812761277142,
+    "prices": [
+     "-124",
+     "-106"
+    ],
+    "pPlay": 0.995,
+    "minMean": 27.1
    },
    {
     "player": "Brandon Ingram",
@@ -8377,29 +8185,11 @@
     "side": "under",
     "pSide": 0.8999908814364491,
     "prices": [
-     "-123",
-     "-103"
+     "-111",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 27.1
-   },
-   {
-    "player": "Darius Garland",
-    "team": "LAC",
-    "market": "pra",
-    "line": 28.5,
-    "openLine": 28.5,
-    "mean": 21.1,
-    "p10": 12.5,
-    "p90": 29.6,
-    "side": "under",
-    "pSide": 0.8663138719555704,
-    "prices": [
-     "-108",
-     "-122"
-    ],
-    "pPlay": 0.995,
-    "minMean": 25.3
    },
    {
     "player": "Tobias Harris",
@@ -8413,11 +8203,29 @@
     "side": "under",
     "pSide": 0.8413447361676363,
     "prices": [
-     "-173",
-     "+130"
+     "-171",
+     "+129"
     ],
     "pPlay": 0.003,
     "minMean": 0
+   },
+   {
+    "player": "Darius Garland",
+    "team": "LAC",
+    "market": "pra",
+    "line": 27.5,
+    "openLine": 28.5,
+    "mean": 21.1,
+    "p10": 12.5,
+    "p90": 29.6,
+    "side": "under",
+    "pSide": 0.8312839656445544,
+    "prices": [
+     "-117",
+     "-113"
+    ],
+    "pPlay": 0.995,
+    "minMean": 25.3
    },
    {
     "player": "Darius Garland",
@@ -8431,8 +8239,8 @@
     "side": "under",
     "pSide": 0.8280120202475317,
     "prices": [
-     "-139",
-     "+106"
+     "-120",
+     "-110"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -8449,29 +8257,29 @@
     "side": "under",
     "pSide": 0.7935315609943283,
     "prices": [
-     "-143",
-     "+109"
+     "-133",
+     "+101"
     ],
     "pPlay": 0.995,
     "minMean": 32.1
    },
    {
-    "player": "Isaiah Jackson",
-    "team": "LAC",
-    "market": "reb",
-    "line": 5.5,
-    "openLine": 5.5,
-    "mean": 3.4,
-    "p10": 0,
-    "p90": 6.8,
-    "side": "under",
-    "pSide": 0.7856782127520322,
+    "player": "Julian Champagnie",
+    "team": "SA",
+    "market": "pts",
+    "line": 11.5,
+    "openLine": 12.5,
+    "mean": 15.9,
+    "p10": 8.7,
+    "p90": 23.1,
+    "side": "over",
+    "pSide": 0.7832272850926918,
     "prices": [
-     "-137",
-     "+104"
+     "-128",
+     "+100"
     ],
     "pPlay": 0.995,
-    "minMean": 15.3
+    "minMean": 34.4
    },
    {
     "player": "Darius Garland",
@@ -8485,8 +8293,8 @@
     "side": "under",
     "pSide": 0.7778865122841647,
     "prices": [
-     "-114",
-     "-112"
+     "-106",
+     "-120"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -8510,24 +8318,6 @@
     "minMean": 32.1
    },
    {
-    "player": "Julian Champagnie",
-    "team": "SA",
-    "market": "pts",
-    "line": 12.5,
-    "openLine": 12.5,
-    "mean": 15.9,
-    "p10": 8.7,
-    "p90": 23.1,
-    "side": "over",
-    "pSide": 0.7274613052928675,
-    "prices": [
-     "+100",
-     "-128"
-    ],
-    "pPlay": 0.995,
-    "minMean": 34.4
-   },
-   {
     "player": "Derrick Jones Jr.",
     "team": "LAC",
     "market": "fg3m",
@@ -8539,8 +8329,8 @@
     "side": "over",
     "pSide": 0.7228944357274785,
     "prices": [
-     "-226",
-     "+169"
+     "-225",
+     "+168"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -8557,8 +8347,8 @@
     "side": "over",
     "pSide": 0.7228944357274785,
     "prices": [
-     "-220",
-     "+165"
+     "-202",
+     "+151"
     ],
     "pPlay": 0.995,
     "minMean": 18
@@ -8611,8 +8401,8 @@
     "side": "under",
     "pSide": 0.7020396774054041,
     "prices": [
-     "+118",
-     "-156"
+     "+119",
+     "-157"
     ],
     "pPlay": 0.995,
     "minMean": 27.1
@@ -8629,29 +8419,29 @@
     "side": "under",
     "pSide": 0.6696571909030258,
     "prices": [
-     "-122",
-     "-108"
+     "-123",
+     "-107"
     ],
     "pPlay": 0.995,
     "minMean": 18.1
    },
    {
-    "player": "Devin Vassell",
-    "team": "SA",
-    "market": "fg3m",
-    "line": 1.5,
-    "openLine": 1.5,
-    "mean": 2.2,
+    "player": "Isaiah Jackson",
+    "team": "LAC",
+    "market": "reb",
+    "line": 4.5,
+    "openLine": 5.5,
+    "mean": 3.4,
     "p10": 0,
-    "p90": 4.4,
-    "side": "over",
-    "pSide": 0.658271341459151,
+    "p90": 6.8,
+    "side": "under",
+    "pSide": 0.6607836597414704,
     "prices": [
-     "-189",
-     "+142"
+     "-147",
+     "+112"
     ],
     "pPlay": 0.995,
-    "minMean": 32.1
+    "minMean": 15.3
    },
    {
     "player": "Keaton Wagler",
@@ -8665,8 +8455,8 @@
     "side": "under",
     "pSide": 0.6428706991974604,
     "prices": [
-     "+142",
-     "-189"
+     "+143",
+     "-190"
     ],
     "pPlay": 0.995,
     "minMean": 18
@@ -8683,8 +8473,8 @@
     "side": "over",
     "pSide": 0.6366429493217449,
     "prices": [
-     "-139",
-     "+105"
+     "-137",
+     "+104"
     ],
     "pPlay": 0.995,
     "minMean": 32.1
@@ -8719,8 +8509,8 @@
     "side": "under",
     "pSide": 0.6256578938099168,
     "prices": [
-     "+113",
-     "-149"
+     "+112",
+     "-148"
     ],
     "pPlay": 0.995,
     "minMean": 32.1
@@ -8737,7 +8527,7 @@
     "side": "under",
     "pSide": 0.6248640507906964,
     "prices": [
-     "-105",
+     "-104",
      "-122"
     ],
     "pPlay": 0.995,
@@ -8773,7 +8563,7 @@
     "side": "under",
     "pSide": 0.6175362673962994,
     "prices": [
-     "-101",
+     "+100",
      "-131"
     ],
     "pPlay": 0.995,
@@ -8791,8 +8581,8 @@
     "side": "under",
     "pSide": 0.6175362673962994,
     "prices": [
-     "+118",
-     "-156"
+     "+121",
+     "-160"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -8809,8 +8599,8 @@
     "side": "over",
     "pSide": 0.6141495509555895,
     "prices": [
-     "-152",
-     "+115"
+     "-149",
+     "+113"
     ],
     "pPlay": 0.995,
     "minMean": 34.4
@@ -8827,8 +8617,8 @@
     "side": "over",
     "pSide": 0.6074424805839844,
     "prices": [
-     "-112",
-     "-118"
+     "-113",
+     "-116"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -8845,8 +8635,8 @@
     "side": "under",
     "pSide": 0.6045483351905535,
     "prices": [
-     "+135",
-     "-178"
+     "+140",
+     "-185"
     ],
     "pPlay": 0.995,
     "minMean": 20.7
@@ -8863,8 +8653,8 @@
     "side": "over",
     "pSide": 0.5982557185658892,
     "prices": [
-     "-109",
-     "-117"
+     "-105",
+     "-121"
     ],
     "pPlay": 0.995,
     "minMean": 23
@@ -8881,11 +8671,29 @@
     "side": "over",
     "pSide": 0.5921192505900957,
     "prices": [
-     "-139",
-     "+106"
+     "-147",
+     "+112"
     ],
     "pPlay": 0.995,
     "minMean": 18
+   },
+   {
+    "player": "Rui Hachimura",
+    "team": "LAC",
+    "market": "reb",
+    "line": 5.5,
+    "openLine": 4.5,
+    "mean": 4.9,
+    "p10": 1.5,
+    "p90": 8.4,
+    "side": "under",
+    "pSide": 0.5881814473930389,
+    "prices": [
+     "+119",
+     "-157"
+    ],
+    "pPlay": 0.995,
+    "minMean": 25.6
    },
    {
     "player": "Keaton Wagler",
@@ -8899,11 +8707,29 @@
     "side": "over",
     "pSide": 0.5801753307215782,
     "prices": [
-     "-106",
-     "-121"
+     "-103",
+     "-124"
     ],
     "pPlay": 0.995,
     "minMean": 18
+   },
+   {
+    "player": "Devin Vassell",
+    "team": "SA",
+    "market": "fg3m",
+    "line": 2.5,
+    "openLine": 1.5,
+    "mean": 2.2,
+    "p10": 0,
+    "p90": 4.4,
+    "side": "under",
+    "pSide": 0.5693619566189959,
+    "prices": [
+     "+138",
+     "-182"
+    ],
+    "pPlay": 0.995,
+    "minMean": 32.1
    },
    {
     "player": "Brook Lopez",
@@ -8917,47 +8743,11 @@
     "side": "under",
     "pSide": 0.5626625027293973,
     "prices": [
-     "-149",
-     "+113"
+     "-147",
+     "+111"
     ],
     "pPlay": 0.995,
     "minMean": 20.7
-   },
-   {
-    "player": "Rui Hachimura",
-    "team": "LAC",
-    "market": "reb",
-    "line": 4.5,
-    "openLine": 4.5,
-    "mean": 4.9,
-    "p10": 1.5,
-    "p90": 8.4,
-    "side": "over",
-    "pSide": 0.5590573763778116,
-    "prices": [
-     "-156",
-     "+118"
-    ],
-    "pPlay": 0.995,
-    "minMean": 25.6
-   },
-   {
-    "player": "Rui Hachimura",
-    "team": "LAC",
-    "market": "pts",
-    "line": 11.5,
-    "openLine": 12.5,
-    "mean": 12.2,
-    "p10": 6.2,
-    "p90": 18.3,
-    "side": "over",
-    "pSide": 0.5589362498110307,
-    "prices": [
-     "-128",
-     "+101"
-    ],
-    "pPlay": 0.995,
-    "minMean": 25.6
    },
    {
     "player": "Keaton Wagler",
@@ -8971,7 +8761,7 @@
     "side": "over",
     "pSide": 0.553652480015655,
     "prices": [
-     "-113",
+     "-114",
      "-116"
     ],
     "pPlay": 0.995,
@@ -8989,8 +8779,8 @@
     "side": "under",
     "pSide": 0.5527328936266255,
     "prices": [
-     "-106",
-     "-124"
+     "-111",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 32.1
@@ -9012,6 +8802,24 @@
     ],
     "pPlay": 0.995,
     "minMean": 18.1
+   },
+   {
+    "player": "Devin Vassell",
+    "team": "SA",
+    "market": "pra",
+    "line": 23.5,
+    "openLine": 22.5,
+    "mean": 22.7,
+    "p10": 13.7,
+    "p90": 31.6,
+    "side": "under",
+    "pSide": 0.5455981442114907,
+    "prices": [
+     "-112",
+     "-117"
+    ],
+    "pPlay": 0.995,
+    "minMean": 32.1
    },
    {
     "player": "Stephon Castle",
@@ -9043,8 +8851,8 @@
     "side": "over",
     "pSide": 0.5397711865739596,
     "prices": [
-     "-129",
-     "-102"
+     "-134",
+     "+101"
     ],
     "pPlay": 0.995,
     "minMean": 34.4
@@ -9053,16 +8861,16 @@
     "player": "Devin Vassell",
     "team": "SA",
     "market": "pts",
-    "line": 14.5,
+    "line": 15.5,
     "openLine": 15.5,
     "mean": 15,
     "p10": 8.2,
     "p90": 21.9,
-    "side": "over",
+    "side": "under",
     "pSide": 0.5372628320743335,
     "prices": [
-     "-122",
-     "-104"
+     "-116",
+     "-110"
     ],
     "pPlay": 0.995,
     "minMean": 32.1
@@ -9079,8 +8887,8 @@
     "side": "over",
     "pSide": 0.534041617871732,
     "prices": [
-     "-125",
-     "-102"
+     "-124",
+     "-103"
     ],
     "pPlay": 0.995,
     "minMean": 18.1
@@ -9097,8 +8905,8 @@
     "side": "under",
     "pSide": 0.5329460458410815,
     "prices": [
-     "-131",
-     "+100"
+     "-135",
+     "+103"
     ],
     "pPlay": 0.995,
     "minMean": 27.1
@@ -9122,22 +8930,22 @@
     "minMean": 25.6
    },
    {
-    "player": "Devin Vassell",
-    "team": "SA",
-    "market": "pra",
-    "line": 22.5,
-    "openLine": 22.5,
-    "mean": 22.7,
-    "p10": 13.7,
-    "p90": 31.6,
-    "side": "over",
-    "pSide": 0.511422949249829,
+    "player": "Rui Hachimura",
+    "team": "LAC",
+    "market": "pts",
+    "line": 12.5,
+    "openLine": 12.5,
+    "mean": 12.2,
+    "p10": 6.2,
+    "p90": 18.3,
+    "side": "under",
+    "pSide": 0.5253339872547531,
     "prices": [
-     "-112",
-     "-118"
+     "-105",
+     "-121"
     ],
     "pPlay": 0.995,
-    "minMean": 32.1
+    "minMean": 25.6
    },
    {
     "player": "Isaiah Jackson",
@@ -9151,8 +8959,8 @@
     "side": "under",
     "pSide": 0.5084497331675443,
     "prices": [
-     "-114",
-     "-112"
+     "-111",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 15.3
@@ -9169,8 +8977,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "+115",
-     "-152"
+     "+114",
+     "-150"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -9187,8 +8995,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-104",
-     "-126"
+     "+115",
+     "-152"
     ],
     "pPlay": 0.995,
     "minMean": 25.3
@@ -9205,8 +9013,8 @@
     "side": "under",
     "pSide": 0.5000000005,
     "prices": [
-     "-126",
-     "-104"
+     "-130",
+     "-101"
     ],
     "pPlay": 0.995,
     "minMean": 23.1
@@ -9225,8 +9033,8 @@
     "side": "under",
     "pSide": 0.9024138522092733,
     "prices": [
-     "-109",
-     "-120"
+     "-119",
+     "-111"
     ],
     "pPlay": 0.995,
     "minMean": 29.5
@@ -9243,8 +9051,8 @@
     "side": "under",
     "pSide": 0.9012012538037919,
     "prices": [
-     "-106",
-     "-125"
+     "-110",
+     "-119"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
@@ -9261,8 +9069,8 @@
     "side": "under",
     "pSide": 0.89532351008454,
     "prices": [
-     "-119",
-     "-110"
+     "-115",
+     "-114"
     ],
     "pPlay": 0.995,
     "minMean": 23.6
@@ -9279,11 +9087,29 @@
     "side": "under",
     "pSide": 0.8730778095963805,
     "prices": [
-     "-108",
-     "-118"
+     "-113",
+     "-113"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
+   },
+   {
+    "player": "Darius Acuff Jr.",
+    "team": "SAC",
+    "market": "pts",
+    "line": 25.5,
+    "openLine": 24.5,
+    "mean": 19,
+    "p10": 11.6,
+    "p90": 26.3,
+    "side": "under",
+    "pSide": 0.8714556583882902,
+    "prices": [
+     "-106",
+     "-121"
+    ],
+    "pPlay": 0.995,
+    "minMean": 29.5
    },
    {
     "player": "Darius Acuff Jr.",
@@ -9297,8 +9123,8 @@
     "side": "under",
     "pSide": 0.8628127428240782,
     "prices": [
-     "-135",
-     "+102"
+     "-127",
+     "-104"
     ],
     "pPlay": 0.995,
     "minMean": 29.5
@@ -9322,40 +9148,22 @@
     "minMean": 23.6
    },
    {
-    "player": "Darius Acuff Jr.",
-    "team": "SAC",
-    "market": "pts",
-    "line": 24.5,
-    "openLine": 24.5,
-    "mean": 19,
-    "p10": 11.6,
-    "p90": 26.3,
-    "side": "under",
-    "pSide": 0.8312069252372893,
-    "prices": [
-     "-116",
-     "-110"
-    ],
-    "pPlay": 0.995,
-    "minMean": 29.5
-   },
-   {
-    "player": "Jeremiah Fears",
+    "player": "Jalen Green",
     "team": "NO",
-    "market": "ast",
-    "line": 5.5,
-    "openLine": 5.5,
-    "mean": 3.5,
-    "p10": 0.5,
-    "p90": 6.5,
+    "market": "pra",
+    "line": 21.5,
+    "openLine": 21.5,
+    "mean": 16.1,
+    "p10": 8.4,
+    "p90": 23.9,
     "side": "under",
-    "pSide": 0.8035398837056098,
+    "pSide": 0.8140489873480428,
     "prices": [
-     "+118",
-     "-156"
+     "-104",
+     "-127"
     ],
     "pPlay": 0.995,
-    "minMean": 23.5
+    "minMean": 21.6
    },
    {
     "player": "Jalen Green",
@@ -9376,24 +9184,6 @@
     "minMean": 21.6
    },
    {
-    "player": "Keegan Murray",
-    "team": "SAC",
-    "market": "pts",
-    "line": 13.5,
-    "openLine": 12.5,
-    "mean": 9.8,
-    "p10": 4.1,
-    "p90": 15.5,
-    "side": "under",
-    "pSide": 0.797253490910012,
-    "prices": [
-     "-103",
-     "-123"
-    ],
-    "pPlay": 0.7,
-    "minMean": 24.8
-   },
-   {
     "player": "Jeremiah Fears",
     "team": "NO",
     "market": "pra",
@@ -9405,8 +9195,8 @@
     "side": "under",
     "pSide": 0.7892383456238969,
     "prices": [
-     "-105",
-     "-126"
+     "-104",
+     "-127"
     ],
     "pPlay": 0.995,
     "minMean": 23.5
@@ -9423,8 +9213,8 @@
     "side": "under",
     "pSide": 0.7845095346300107,
     "prices": [
-     "-109",
-     "-120"
+     "-114",
+     "-115"
     ],
     "pPlay": 0.995,
     "minMean": 27
@@ -9441,8 +9231,8 @@
     "side": "under",
     "pSide": 0.7755500171583539,
     "prices": [
-     "+133",
-     "-176"
+     "+129",
+     "-171"
     ],
     "pPlay": 0.995,
     "minMean": 27
@@ -9459,29 +9249,11 @@
     "side": "under",
     "pSide": 0.7752639192052122,
     "prices": [
-     "-111",
-     "-115"
+     "-103",
+     "-124"
     ],
     "pPlay": 0.995,
     "minMean": 23.6
-   },
-   {
-    "player": "Jalen Green",
-    "team": "NO",
-    "market": "pra",
-    "line": 20.5,
-    "openLine": 21.5,
-    "mean": 16.1,
-    "p10": 8.4,
-    "p90": 23.9,
-    "side": "under",
-    "pSide": 0.7665589773577473,
-    "prices": [
-     "-127",
-     "-104"
-    ],
-    "pPlay": 0.995,
-    "minMean": 21.6
    },
    {
     "player": "Michael Porter Jr.",
@@ -9496,7 +9268,7 @@
     "pSide": 0.7639650697318097,
     "prices": [
      "-114",
-     "-112"
+     "-111"
     ],
     "pPlay": 0.995,
     "minMean": 27
@@ -9513,8 +9285,8 @@
     "side": "under",
     "pSide": 0.7391574986992284,
     "prices": [
-     "-126",
-     "-105"
+     "-131",
+     "-101"
     ],
     "pPlay": 0.995,
     "minMean": 13.8
@@ -9540,6 +9312,24 @@
    {
     "player": "Keegan Murray",
     "team": "SAC",
+    "market": "pts",
+    "line": 12.5,
+    "openLine": 12.5,
+    "mean": 9.8,
+    "p10": 4.1,
+    "p90": 15.5,
+    "side": "under",
+    "pSide": 0.7280833264083906,
+    "prices": [
+     "-128",
+     "+101"
+    ],
+    "pPlay": 0.7,
+    "minMean": 24.8
+   },
+   {
+    "player": "Keegan Murray",
+    "team": "SAC",
     "market": "reb",
     "line": 5.5,
     "openLine": 5.5,
@@ -9549,8 +9339,8 @@
     "side": "under",
     "pSide": 0.7228944357274785,
     "prices": [
-     "+115",
-     "-152"
+     "+111",
+     "-146"
     ],
     "pPlay": 0.7,
     "minMean": 24.8
@@ -9567,8 +9357,8 @@
     "side": "under",
     "pSide": 0.6973290361827991,
     "prices": [
-     "-112",
-     "-113"
+     "-117",
+     "-109"
     ],
     "pPlay": 0.995,
     "minMean": 23.5
@@ -9585,8 +9375,8 @@
     "side": "over",
     "pSide": 0.6958844315573066,
     "prices": [
-     "-101",
-     "-131"
+     "-108",
+     "-122"
     ],
     "pPlay": 0.995,
     "minMean": 26.7
@@ -9603,8 +9393,8 @@
     "side": "under",
     "pSide": 0.6944008311356826,
     "prices": [
-     "-111",
-     "-115"
+     "-106",
+     "-120"
     ],
     "pPlay": 0.995,
     "minMean": 28.8
@@ -9640,7 +9430,7 @@
     "pSide": 0.6810921705464812,
     "prices": [
      "-182",
-     "+137"
+     "+138"
     ],
     "pPlay": 0.995,
     "minMean": 26.7
@@ -9657,29 +9447,11 @@
     "side": "under",
     "pSide": 0.6744714192699017,
     "prices": [
-     "+100",
-     "-131"
+     "-105",
+     "-125"
     ],
     "pPlay": 0.995,
     "minMean": 25.9
-   },
-   {
-    "player": "Zach LaVine",
-    "team": "SAC",
-    "market": "pra",
-    "line": 18.5,
-    "openLine": 18.5,
-    "mean": 21.4,
-    "p10": 12.9,
-    "p90": 29.9,
-    "side": "over",
-    "pSide": 0.6690232115893372,
-    "prices": [
-     "-125",
-     "-106"
-    ],
-    "pPlay": 0.995,
-    "minMean": 26.7
    },
    {
     "player": "Herbert Jones",
@@ -9702,6 +9474,24 @@
    {
     "player": "Jeremiah Fears",
     "team": "NO",
+    "market": "ast",
+    "line": 4.5,
+    "openLine": 5.5,
+    "mean": 3.5,
+    "p10": 0.5,
+    "p90": 6.5,
+    "side": "under",
+    "pSide": 0.6653709939385501,
+    "prices": [
+     "-161",
+     "+122"
+    ],
+    "pPlay": 0.995,
+    "minMean": 23.5
+   },
+   {
+    "player": "Jeremiah Fears",
+    "team": "NO",
     "market": "fg3m",
     "line": 1.5,
     "openLine": 1.5,
@@ -9711,8 +9501,8 @@
     "side": "under",
     "pSide": 0.6533230060515987,
     "prices": [
-     "+132",
-     "-175"
+     "+135",
+     "-179"
     ],
     "pPlay": 0.995,
     "minMean": 23.5
@@ -9765,8 +9555,8 @@
     "side": "over",
     "pSide": 0.6193456886937978,
     "prices": [
-     "-119",
-     "-111"
+     "-122",
+     "-107"
     ],
     "pPlay": 0.995,
     "minMean": 21.9
@@ -9783,11 +9573,29 @@
     "side": "under",
     "pSide": 0.6171572248711367,
     "prices": [
-     "+132",
-     "-175"
+     "+137",
+     "-181"
     ],
     "pPlay": 0.995,
     "minMean": 27
+   },
+   {
+    "player": "Zach LaVine",
+    "team": "SAC",
+    "market": "pra",
+    "line": 19.5,
+    "openLine": 18.5,
+    "mean": 21.4,
+    "p10": 12.9,
+    "p90": 29.9,
+    "side": "over",
+    "pSide": 0.6127343178990647,
+    "prices": [
+     "-112",
+     "-117"
+    ],
+    "pPlay": 0.995,
+    "minMean": 26.7
    },
    {
     "player": "Derik Queen",
@@ -9801,8 +9609,8 @@
     "side": "under",
     "pSide": 0.6091410114384159,
     "prices": [
-     "-144",
-     "+109"
+     "-145",
+     "+110"
     ],
     "pPlay": 0.995,
     "minMean": 17.5
@@ -9819,8 +9627,8 @@
     "side": "over",
     "pSide": 0.6081908972720689,
     "prices": [
-     "-117",
-     "-112"
+     "-113",
+     "-117"
     ],
     "pPlay": 0.995,
     "minMean": 21.9
@@ -9855,8 +9663,8 @@
     "side": "under",
     "pSide": 0.6081908972720689,
     "prices": [
-     "+107",
-     "-141"
+     "+109",
+     "-143"
     ],
     "pPlay": 0.7,
     "minMean": 24.8
@@ -9891,8 +9699,8 @@
     "side": "over",
     "pSide": 0.5949438347948228,
     "prices": [
-     "-142",
-     "+108"
+     "-145",
+     "+110"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -9927,8 +9735,8 @@
     "side": "over",
     "pSide": 0.5801753307215782,
     "prices": [
-     "-156",
-     "+118"
+     "-155",
+     "+117"
     ],
     "pPlay": 0.995,
     "minMean": 25.8
@@ -9945,29 +9753,11 @@
     "side": "under",
     "pSide": 0.5732034932882727,
     "prices": [
-     "+102",
-     "-130"
+     "+101",
+     "-129"
     ],
     "pPlay": 0.995,
     "minMean": 17.5
-   },
-   {
-    "player": "Yves Missi",
-    "team": "NO",
-    "market": "pts",
-    "line": 5.5,
-    "openLine": 5.5,
-    "mean": 4.9,
-    "p10": 0.7,
-    "p90": 9.1,
-    "side": "under",
-    "pSide": 0.5726290017791872,
-    "prices": [
-     "-113",
-     "-112"
-    ],
-    "pPlay": 0.995,
-    "minMean": 13.8
    },
    {
     "player": "Darius Acuff Jr.",
@@ -10017,8 +9807,8 @@
     "side": "over",
     "pSide": 0.559485253660094,
     "prices": [
-     "-104",
-     "-123"
+     "-112",
+     "-114"
     ],
     "pPlay": 0.995,
     "minMean": 26.7
@@ -10042,6 +9832,24 @@
     "minMean": 21.6
    },
    {
+    "player": "Yves Missi",
+    "team": "NO",
+    "market": "pts",
+    "line": 4.5,
+    "openLine": 5.5,
+    "mean": 4.9,
+    "p10": 0.7,
+    "p90": 9.1,
+    "side": "over",
+    "pSide": 0.5485693884037439,
+    "prices": [
+     "-124",
+     "-103"
+    ],
+    "pPlay": 0.995,
+    "minMean": 13.8
+   },
+   {
     "player": "Jeremiah Fears",
     "team": "NO",
     "market": "reb",
@@ -10053,8 +9861,8 @@
     "side": "over",
     "pSide": 0.534041617871732,
     "prices": [
-     "-160",
-     "+122"
+     "-155",
+     "+117"
     ],
     "pPlay": 0.995,
     "minMean": 23.5
@@ -10107,8 +9915,8 @@
     "side": "over",
     "pSide": 0.5176234505666031,
     "prices": [
-     "+109",
-     "-144"
+     "+113",
+     "-149"
     ],
     "pPlay": 0.995,
     "minMean": 29.5
@@ -10125,8 +9933,8 @@
     "side": "over",
     "pSide": 0.5160978812300672,
     "prices": [
-     "-105",
-     "-121"
+     "-108",
+     "-118"
     ],
     "pPlay": 0.995,
     "minMean": 25.8

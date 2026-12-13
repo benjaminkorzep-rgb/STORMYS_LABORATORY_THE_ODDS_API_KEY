@@ -1,8 +1,8 @@
 # HOU at CHI — Sun 6:00 PM ET
 
-Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T15:02:25.545Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: CHI +10.5, total 226.5, ML CHI +348 / HOU -448 · opened CHI +11.5, total 224.5
+**Line:** DraftKings: CHI +10.5, total 226.5, ML CHI +343 / HOU -440 · opened CHI +11.5, total 224.5
 
 **Venue / TV:** United Center
 
@@ -10,7 +10,7 @@ Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors wit
 
 | | Model | Market |
 |---|---|---|
-| CHI win chance | 22% (engine alone 39%) | 20% |
+| CHI win chance | 22% (engine alone 39%) | 21% |
 | CHI margin | -9.8 (80%: -26 to 7) | -10.5 |
 | Total | 227 (80%: 204–252) | 226.5 |
 | Score | CHI 113.7 – HOU 117.4 | |
@@ -59,22 +59,22 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Prop lines vs the model
 
-68 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
+67 ESPN BET lines read. ESPN does not label which of each pair of prices is over or under, so prices are shown as a pair. Model chance uses a normal curve fitted to each projection range. Top 12 by model chance:
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Alperen Sengun (HOU) | PRA | 39.5 (38.5) | 29.6 (17.3–41.9) | under | 85% | -108 / -122 |
-| Amen Thompson (HOU) | PRA | 27.5 (26.5) | 21 (12.3–29.6) | under | 83% | -105 / -125 |
-| Nic Claxton (CHI) | PTS | 6.5 | 10.7 (4.6–16.8) | over | 81% | -116 / -110 |
-| Amen Thompson (HOU) | REB | 7.5 (6.5) | 5.2 (1.6–8.8) | under | 79% | +114 / -151 |
+| Amen Thompson (HOU) | PRA | 27.5 (26.5) | 21 (12.3–29.6) | under | 83% | -109 / -121 |
+| Alperen Sengun (HOU) | PRA | 38.5 | 29.6 (17.3–41.9) | under | 82% | -121 / -109 |
+| Nic Claxton (CHI) | PTS | 6.5 | 10.7 (4.6–16.8) | over | 81% | -119 / -107 |
+| Amen Thompson (HOU) | REB | 7.5 (6.5) | 5.2 (1.6–8.8) | under | 79% | +103 / -136 |
 | Kevin Durant (HOU) | PRA | 29.5 | 23.9 (15–32.8) | under | 79% | -116 / -114 |
-| Kevin Durant (HOU) | PTS | 20.5 (19.5) | 16.4 (9.4–23.3) | under | 78% | -108 / -118 |
+| Kevin Durant (HOU) | PTS | 20.5 (19.5) | 16.4 (9.4–23.3) | under | 78% | -104 / -122 |
 | Fred VanVleet (HOU) | AST | 5.5 | 3.7 (0.6–6.8) | under | 77% | +101 / -133 |
 | Josh Giddey (CHI) | AST | 8.5 | 6.1 (1.9–10.3) | under | 77% | +101 / -134 |
-| Alperen Sengun (HOU) | REB | 9.5 | 7 (2.5–11.4) | under | 76% | -136 / +103 |
+| Alperen Sengun (HOU) | REB | 9.5 | 7 (2.5–11.4) | under | 76% | -115 / -114 |
 | Amen Thompson (HOU) | PTS | 16.5 (15.5) | 13.1 (6.7–19.5) | under | 75% | -110 / -116 |
-| Jabari Smith Jr. (HOU) | REB | 6.5 | 4.8 (1.4–8.2) | under | 74% | +103 / -135 |
-| Alperen Sengun (HOU) | PTS | 21.5 | 17.7 (9.3–26.1) | under | 72% | -118 / -108 |
+| Jabari Smith Jr. (HOU) | REB | 6.5 | 4.8 (1.4–8.2) | under | 74% | +117 / -155 |
+| Buddy Hield (CHI) | PTS | 11.5 (12.5) | 15.6 (6.9–24.3) | over | 73% | -126 / -101 |
 
 ## Research modules (v2, unbacktested, display only)
 
@@ -87,7 +87,7 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Notes from the engine
 
-HOU is the market-anchored pick at 78% to win (range 70%–86%), confidence grade C (51/100). The independent model has CHI at 39% while the no-vig market has CHI at 20% with the headline weighting the model at lambda 0.10. Model and market disagree by 0.6 SD, which is flagged and widens the range; treat it as a reason to check inputs, not a signal. Expected margin is HOU by 9.8 (10–90: -26.0 to +7.0 CHI) and the expected total is 227.0 (10–90: 204–252); projected score CHI 113.7, HOU 117.4. Pace projects 103.2 possessions, +4.2 vs the league pace of 99.0; overtime probability 4.1%. The blended net-rating gap is -5.4 per 100 for CHI (player layer -2.1, results layer -13.0; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) HOU 1749 mi +0.5 pts (shown, not in model).
+HOU is the market-anchored pick at 78% to win (range 70%–86%), confidence grade C (51/100). The independent model has CHI at 39% while the no-vig market has CHI at 21% with the headline weighting the model at lambda 0.10. Model and market disagree by 0.6 SD, which is flagged and widens the range; treat it as a reason to check inputs, not a signal. Expected margin is HOU by 9.8 (10–90: -26.0 to +7.0 CHI) and the expected total is 227.0 (10–90: 204–252); projected score CHI 113.7, HOU 117.4. Pace projects 103.2 possessions, +4.2 vs the league pace of 99.0; overtime probability 4.1%. The blended net-rating gap is -5.4 per 100 for CHI (player layer -2.1, results layer -13.0; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) HOU 1749 mi +0.5 pts (shown, not in model).
 
 HOU at CHI already rules out Norman Powell (CHI) and Caleb Wilson (CHI), which is baked into every scenario. 1 player is listed Leonard Miller Day-To-Day, but the engine produced no if-plays/if-sits panels; the next refresh with player logs fills those deltas. Across 1 lineup scenarios the entropy is 0.00 bits; the most likely branch (100%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 5:30 PM ET (T-30m before the 6:00 PM ET tip).
 

@@ -1,8 +1,8 @@
 # DET at IND — Sun 5:00 PM ET
 
-Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T15:02:25.545Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: IND -1.5, total 218.5, ML IND -114 / DET -104 · opened IND +1.5, total 216.5
+**Line:** DraftKings: IND -1.5, total 218.5, ML IND -121 / DET +103 · opened IND +1.5, total 216.5
 
 **Venue / TV:** Gainbridge Fieldhouse · DAZN IND
 
@@ -10,7 +10,7 @@ Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors wit
 
 | | Model | Market |
 |---|---|---|
-| IND win chance | 51% (engine alone 53%) | 51% |
+| IND win chance | 53% (engine alone 53%) | 53% |
 | IND margin | +1.5 (80%: -14 to 17) | +1.5 |
 | Total | 218.8 (80%: 197–244) | 218.5 |
 | Score | IND 111.5 – DET 110.5 | |
@@ -71,18 +71,18 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Tyrese Haliburton (IND) | AST | 7.5 (6.5) | 3.7 (0.5–7) | under | 93% | +113 / -149 |
 | Ivica Zubac (IND) | REB | 11.5 (10.5) | 6.9 (2.6–11.1) | under | 92% | +106 / -140 |
-| Kevin Huerter (DET) | PTS | 10.5 | 14.6 (7.8–21.3) | over | 78% | -114 / -112 |
-| Ausar Thompson (DET) | AST | 6.5 | 4.5 (1.1–7.9) | under | 77% | +112 / -148 |
-| Ivica Zubac (IND) | PRA | 24.5 | 19.7 (11.2–28.3) | under | 76% | -125 / -105 |
-| Kevin Huerter (DET) | PRA | 17.5 | 22.1 (13.3–30.9) | over | 75% | -129 / -102 |
-| Duncan Robinson (DET) | PTS | 14.5 (13.5) | 19.2 (9.9–28.4) | over | 74% | -107 / -120 |
+| Tyrese Haliburton (IND) | AST | 6.5 | 3.7 (0.5–7) | under | 87% | -147 / +112 |
+| Kevin Huerter (DET) | PTS | 9.5 (10.5) | 14.6 (7.8–21.3) | over | 83% | -132 / +103 |
+| Ivica Zubac (IND) | PRA | 24.5 | 19.7 (11.2–28.3) | under | 76% | -119 / -111 |
+| Kevin Huerter (DET) | PRA | 17.5 | 22.1 (13.3–30.9) | over | 75% | -111 / -118 |
+| Duncan Robinson (DET) | PTS | 14.5 (13.5) | 19.2 (9.9–28.4) | over | 74% | -102 / -125 |
 | Duncan Robinson (DET) | PRA | 19.5 (18.5) | 25.2 (13.8–36.6) | over | 74% | -104 / -127 |
-| Tolu Smith (DET) | REB | 6.5 | 4.1 (0–10.3) | under | 72% | +112 / -147 |
+| Tolu Smith (DET) | REB | 6.5 | 4.1 (0–10.3) | under | 72% | +105 / -139 |
 | Ausar Thompson (DET) | PTS | 11.5 | 14.3 (7.8–20.8) | over | 71% | -109 / -117 |
-| Daniss Jenkins (DET) | PTS | 14.5 (15.5) | 17.5 (10.3–24.7) | over | 70% | -106 / -120 |
-| Tyrese Haliburton (IND) | PRA | 26.5 (25.5) | 22.1 (11.4–32.8) | under | 70% | -105 / -126 |
+| Daniss Jenkins (DET) | PTS | 14.5 (15.5) | 17.5 (10.3–24.7) | over | 70% | -121 / -106 |
+| Aaron Nesmith (IND) | AST | 1.5 | 2.5 (0–5.1) | over | 69% | -180 / +136 |
+| Tyrese Haliburton (IND) | REB | 2.5 (3.5) | 3.7 (0.5–6.8) | over | 69% | -175 / +132 |
 
 ## Research modules (v2, unbacktested, display only)
 
@@ -96,9 +96,9 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 ## Notes from the engine
 
-IND is the market-anchored pick at 51% to win (range 44%–58%), confidence grade B (61/100). The independent model has IND at 53% while the no-vig market has IND at 51% with the headline weighting the model at lambda 0.10. The gap is -0.0 SD, inside the disagreement threshold. Expected margin is IND by 1.5 (10–90: -14.0 to +17.0 IND) and the expected total is 218.8 (10–90: 197–244); projected score IND 111.5, DET 110.5. Pace projects 97.8 possessions, -1.2 vs the league pace of 99.0; overtime probability 5.9%. The blended net-rating gap is -1.0 per 100 for IND (player layer +0.8, results layer -5.0; the results layer carries more of it and the layers point in opposite directions). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) DET 583 mi +0.2 pts (shown, not in model).
+IND is the market-anchored pick at 53% to win (range 46%–60%), confidence grade B (61/100). The independent model has IND at 53% while the no-vig market has IND at 53% with the headline weighting the model at lambda 0.10. The gap is -0.0 SD, inside the disagreement threshold. Expected margin is IND by 1.5 (10–90: -14.0 to +17.0 IND) and the expected total is 218.8 (10–90: 197–244); projected score IND 111.5, DET 110.5. Pace projects 97.8 possessions, -1.2 vs the league pace of 99.0; overtime probability 5.9%. The blended net-rating gap is -1.0 per 100 for IND (player layer +0.8, results layer -5.0; the results layer carries more of it and the layers point in opposite directions). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) DET 583 mi +0.2 pts (shown, not in model).
 
-DET at IND already rules out Quenton Jackson (IND), Ben Sheppard (IND), Paul Reed (DET), Javonte Green (DET), Jalen Duren (DET), Cade Cunningham (DET) and Taurean Prince (DET), which is baked into every scenario. Tyrese Haliburton (IND) has a 70% play probability (market-implied 0%); IND win probability goes from 54% if he plays to 52% if he sits (+1.3 pts), the spread moves -0.4 and the total 0.0, with Braden Smith +4.3 min, +17.4 usage pts, +2.1 pts and Jalen Slawson +4.0 min, +24.5 usage pts, +2.0 pts absorbing the minutes if he sits. Across 2 lineup scenarios the entropy is 0.88 bits; the most likely branch (70%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 4:30 PM ET (T-30m before the 5:00 PM ET tip).
+DET at IND already rules out Quenton Jackson (IND), Ben Sheppard (IND), Paul Reed (DET), Javonte Green (DET), Jalen Duren (DET), Cade Cunningham (DET) and Taurean Prince (DET), which is baked into every scenario. Tyrese Haliburton (IND) has a 70% play probability (market-implied 18%); IND win probability goes from 54% if he plays to 52% if he sits (+1.3 pts), the spread moves -0.4 and the total 0.0, with Braden Smith +4.3 min, +17.4 usage pts, +2.1 pts and Jalen Slawson +4.0 min, +24.5 usage pts, +2.0 pts absorbing the minutes if he sits. Across 2 lineup scenarios the entropy is 0.88 bits; the most likely branch (70%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 4:30 PM ET (T-30m before the 5:00 PM ET tip).
 
 Top IND projections (mean [10–90]): Pascal Siakam 26.5 [23–31] MIN, 18.3 [11–26] PTS, 4.5 [1–8] REB, 2.8 [0–5] AST, 1.6 [0–4] 3PM; Kelly Oubre Jr. 28.5 [21–36] MIN, 14.8 [7–22] PTS, 4.3 [1–8] REB, 1.9 [0–4] AST, 1.6 [0–4] 3PM. Top DET projections (mean [10–90]): Isaiah Joe 29.1 [21–38] MIN, 19.2 [10–28] PTS, 3.8 [1–7] REB, 2.9 [0–6] AST, 3.1 [0–6] 3PM; Duncan Robinson 32.5 [23–43] MIN, 19.2 [10–28] PTS, 3.3 [0–6] REB, 2.7 [0–5] AST, 3.4 [1–6] 3PM. Biggest minute changes vs baseline: Cade Cunningham -35.8 (35.8 to 0.0), Paul Reed -22.3 (22.3 to 0.0) and Quenton Jackson -19.1 (19.1 to 0.0). Caps applied: Aaron Nesmith loses 1.7 min to blowout risk; Andrew Nembhard loses 1.7 min to blowout risk; Pascal Siakam loses 1.7 min to blowout risk; Kelly Oubre Jr. carries a 15% foul-trouble risk. No player prop lines are attached for DET at IND; a player-markets odds pull would add them as market context.
 

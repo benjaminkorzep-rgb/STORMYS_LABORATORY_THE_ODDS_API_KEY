@@ -1,8 +1,8 @@
 # TOR at OKC — Sun 3:30 PM ET
 
-Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
+Prepared 2026-12-13T15:02:25.545Z from ESPN data (free). Engine 1.0.0-priors with v2 research modules attached for display. **Unlocked prep, not a pick**: the live pick logger locks picks inside 6 hours of tip from the snapshot job's fresh lines.
 
-**Line:** DraftKings: OKC -4.5, total 223.5, ML OKC -185 / TOR +155 · opened OKC -5.5, total 224.5
+**Line:** DraftKings: OKC -5.5, total 222.5, ML OKC -197 / TOR +164 · opened OKC -5.5, total 224.5
 
 **Venue / TV:** Paycom Center · KSBI, Thunder App
 
@@ -10,12 +10,12 @@ Prepared 2026-12-13T11:21:17.101Z from ESPN data (free). Engine 1.0.0-priors wit
 
 | | Model | Market |
 |---|---|---|
-| OKC win chance | 62% (engine alone 55%) | 62% |
-| OKC margin | +4.2 (80%: -12 to 20) | +4.5 |
-| Total | 223.6 (80%: 201–250) | 223.5 |
+| OKC win chance | 63% (engine alone 55%) | 64% |
+| OKC margin | +5.1 (80%: -11 to 21) | +5.5 |
+| Total | 222.7 (80%: 200–249) | 222.5 |
 | Score | OKC 113 – TOR 111.3 | |
 
-**Spread lean:** TOR +4.5 at 50% · **Total lean:** Over 223.5 at 53% · **Forecast confidence:** B (58; describes sharpness, not betting edge)
+**Spread lean:** TOR +5.5 at 50% · **Total lean:** Over 222.5 at 53% · **Forecast confidence:** B (56; describes sharpness, not betting edge)
 
 ## Availability
 
@@ -70,33 +70,33 @@ Mean with 10th–90th percentile range. Minutes include blowout and foul risk.
 
 | Player | Market | Line (open) | Model | Lean | Model chance | Prices (unlabelled) |
 |---|---|---|---|---|---|---|
-| Jakob Poeltl (TOR) | REB | 8.5 | 5.6 (1.8–9.4) | under | 84% | -111 / -119 |
+| Aday Mara (OKC) | PTS | 9.5 | 14.6 (8–21.3) | over | 84% | -136 / +106 |
+| Jakob Poeltl (TOR) | REB | 8.5 | 5.6 (1.8–9.4) | under | 84% | -115 / -115 |
 | Kenrich Williams (OKC) | PTS | 7.5 | 11.7 (5.9–17.5) | over | 82% | -124 / -103 |
-| Aday Mara (OKC) | PTS | 10.5 (9.5) | 14.6 (8–21.3) | over | 79% | +108 / -138 |
-| Immanuel Quickley (TOR) | AST | 6.5 | 4.6 (1.2–8.1) | under | 76% | -138 / +105 |
-| Isaiah Hartenstein (OKC) | PTS | 7.5 | 10.5 (5–15.9) | over | 76% | -143 / +112 |
-| Alex Caruso (OKC) | PTS | 7.5 (8.5) | 11.1 (4.5–17.6) | over | 76% | -125 / -102 |
-| Shai Gilgeous-Alexander (OKC) | AST | 5.5 | 3.8 (0.7–6.9) | under | 76% | +110 / -145 |
-| Scottie Barnes (TOR) | AST | 5.5 | 3.9 (0.8–7) | under | 75% | -123 / -107 |
-| Shai Gilgeous-Alexander (OKC) | PRA | 40.5 (39.5) | 35.3 (24.6–46.1) | under | 73% | -125 / -106 |
+| Shai Gilgeous-Alexander (OKC) | PRA | 41.5 (39.5) | 35.3 (24.6–46.1) | under | 77% | -105 / -125 |
+| Immanuel Quickley (TOR) | AST | 6.5 | 4.6 (1.2–8.1) | under | 76% | -122 / -108 |
+| Isaiah Hartenstein (OKC) | PTS | 7.5 | 10.5 (5–15.9) | over | 76% | -145 / +113 |
+| Alex Caruso (OKC) | PTS | 7.5 (8.5) | 11.1 (4.5–17.6) | over | 76% | -132 / +104 |
+| Shai Gilgeous-Alexander (OKC) | AST | 5.5 | 3.8 (0.7–6.9) | under | 76% | +102 / -134 |
+| Scottie Barnes (TOR) | AST | 5.5 | 3.9 (0.8–7) | under | 75% | -127 / -103 |
 | Allen Graves (TOR) | PTS | 7.5 | 10.7 (4–17.5) | over | 73% | -123 / -104 |
-| Shai Gilgeous-Alexander (OKC) | PTS | 31.5 (29.5) | 27.6 (18.5–36.7) | under | 71% | -103 / -124 |
-| Scottie Barnes (TOR) | PRA | 37.5 (39.5) | 33.3 (22.9–43.6) | under | 70% | -122 / -108 |
+| Shai Gilgeous-Alexander (OKC) | PTS | 31.5 (29.5) | 27.6 (18.5–36.7) | under | 71% | -106 / -120 |
+| Scottie Barnes (TOR) | PRA | 37.5 (39.5) | 33.3 (22.9–43.6) | under | 70% | -112 / -118 |
 
 ## Research modules (v2, unbacktested, display only)
 
 - Team ratings: OKC +2 margin, 55% win, total 225.1.
 - Elo: OKC 68% win, OKC by 4.8.
-- Score distribution: OKC 62% win, overtime 5%.
+- Score distribution: OKC 65% win, overtime 5%.
 - Pace: 111.6 possessions (80%: 104.9–118.3).
 - Biggest four-factor edge: TOR eFG% (TOR 0.535, OKC allows 0.515).
-- Blowout risk (15+): 28%.
+- Blowout risk (15+): 29%.
 - Spot, OKC: Early tip.
 - Spot, TOR: Early tip.
 
 ## Notes from the engine
 
-OKC is the market-anchored pick at 62% to win (range 54%–69%), confidence grade B (58/100). The independent model has OKC at 55% while the no-vig market has OKC at 62% with the headline weighting the model at lambda 0.10. The gap is -0.2 SD, inside the disagreement threshold. Expected margin is OKC by 4.2 (10–90: -12.0 to +20.0 OKC) and the expected total is 223.6 (10–90: 201–250); projected score OKC 113.0, TOR 111.3. Pace projects 101.7 possessions, +2.7 vs the league pace of 99.0; overtime probability 5.7%. The blended net-rating gap is -0.3 per 100 for OKC (player layer 0.0, results layer -0.6; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) TOR 733 mi +0.2 pts (shown, not in model).
+OKC is the market-anchored pick at 63% to win (range 55%–70%), confidence grade B (56/100). The independent model has OKC at 55% while the no-vig market has OKC at 64% with the headline weighting the model at lambda 0.10. The gap is -0.3 SD, inside the disagreement threshold. Expected margin is OKC by 5.1 (10–90: -11.0 to +21.0 OKC) and the expected total is 222.7 (10–90: 200–249); projected score OKC 113.0, TOR 111.3. Pace projects 101.7 possessions, +2.7 vs the league pace of 99.0; overtime probability 5.2%. The blended net-rating gap is -0.3 per 100 for OKC (player layer 0.0, results layer -0.6; the results layer carries more of it and the layers agree on direction). Context: League home-court advantage home +2.0 pts; Rest-day differential (per day, cap 3) 1 vs 1 days 0.0 pts; Travel miles last 72h (per 1,000) TOR 733 mi +0.2 pts (shown, not in model).
 
 TOR at OKC already rules out Jalen Williams (OKC), Thomas Sorber (OKC), Cason Wallace (OKC), Chet Holmgren (OKC), Kawhi Leonard (TOR) and Trayce Jackson-Davis (TOR), which is baked into every scenario. Collin Murray-Boyles (TOR) has a 70% play probability; OKC win probability goes from 55% if he plays to 55% if he sits (+0.1 pts), the spread moves 0.0 and the total 0.0, with Alijah Martin +5.3 min, +12.7 usage pts, +2.5 pts and Jamal Shead +3.1 min, +7.3 usage pts, +1.6 pts absorbing the minutes if he sits. Across 2 lineup scenarios the entropy is 0.88 bits; the most likely branch (70%) is everyone available. Statuses resolve on the clock: the next official injury report slot is 12:15 PM ET and lineups are typically confirmed around 3:00 PM ET (T-30m before the 3:30 PM ET tip).
 
