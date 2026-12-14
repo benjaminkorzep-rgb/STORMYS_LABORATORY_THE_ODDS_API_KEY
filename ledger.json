@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-13T14:36:29.504Z",
+ "updatedAt": "2026-12-14T05:19:59.992Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -654,7 +654,116 @@
    "book": "ESPN BET"
   }
  },
- "grades": [],
+ "grades": [
+  {
+   "id": "42164ecfce9d1f76",
+   "result": "win",
+   "actual": 13,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "9a29846fa43760ae",
+   "result": "loss",
+   "actual": 8,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "b5d66bd173e4d01c",
+   "result": "loss",
+   "actual": 6,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "ebba23f6d7b4cd22",
+   "result": "win",
+   "actual": 18,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "e20d07a3c95dcfc3",
+   "result": "win",
+   "actual": 11,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "8ce487f9048f3282",
+   "result": "loss",
+   "actual": 6,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "9fbb5cbb496061d2",
+   "result": "void",
+   "actual": null,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "0cb1ef0eed1ac444",
+   "result": "loss",
+   "actual": 16,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "583154ab5c32a6b1",
+   "result": "win",
+   "actual": 17,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "ab07873857f29851",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "5c399fa741edd6a5",
+   "result": "win",
+   "actual": 17,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "76a1a7876348b5c4",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "c92f2e7310dc80aa",
+   "result": "void",
+   "actual": null,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "e0717d5eb660f79e",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "db946b54657eedca",
+   "result": "loss",
+   "actual": 3,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "830f51de8459c2df",
+   "result": "loss",
+   "actual": 12,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "21ca52cfc9b02242",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  },
+  {
+   "id": "69e25b6ce0656f18",
+   "result": "win",
+   "actual": 22,
+   "gradedUtc": "2026-12-14T05:19:59.992Z"
+  }
+ ],
  "log": [
   {
    "at": "2026-12-13T14:36:29.504Z",
@@ -665,6 +774,11 @@
     "held:minutes": 22,
     "held:status": 1
    }
+  },
+  {
+   "at": "2026-12-14T05:19:59.992Z",
+   "op": "grade",
+   "added": 18
   }
  ]
 }
