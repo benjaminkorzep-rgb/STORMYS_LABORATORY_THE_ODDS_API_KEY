@@ -1,0 +1,29 @@
+{
+  "frozenAt": "2026-12-15T06:55:00Z",
+  "rule": "Frozen before any challenger is built. Thresholds and splits may not change after results are seen.",
+  "data": "Only real archived pre-lock lines (last line and price before tip) with the player's actual box-score number. No estimated lines.",
+  "splits": {
+    "tune": "games before 2026-11-24 (ET game day)",
+    "outOfSample": "games 2026-11-24 to 2026-12-14, touched once per finalist",
+    "pinnacleCrossCheck": "Pinnacle 2026-10-24..31 is tune-period only"
+  },
+  "staking": "1 unit flat per pick at the archived closing decimal price; pushes return stake; DNP/void dropped",
+  "cases": [
+    {"id": "C1", "what": "OOS flat ROI, all picks", "pass": "> 0 with 95% bootstrap CI reported"},
+    {"id": "C2", "what": "OOS ROI target the user asked for", "pass": ">= +18%"},
+    {"id": "C3", "what": "OOS pick count", "pass": ">= 200 picks, else result is 'too small to judge'"},
+    {"id": "C4", "what": "OOS log loss of the strategy's probability vs the no-vig closing price", "pass": "lower than market"},
+    {"id": "C5", "what": "ROI per market: pts, reb, ast, fg3m, pra (each >= 30 picks)", "pass": "no market below -10%"},
+    {"id": "C6", "what": "ROI per side: overs, unders", "pass": "both reported; edge not from one side only by accident"},
+    {"id": "C7", "what": "ROI by edge bucket (top third vs bottom third)", "pass": "top third >= bottom third (monotone signal)"},
+    {"id": "C8", "what": "Price stress: every price 2% worse", "pass": "ROI still > 0"},
+    {"id": "C9", "what": "Timing stress: bet at the opening line and price instead of the close", "pass": "reported"},
+    {"id": "C10", "what": "Remove the 5 biggest winning days", "pass": "ROI still > 0"},
+    {"id": "C11", "what": "Week-by-week OOS ROI", "pass": "positive in at least 2 of 3 weeks"},
+    {"id": "C12", "what": "Random-pick baseline on the same lines (1000 shuffles)", "pass": "strategy ROI above the 95th percentile"},
+    {"id": "C13", "what": "Bet-every-line baseline", "pass": "strategy beats it"},
+    {"id": "C14", "what": "Low-minutes / bench players (projected < 20 min)", "pass": "reported separately, not hiding losses"},
+    {"id": "C15", "what": "Leakage audit: every feature dated strictly before tip", "pass": "assert passes for 100% of picks"},
+    {"id": "C16", "what": "Tune vs OOS gap", "pass": "OOS ROI within 10 points of tune ROI (else overfit)"}
+  ]
+}
