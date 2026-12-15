@@ -1,0 +1,172 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Goggle$</title>
+<meta name="description" content="NBA player props compared with the live market. Research only.">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Goggle$">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>:root{color-scheme:dark;--bg:#0b0f14;--card:#121922;--card2:#0f151d;--fg:#e8edf3;--mute:#8a97a8;--line:#1f2a36;--gold:#ffd34d;--pos:#19e38b;--neg:#ff6b6b;--blue:#5fb3ff;--amber:#ffb547;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overscroll-behavior-y:none;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+small,.mute{color:var(--mute)}.pos{color:var(--pos)}.neg{color:var(--neg)}a{color:var(--blue)}
+.small{font-size:12px}
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:20;padding:calc(var(--st) + 8px) calc(14px + var(--sr)) 8px calc(14px + var(--sl));background:rgba(11,15,20,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.bar-top h1{margin:0;font-size:21px;color:var(--gold);letter-spacing:-.3px}
+.bar-top .meta{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.bar-top .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp.ok{color:var(--pos)}.stamp.amber{color:var(--amber)}.stamp.red{color:var(--neg)}
+#refresh{min-width:44px;min-height:44px;border-radius:22px;background:var(--card);display:grid;place-items:center;font-size:20px}
+#err{margin:8px 14px;padding:10px 12px;border-radius:12px;background:#2a1717;color:#ffb3b3;font-size:13px}
+/* main */
+main{padding:10px calc(12px + var(--sr)) calc(84px + var(--sb)) calc(12px + var(--sl));max-width:720px;margin:0 auto}
+h2{font-size:19px;margin:18px 2px 8px;display:flex;align-items:baseline;gap:8px}h2 small{font-size:14px;font-weight:500}
+h3{font-size:15px;margin:18px 0 6px}
+.empty{color:var(--mute);padding:18px 4px;text-align:center}
+.summary{background:var(--card);border-radius:16px;padding:10px 14px;margin-top:4px}
+.summary p{margin:6px 0;font-size:14px}.summary .warn{color:var(--amber)}
+/* filters */
+.filters{margin:10px -12px 0;padding:0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 0 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:36px;padding:7px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.selects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.selects label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:3px}
+select{appearance:none;-webkit-appearance:none;font-size:16px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;width:100%}
+input[type=search]{width:100%;font-size:16px;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-top:6px;-webkit-appearance:none}
+/* cards */
+.list{display:flex;flex-direction:column;gap:10px}
+.pick,.game{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:44px}
+.pick:active,.game:active{transform:scale(.985);background:#16202b}
+.pick.held{background:var(--card2);opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.who{display:flex;flex-direction:column;min-width:0}.who b{font-size:16px}.who small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.score{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 6px;border-radius:12px;background:#0b0f14;line-height:1.1}
+.score b{font-size:20px}.score small{font-size:11px;color:inherit;opacity:.85}
+.call{margin:8px 0 6px;font-size:17px}.call.big{font-size:21px;margin:10px 0}
+.side{font-weight:800;letter-spacing:.3px}.side.over{color:var(--pos)}.side.under{color:var(--blue)}
+.price{color:var(--mute);font-size:14px;margin-left:4px}
+.nums{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute)}.nums b{color:var(--fg)}
+.bars{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.bar{height:5px;border-radius:3px}.bar.g{background:var(--gold)}.bar.m{background:#3b4a5c}
+.reason{margin-top:8px;font-size:13px;color:var(--amber)}
+.live{color:var(--neg);font-weight:700}
+.more{display:block;width:100%;margin:12px 0;min-height:46px;border-radius:14px;background:var(--card);text-align:center;color:var(--blue)}
+.w-Elite{color:var(--gold)}.w-Strong{color:var(--pos)}.w-Solid{color:#53d6a0}.w-Lean{color:var(--blue)}.w-Thin,.w-Pass,.w-Held{color:var(--mute)}
+details{background:var(--card2);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:0 12px}
+details>summary{list-style:none;min-height:48px;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"›";transform:rotate(90deg);color:var(--mute);font-size:20px;transition:transform .2s}
+details[open]>summary::after{transform:rotate(270deg)}
+details .list{padding-bottom:12px}
+details.player>summary{font-weight:400}details.player .top{flex:1;align-items:center}
+.reasons p{margin:0 0 10px;font-size:14px}
+.prod{margin:0 0 12px;padding-left:22px}.prod li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.prod li span{flex:1}
+/* info */
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--card);border-radius:12px;padding:9px 10px;min-width:0}.kv small{display:block;font-size:11.5px;margin-bottom:2px}.kv b{font-size:15.5px;word-break:break-word}
+.prose{font-size:14px;overflow-wrap:anywhere}.prose ol,.prose ul{padding-left:20px}.prose li{margin:6px 0}.prose table{width:100%;font-size:12.5px;border-collapse:collapse;display:block;overflow-x:auto}.prose td,.prose th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+.src p,.ev p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.src p span,.ev p span{color:var(--mute);flex:0 0 38%}.ev p b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.disclaimer{margin:20px 0;text-align:center;color:var(--mute);font-size:13px}
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);padding:6px calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl));background:rgba(11,15,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--mute);font-size:11px}
+.tabs button span{font-size:20px;line-height:1}
+.tabs button.on{color:var(--gold)}
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:calc(100% - var(--st) - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#0e141b;border-radius:20px 20px 0 0;z-index:31;transform:translateY(105%);transition:transform .25s ease;padding:8px calc(16px + var(--sr)) calc(24px + var(--sb)) calc(16px + var(--sl));max-width:720px;margin:0 auto}
+body.sheet-open{overflow:hidden}
+body.sheet-open #scrim{opacity:1;pointer-events:auto}body.sheet-open #sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#2c3947;margin:2px auto 6px}
+.close{position:absolute;right:calc(10px + var(--sr));top:8px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--mute);font-size:18px}
+.sh-head{padding-right:44px}.sh-head b{font-size:20px;display:block}.sh-head small{font-size:13px}
+.score-row{display:flex;align-items:center;gap:12px}.score-row .reason{margin:0}
+.verdict{background:var(--card);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14.5px}
+.range{margin:14px 0 4px}.range small{font-size:12px}
+.track{position:relative;height:34px;margin:22px 0 8px;background:#18212c;border-radius:8px}
+.band{position:absolute;top:8px;bottom:8px;background:rgba(95,179,255,.45);border-radius:6px}
+.med{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1px;background:#fff;border-radius:2px}
+.ln{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:var(--gold);border-radius:2px}
+.ln span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;color:var(--gold);margin-bottom:2px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}.ladder span{background:var(--card);border-radius:10px;padding:6px 9px;font-size:13px}.ladder span.on{outline:1px solid var(--gold)}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.flag{font-size:12px;padding:4px 9px;border-radius:10px;background:var(--card)}
+.flag.k-bad{color:var(--neg)}.flag.k-warn{color:var(--amber)}.flag.k-good{color:var(--pos)}.flag.k-info{color:var(--blue)}
+#sheet ul{padding-left:20px;margin:4px 0}#sheet li{margin:5px 0;font-size:14px}
+@media (min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="bar-top"><h1>Goggle$</h1><div class="meta"><small id="slate"></small><small id="stamp" class="stamp">Loading…</small></div><button id="refresh" aria-label="Refresh">↻</button></header>
+<div id="err" hidden></div>
+<main id="view"><p class="empty">Loading tonight's lines…</p></main>
+<nav class="tabs">
+<button data-tab="picks"><span>★</span>Picks</button><button data-tab="games"><span>◷</span>Games</button><button data-tab="markets"><span>▤</span>Markets</button><button data-tab="players"><span>⌕</span>Players</button><button data-tab="info"><span>ⓘ</span>Info</button>
+</nav>
+<div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"></div>
+<script>(()=>{var pe=Object.defineProperty;var ue=(e,t)=>{for(var s in t)pe(e,s,{get:t[s],enumerable:!0})};var Q={};ue(Q,{DEFAULT_UI:()=>se,HOLD_HELP:()=>Y,MARKET_ORDER:()=>E,SHORT:()=>O,WORD_ORDER:()=>$e,ageLabel:()=>b,ageMinutes:()=>v,esc:()=>he,factValue:()=>ge,filterRows:()=>x,fmtEdge:()=>R,fmtEv:()=>B,fmtOdds:()=>g,fmtPct:()=>u,fmtSlateDate:()=>q,fmtTimeET:()=>k,gameLabel:()=>S,groupBy:()=>y,heldReason:()=>T,lineMove:()=>W,marketsPresent:()=>A,normalizeUi:()=>Z,parseTime:()=>f,rangeGeometry:()=>K,reconcileUi:()=>J,searchPlayers:()=>V,sortRows:()=>$,splitRows:()=>w,staleLevel:()=>I,summary:()=>z});var E=["pts","reb","ast","fg3m","pra","pr","pa","ra","stl","blk","tov","stlblk"],O={pts:"PTS",reb:"REB",ast:"AST",fg3m:"3PM",pra:"PRA",pr:"P+R",pa:"P+A",ra:"R+A",stl:"STL",blk:"BLK",tov:"TOV",stlblk:"STL+BLK"},se={tab:"picks",market:"all",game:"all",side:"any",minScore:0,sort:"score"},he=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function f(e){if(!e)return NaN;let t=/T\d\d:\d\dZ$/.test(e)?e.replace(/Z$/,":00Z"):e;return Date.parse(t)}function u(e){if(e==null||!Number.isFinite(e))return"\u2013";let t=Math.round(e*100);return t<=0&&e>0?"<1%":t>=100&&e<1?">99%":`${t}%`}var R=e=>e==null||!Number.isFinite(e)?"\u2013":`${e>0?"+":""}${(e*100).toFixed(1)} pts`,B=e=>e==null||!Number.isFinite(e)?"\u2013":`${e>0?"+":""}${Math.round(e*100)}%`;function g(e){if(e==null||e==="")return"\u2013";let t=Number(e);return Number.isFinite(t)?t>0?`+${t}`:`${t}`:String(e)}function k(e){let t=f(e);return Number.isFinite(t)?new Date(t).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})+" ET":"\u2013"}function q(e){let t=String(e||"").replace(/-/g,"").match(/^(\d{4})(\d{2})(\d{2})$/);return t?new Date(Date.UTC(+t[1],+t[2]-1,+t[3],12)).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}):e||""}function v(e,t=Date.now()){let s=f(e);return Number.isFinite(s)?Math.max(0,Math.round((t-s)/6e4)):null}function b(e){if(e==null)return"time unknown";if(e<1)return"just now";if(e<60)return`${e} min ago`;let t=Math.floor(e/60);return t<48?`${t} h ${e%60} min ago`:`${Math.floor(t/24)} days ago`}var I=e=>e==null||e>30?"red":e>10?"amber":"ok",$e={Elite:6,Strong:5,Solid:4,Lean:3,Thin:2,Pass:1,Held:0};function w(e){let t=[],s=[];for(let o of e||[])(o.verdict==="ranked"?t:s).push(o);return{ranked:t,held:s}}function x(e,t={}){let s=(t.q||"").trim().toLowerCase();return(e||[]).filter(o=>(!t.market||t.market==="all"||o.stat===t.market)&&(!t.game||t.game==="all"||o.e===t.game)&&(!t.side||t.side==="any"||o.side===t.side)&&(!(t.minScore>0)||(o.score??0)>=t.minScore)&&(!s||`${o.player} ${o.team} ${o.matchup} ${o.short} ${o.statLabel}`.toLowerCase().includes(s)))}function $(e,t="score"){let s=[...e||[]],o=n=>{let l=f(n.tip);return Number.isFinite(l)?l:1/0};return t==="edge"?s.sort((n,l)=>(l.edge??-9)-(n.edge??-9)||(l.score??0)-(n.score??0)):t==="tip"?s.sort((n,l)=>o(n)-o(l)||(l.score??0)-(n.score??0)):s.sort((n,l)=>(l.score??0)-(n.score??0)||(l.edge??-9)-(n.edge??-9)),s}function A(e){let t=new Set((e||[]).map(s=>s.stat));return E.filter(s=>t.has(s))}function y(e,t){let s=new Map;for(let o of e||[]){let n=t(o);s.has(n)||s.set(n,[]),s.get(n).push(o)}return s}var te=e=>String(e||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();function V(e,t){let s=te(t).trim(),o=y(e,l=>l.pid),n=[];for(let[,l]of o){let c=l[0];if(s&&!te(`${c.player} ${c.team} ${c.matchup}`).includes(s))continue;let r=$(l,"score")[0];n.push({pid:c.pid,player:c.player,team:c.team,matchup:c.matchup,e:c.e,rows:$(l,"score"),best:r.score??0,ranked:l.filter(m=>m.verdict==="ranked").length})}return n.sort((l,c)=>c.ranked-l.ranked||c.best-l.best||l.player.localeCompare(c.player))}function S(e){return e?e.state==="post"?"Final":e.state==="in"?e.detail||"Live":k(e.date):""}function T(e){if(e.heldReason)return e.heldReason;let t=e.flags||[];return(t.find(s=>s.k==="bad")||t.find(s=>s.k==="warn")||t[0]||{t:"Too many risk flags"}).t}var Y={"Pregame line, game live":"The book stopped moving this pregame line after tip-off, so its price no longer reflects the game.","Market moving against":"The line or price has moved away from this side since it opened.","Not playing":"The player is listed out or not active.","Minutes models split":"Our two minutes projections disagree by more than 4 minutes.","Model and market far apart":"The model and the market disagree by more than 30 points, which usually means the model is missing something."};function ge(e,t){let s=(e.card?.facts||[]).find(o=>o.k===t);return s?s.v:null}function K(e,t){if(!e||e.p10==null||e.p90==null||t==null)return null;let s=Math.min(e.p10,t),o=Math.max(e.p90,t),n=Math.max(1,(o-s)*.12),l=s-n,c=o+n,r=c-l||1,m=C=>Math.round((C-l)/r*1e3)/10;return{p10:m(e.p10),p90:m(e.p90),median:m(e.median??e.mean),line:m(t),min:l,max:c}}function W(e){let t=e.openLine!=null&&e.openLine!==e.line,s=e.pOver!=null&&e.pOverOpen!=null?e.pOver-e.pOverOpen:null,o=s==null?null:(e.side==="over"?s>.005:s<-.005)?"toward":Math.abs(s)<=.005?"flat":"away";return{moved:t,from:e.openLine,to:e.line,overFrom:e.pOverOpen,overTo:e.pOver,toward:o}}function z(e){let t=e?.funnel||{},{ranked:s}=w(e?.rows||[]),o=s.filter(m=>(m.score??0)>=50).length,n=e?.modelWeight??.35,l=e?.record,c=[`${(t.twoWayOffers??0).toLocaleString("en-US")} props priced from ${(t.itemsRead??0).toLocaleString("en-US")} ESPN BET prices across ${(e?.games||[]).length} games.`,`${s.length} ranked, ${t.held??0} held back for risk, ${t.out??0} ruled out. ${o} score Solid (50) or better.`],r=l?.modelLogLoss!=null?`Unproven: on ${l.graded} graded picks the model scored ${l.modelLogLoss} against the market's ${l.marketLogLoss} (lower is better), so each chance is ${Math.round(n*100)}% model and ${Math.round((1-n)*100)}% market. Treat edges as leads to check.`:`Each chance is ${Math.round(n*100)}% model and ${Math.round((1-n)*100)}% market. Treat edges as leads to check.`;return{lines:c,unproven:r,ranked:s.length,solid:o}}function Z(e){let t={...se,...e&&typeof e=="object"?e:{}};return["picks","games","markets","players","info"].includes(t.tab)||(t.tab="picks"),["any","over","under"].includes(t.side)||(t.side="any"),["score","edge","tip"].includes(t.sort)||(t.sort="score"),t.minScore=[0,35,50,65].includes(Number(t.minScore))?Number(t.minScore):0,t}function J(e,t){let s={...e};return s.market!=="all"&&!A(t?.rows).includes(s.market)&&(s.market="all"),s.game!=="all"&&!(t?.games||[]).some(o=>o.id===s.game)&&(s.game="all"),s}var fe="https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/goggles-lines/report.json",oe="goggles.payload.v1",le="goggles.ui.v1",M=60,p=e=>document.querySelector(e),{esc:a}=Q,i=null,d=Z(ie(le)),h=M,P=!1,D=!1,X="";function ie(e){try{return JSON.parse(localStorage.getItem(e)||"null")}catch{return null}}function re(e,t){try{localStorage.setItem(e,JSON.stringify(t))}catch{}}var ce=e=>`w-${String(e||"Pass").replace(/[^A-Za-z]/g,"")}`,ee=e=>e.side?e.side.toUpperCase():"",de=e=>(i?.games||[]).find(t=>t.id===e);function G(e){let t=de(e.e),s=e.gameState==="in"?`<span class="live">LIVE</span> ${a(S(t))}`:e.gameState==="post"?"Final":a(k(e.tip)),o=e.verdict==="held",n=e.pSide!=null&&e.pMkt!=null?`<div class="bars"><div class="bar g" style="width:${Math.round(e.pSide*100)}%"></div><div class="bar m" style="width:${Math.round(e.pMkt*100)}%"></div></div>`:"";return`<button class="pick ${o?"held":""}" data-id="${a(e.id)}">
+  <div class="top"><div class="who"><b>${a(e.player)}</b><small>${a(e.team)} \xB7 ${a(e.matchup)} \xB7 ${s}</small></div>
+  <div class="score ${ce(e.word)}"><b>${o?"\u2013":e.score}</b><small>${a(e.word)}</small></div></div>
+  <div class="call"><span class="side ${a(e.side)}">${ee(e)}</span> <b>${a(e.line)}</b> ${a(e.short)} <span class="price">${a(g(e.price))}</span></div>
+  <div class="nums"><span>Goggle$ <b>${u(e.pSide)}</b></span><span>Market <b>${u(e.pMkt)}</b></span><span class="${(e.edge??0)>0?"pos":"neg"}">${R(e.edge)}</span></div>
+  ${n}${o?`<div class="reason">Held: ${a(T(e))}</div>`:""}</button>`}function ve(e,t){if(!e.length)return`<p class="empty">${a(t)}</p>`;let s=e.length>h?`<button class="more" data-more="1">Show ${Math.min(M,e.length-h)} more of ${e.length-h}</button>`:"";return`<div class="list">${e.slice(0,h).map(G).join("")}</div>${s}`}function ae(e,t,s){return`<div class="chips" role="tablist">${t.map(([o,n])=>`<button class="chip ${String(s)===String(o)?"on":""}" data-f="${e}" data-v="${a(o)}">${a(n)}</button>`).join("")}</div>`}function be(e,{showGame:t=!0}={}){let s=A(e),o=(i.games||[]).filter(n=>e.some(l=>l.e===n.id));return`<div class="filters">
+  ${ae("market",[["all","All markets"],...s.map(n=>[n,O[n]])],d.market)}
+  ${t&&o.length>1?ae("game",[["all","All games"],...o.map(n=>[n.id,n.matchup])],d.game):""}
+  <div class="selects">
+    <label>Side<select data-s="side">${[["any","Any"],["over","Over"],["under","Under"]].map(([n,l])=>`<option value="${n}" ${d.side===n?"selected":""}>${l}</option>`).join("")}</select></label>
+    <label>Score<select data-s="minScore">${[[0,"Any"],[35,"35+"],[50,"50+"],[65,"65+"]].map(([n,l])=>`<option value="${n}" ${d.minScore===n?"selected":""}>${l}</option>`).join("")}</select></label>
+    <label>Sort<select data-s="sort">${[["score","Score"],["edge","Edge"],["tip","Tip time"]].map(([n,l])=>`<option value="${n}" ${d.sort===n?"selected":""}>${l}</option>`).join("")}</select></label>
+  </div></div>`}function ne(){let{ranked:e,held:t}=w(i.rows),s=z(i),o={market:d.market,game:d.game,side:d.side,minScore:d.minScore},n=$(x(e,o),d.sort),l=$(x(t,{...o,minScore:0}),d.sort),c=[...y(l,r=>T(r))].sort((r,m)=>m[1].length-r[1].length);return`<section class="summary">${s.lines.map(r=>`<p>${a(r)}</p>`).join("")}<p class="warn">${a(s.unproven)}</p></section>
+  ${be([...e,...t])}
+  <h2>Ranked <small>${n.length}</small></h2>
+  ${ve(n,e.length?"No ranked props match these filters.":"Nothing ranked right now. During live games most pregame lines are held back; the next slate ranks once lines post.")}
+  <details class="heldbox" ${D?"open":""}><summary>Held back for risk <small>${l.length}</small></summary>
+  <div class="reasons">${c.map(([r,m])=>`<p><b>${a(r)}</b> \xB7 ${m.length}<br><small>${a(Y[r]||"")}</small></p>`).join("")}</div>
+  ${D?`<div class="list">${l.slice(0,120).map(G).join("")}</div>${l.length>120?'<p class="empty">Showing the top 120. Use the filters or the Players tab to find the rest.</p>':""}`:""}</details>`}function Le(){let e=[...i.games||[]].sort((t,s)=>({in:0,pre:1,post:2})[t.state]-{in:0,pre:1,post:2}[s.state]||f(t.date)-f(s.date));return`<h2>Games <small>${e.length}</small></h2><div class="list">${e.map(t=>{let s=i.rows.filter(l=>l.e===t.id),o=s.filter(l=>l.verdict==="ranked"),n=$(o,"score")[0];return`<button class="game" data-game="${a(t.id)}"><div class="top"><b>${a(t.matchup)}</b><span class="${t.state==="in"?"live":"mute"}">${a(S(t))}</span></div>
+    <small>${a(t.spread||"No spread")}${t.total!=null?` \xB7 total ${a(t.total)}`:""}${t.pBlowout!=null?` \xB7 blowout risk ${u(t.pBlowout)}`:""}</small>
+    <div class="nums"><span>${s.length} props</span><span>${o.length} ranked</span>${n?`<span>Best: ${a(n.player)} ${ee(n)} ${a(n.line)} ${a(n.short)}</span>`:""}</div>
+    ${t.lines?"":'<small class="neg">No ESPN BET lines read for this game</small>'}</button>`}).join("")}</div>`}function ke(){let{ranked:e}=w(i.rows),t=y($(e,"score"),o=>o.stat),s=E.filter(o=>t.has(o));return s.length?`<h2>Markets</h2>${s.map(o=>{let n=t.get(o),l=n[0].statLabel;return`<details class="mkt"><summary>${a(l)} <small>${n.length} ranked \xB7 best ${n[0].score}</small></summary><div class="list">${n.slice(0,40).map(G).join("")}</div></details>`}).join("")}`:'<h2>Markets</h2><p class="empty">No ranked props right now.</p>'}function we(){let e=V(i.rows,X),t=Object.entries(i.production||{}).filter(([,s])=>s.length);return`<input id="q" type="search" placeholder="Search player, team or game" value="${a(X)}" autocomplete="off" autocorrect="off" spellcheck="false">
+  <h2>Players <small>${e.length}</small></h2>
+  <div class="list">${e.slice(0,h).map(s=>`<details class="player"><summary><div class="top"><div class="who"><b>${a(s.player)}</b><small>${a(s.team)} \xB7 ${a(s.matchup)}</small></div><small>${s.rows.length} props \xB7 ${s.ranked} ranked</small></div></summary><div class="list">${s.rows.map(G).join("")}</div></details>`).join("")}</div>
+  ${e.length>h?'<button class="more" data-more="1">Show more players</button>':""}
+  <h2>Projected production</h2><p class="mute">Who the engine expects to produce most tonight, regardless of any line. This is not betting value; the price decides that.</p>
+  ${t.map(([s,o])=>`<details class="mkt"><summary>${a(O[s]||s)}</summary><ol class="prod">${o.map(n=>`<li><span>${a(n.name)} <small>${a(n.team)}</small></span><b>${a(n.mean)}</b><small>${n.min!=null?a(n.min)+" min":""}</small></li>`).join("")}</ol></details>`).join("")}`}function ye(){let e=i.ages||{},t=Object.entries(i.sources||{});return`<h2>Freshness</h2><div class="kv">
+  <div><small>Lines read</small><b>${a(b(v(i.linesAt)))}</b></div>
+  <div><small>Projections</small><b>${a(b(v(i.snapshotAt)))}</b></div>
+  <div><small>Season logs</small><b>${a(b(v(i.logsAt)))}</b></div>
+  <div><small>Page built</small><b>${a(b(v(i.at)))}</b></div></div>
+  <p class="mute">At build time: lines ${a(e.lines??"\u2013")} min old, projections ${a(e.snapshot??"\u2013")} min, logs ${a(e.logs??"\u2013")} min. The feed reads every 2 minutes on game days, starting 10 AM, 3:30 PM and 9 PM ET.</p>
+  <h2>How the number is made</h2><div class="prose">${i.methodHtml||""}</div>
+  <h2>Validation and known weaknesses</h2><div class="prose">${i.validationHtml||""}</div>
+  <h2>Sources this read</h2><div class="src">${t.map(([s,o])=>`<p><span>${a(s)}</span><b class="${o.status===200?"pos":"neg"}">${a(o.status)}</b></p>`).join("")}</div>
+  <p class="mute">${a(i.dfsCount??0)} PrizePicks/Underdog lines and ${a(i.marketsCount??0)} Kalshi/Polymarket NBA markets read. All free and public; no accounts, keys or paid data.</p>
+  <p class="disclaimer">Research only. Goggle$ never places or links to bets.</p>`}function Se(e){let t=e.card||{},s=e.model||{},o=K(s,e.line),n=W(e),l=(r,m)=>r?.length?`<ul>${r.map(C=>`<li>${a(C)}</li>`).join("")}</ul>`:`<p class="mute">${m}</p>`,c=(e.flags||[]).map(r=>`<span class="flag k-${a(r.k)}">${a(r.t)}</span>`).join("");return`<div class="grab"></div><button class="close" data-close="1" aria-label="Close">\u2715</button>
+  <div class="sh-head"><b>${a(e.player)}</b><small>${a(e.team)} \xB7 ${a(e.matchup)} \xB7 ${a(e.gameState==="in"?"LIVE "+S(de(e.e)):e.gameState==="post"?"Final":k(e.tip))}</small>
+  <div class="call big"><span class="side ${a(e.side)}">${ee(e)}</span> <b>${a(e.line)}</b> ${a(e.statLabel)} <span class="price">${a(g(e.price))}</span></div>
+  <div class="score-row"><span class="score ${ce(e.word)}"><b>${e.verdict==="held"?"\u2013":e.score}</b><small>${a(e.word)}</small></span>${e.verdict==="held"?`<span class="reason">Held: ${a(T(e))}</span>`:""}</div></div>
+  <p class="verdict">${a(e.why?.[0]||"")}</p>
+  <div class="kv">
+   <div><small>Goggle$ chance</small><b>${u(e.pSide)}</b></div><div><small>Market chance (no vig)</small><b>${u(e.pMkt)}</b></div>
+   <div><small>Edge</small><b class="${(e.edge??0)>0?"pos":"neg"}">${R(e.edge)}</b></div><div><small>Expected return at ${a(g(e.price))}</small><b class="${(e.ev??0)>0?"pos":"neg"}">${B(e.ev)}</b></div>
+   <div><small>Projection (10% \xB7 median \xB7 90%)</small><b>${a(s.p10??"\u2013")} \xB7 ${a(s.median??"\u2013")} \xB7 ${a(s.p90??"\u2013")}</b></div><div><small>Model mean \xB7 market implies</small><b>${a(s.mean??"\u2013")} \xB7 ${a(e.marketMean??"\u2013")}</b></div>
+   <div><small>Projected minutes</small><b>${a(s.minMean??"\u2013")}</b></div><div><small>Over / under price</small><b>${a(g(e.overAm))} / ${a(g(e.underAm))}</b></div></div>
+  ${o?`<div class="range"><div class="track"><div class="band" style="left:${o.p10}%;width:${Math.max(1,o.p90-o.p10)}%"></div><div class="med" style="left:${o.median}%"></div><div class="ln" style="left:${o.line}%"><span>line ${a(e.line)}</span></div></div>
+   <small>Shaded: the middle 80% of outcomes the model expects (${a(s.p10)}\u2013${a(s.p90)}). White tick: median ${a(s.median??s.mean)}. Gold: the line.${s.rateOnly?" Rate-only projection: less reliable.":""}</small></div>`:""}
+  <h3>Line movement</h3><p>${n.moved?`Line ${a(n.from)} \u2192 ${a(n.to)}. `:`Line unchanged at ${a(e.line)}. `}Over chance ${u(n.overFrom)} \u2192 ${u(n.overTo)}${n.toward?` (${n.toward==="toward"?"moving toward this pick":n.toward==="away"?"moving against this pick":"flat"})`:""}.</p>
+  ${e.ladder?.length?`<h3>Alternate lines (over)</h3><div class="ladder">${e.ladder.map(([r,m])=>`<span class="${r===e.line?"on":""}">${a(r)}+ <b>${a(g(m))}</b></span>`).join("")}</div>`:""}
+  <h3>Supports the ${a(e.side||"pick")}</h3>${l(t.support,"Nothing specific found.")}
+  <h3>Argues against it</h3>${l(t.against,"Nothing specific found.")}
+  <h3>Would change the call</h3>${l(t.invalidate,"Nothing specific found.")}
+  <h3>Evidence</h3><div class="ev">${(t.facts||[]).map(r=>`<p><span>${a(r.k)}</span><b>${a(r.v)}</b></p>`).join("")}</div>
+  <h3>Data quality</h3>${c?`<div class="flags">${c}</div>`:""}${l(t.quality,"No data problems found.")}
+  ${(e.why||[]).length>1?`<h3>Notes</h3>${l(e.why.slice(1),"")}`:""}
+  <p class="mute small">Sides labelled by ${a(e.labelBy||"\u2013")} \xB7 book margin ${e.margin!=null?(e.margin*100).toFixed(1)+"%":"\u2013"}. Research only.</p>`}function me(e,t=!0){let s=i?.rows.find(n=>n.id===e);if(!s)return;let o=p("#sheet");o.innerHTML=Se(s),o.scrollTop=0,document.body.classList.add("sheet-open"),o.dataset.id=e,t&&history.pushState({sheet:e},"")}function H(e=!0){document.body.classList.contains("sheet-open")&&(document.body.classList.remove("sheet-open"),p("#sheet").dataset.id="",e&&history.state?.sheet&&history.back())}function _(){let e=v(i?.linesAt||i?.at),t=I(e);p("#slate").textContent=i?q(i.slateDate):"";let s=p("#stamp");s.className=`stamp ${t}`,s.textContent=P?"Updating\u2026":i?`Lines ${b(e)}${t==="red"?" \xB7 may be stale":""}`:"Loading\u2026"}function L(){_(),document.querySelectorAll(".tabs button").forEach(s=>s.classList.toggle("on",s.dataset.tab===d.tab));let e=p("#view");if(!i){e.innerHTML=`<p class="empty">Loading tonight's lines\u2026</p>`;return}let t={picks:ne,games:Le,markets:ke,players:we,info:ye}[d.tab]||ne;e.innerHTML=t()}function j(e,{resetPage:t=!0}={}){d={...d,...e},t&&(h=M),re(le,d),L()}function U(e,t){return!e||!Array.isArray(e.rows)?!1:(i=e,d=J(d,i),t&&re(oe,e),!0)}async function F(){if(!P){P=!0,_();try{let e=await fetch(`${fe}?t=${Date.now()}`,{cache:"no-store"});if(!e.ok)throw new Error(`HTTP ${e.status}`);let t=await e.json();if(!i||t.at!==i.at){let s=p("#sheet").dataset.id;U(t,!0),L(),s&&me(s,!1)}p("#err").hidden=!0}catch(e){let t=p("#err");t.hidden=!1,t.textContent=`Couldn't refresh (${e.message}). Showing the last saved read.`}finally{P=!1,_()}}}document.addEventListener("click",e=>{let t=e.target.closest("button,summary");if(t){if(t.dataset.tab){j({tab:t.dataset.tab}),window.scrollTo(0,0);return}if(t.dataset.f){j({[t.dataset.f]:t.dataset.v});return}if(t.dataset.more){h+=M,L();return}if(t.dataset.game){j({tab:"picks",game:t.dataset.game,market:"all"}),window.scrollTo(0,0);return}if(t.dataset.id){me(t.dataset.id);return}if(t.dataset.close){H();return}if(t.id==="refresh"){F();return}t.tagName==="SUMMARY"&&t.parentElement.classList.contains("heldbox")&&(e.preventDefault(),D=!D,L())}});document.addEventListener("change",e=>{let t=e.target.dataset?.s;t&&j({[t]:t==="minScore"?Number(e.target.value):e.target.value})});document.addEventListener("input",e=>{if(e.target.id!=="q")return;X=e.target.value,h=M;let t=e.target.selectionStart;L();let s=p("#q");s.focus();try{s.setSelectionRange(t,t)}catch{}});p("#scrim").addEventListener("click",()=>H());window.addEventListener("popstate",()=>H(!1));var N=null;p("#sheet").addEventListener("touchstart",e=>{N=p("#sheet").scrollTop<=0?e.touches[0].clientY:null},{passive:!0});p("#sheet").addEventListener("touchend",e=>{N!=null&&e.changedTouches[0].clientY-N>90&&H(),N=null},{passive:!0});document.addEventListener("visibilitychange",()=>{document.hidden||F()});setInterval(()=>{document.hidden||F()},12e4);setInterval(_,3e4);U(ie(oe),!1)||U(window.__GOGGLES,!1);window.__GOGGLES&&i&&window.__GOGGLES.at>i.at&&U(window.__GOGGLES,!1);L();F();"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("./sw.js").catch(()=>{});})();
+</script></body></html>
