@@ -45,12 +45,12 @@
   "gradedSoFar": 221,
   "ready": false,
   "beatsMarketLogLoss": false,
-  "beatsCloseOnClv": false,
+  "beatsCloseOnClv": true,
   "passes": false,
   "status": "collecting: 221/300 graded"
  },
  "lastRun": {
-  "at": "2026-12-15T23:17:43.901Z",
+  "at": "2026-12-15T23:23:26.764Z",
   "propFetches": [
    {
     "gameId": "401910115",
@@ -79,23 +79,21 @@
     "notAPair": 0
    }
   ],
-  "locked": 27,
+  "locked": 0,
   "skipped": {
    "held:minutes": 39,
    "held:noSource": 3,
+   "alreadyLocked": 27,
    "held:status": 9,
    "noEdge": 41
   },
-  "closes": 27,
+  "closes": 26,
   "graded": 0,
   "linesByGame": {
    "SA at CLE": 56,
    "DEN at POR": 63
   },
-  "lockedByGame": {
-   "SA at CLE": 12,
-   "DEN at POR": 15
-  },
+  "lockedByGame": {},
   "heldBack": [
    {
     "gameId": "401910116",
@@ -265,9 +263,9 @@
     "market": "reb",
     "side": "under",
     "line": 11.5,
-    "edge": 0.2977,
+    "edge": 0.3094,
     "pModel": 0.8474,
-    "pMarket": 0.5497,
+    "pMarket": 0.5379,
     "reason": "minutes",
     "detail": "projected 23.8 min vs 29.3 recent (-5.5)",
     "projectedMin": 23.8,
@@ -406,12 +404,12 @@
     "playerId": "4683678",
     "player": "Scoot Henderson",
     "team": "POR",
-    "market": "pra",
+    "market": "reb",
     "side": "over",
-    "line": 21.5,
-    "edge": 0.1953,
-    "pModel": 0.7188,
-    "pMarket": 0.5235,
+    "line": 2.5,
+    "edge": 0.1742,
+    "pModel": 0.7611,
+    "pMarket": 0.5869,
     "reason": "minutes",
     "detail": "projected 32.1 min vs 27 recent (+5.1)",
     "projectedMin": 32.1,
@@ -425,25 +423,9 @@
     "market": "pts",
     "side": "over",
     "line": 15.5,
-    "edge": 0.1831,
+    "edge": 0.173,
     "pModel": 0.7013,
-    "pMarket": 0.5182,
-    "reason": "minutes",
-    "detail": "projected 32.1 min vs 27 recent (+5.1)",
-    "projectedMin": 32.1,
-    "recentMin": 27
-   },
-   {
-    "gameId": "401910116",
-    "playerId": "4683678",
-    "player": "Scoot Henderson",
-    "team": "POR",
-    "market": "reb",
-    "side": "over",
-    "line": 2.5,
-    "edge": 0.1742,
-    "pModel": 0.7611,
-    "pMarket": 0.5869,
+    "pMarket": 0.5283,
     "reason": "minutes",
     "detail": "projected 32.1 min vs 27 recent (+5.1)",
     "projectedMin": 32.1,
@@ -464,6 +446,22 @@
     "detail": "projected 26.4 min vs 34.3 recent (-7.9)",
     "projectedMin": 26.4,
     "recentMin": 34.3
+   },
+   {
+    "gameId": "401910116",
+    "playerId": "4683678",
+    "player": "Scoot Henderson",
+    "team": "POR",
+    "market": "pra",
+    "side": "over",
+    "line": 22.5,
+    "edge": 0.1534,
+    "pModel": 0.6758,
+    "pMarket": 0.5224,
+    "reason": "minutes",
+    "detail": "projected 32.1 min vs 27 recent (+5.1)",
+    "projectedMin": 32.1,
+    "recentMin": 27
    },
    {
     "gameId": "401910115",
@@ -562,22 +560,6 @@
     "recentMin": 34.3
    },
    {
-    "gameId": "401910116",
-    "playerId": "4431736",
-    "player": "Toumani Camara",
-    "team": "POR",
-    "market": "ast",
-    "side": "over",
-    "line": 1.5,
-    "edge": 0.1032,
-    "pModel": 0.6366,
-    "pMarket": 0.5335,
-    "reason": "status",
-    "detail": "Day-To-Day, play chance 0.7",
-    "projectedMin": 29.3,
-    "recentMin": 33.6
-   },
-   {
     "gameId": "401910115",
     "playerId": "4845367",
     "player": "Stephon Castle",
@@ -592,6 +574,22 @@
     "detail": "projected 30.4 min vs 33.9 recent (-3.5)",
     "projectedMin": 30.4,
     "recentMin": 33.9
+   },
+   {
+    "gameId": "401910116",
+    "playerId": "4431736",
+    "player": "Toumani Camara",
+    "team": "POR",
+    "market": "ast",
+    "side": "over",
+    "line": 1.5,
+    "edge": 0.0934,
+    "pModel": 0.6366,
+    "pMarket": 0.5433,
+    "reason": "status",
+    "detail": "Day-To-Day, play chance 0.7",
+    "projectedMin": 29.3,
+    "recentMin": 33.6
    },
    {
     "gameId": "401910115",
