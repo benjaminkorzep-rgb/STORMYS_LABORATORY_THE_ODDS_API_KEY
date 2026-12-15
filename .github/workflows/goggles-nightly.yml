@@ -1,0 +1,30 @@
+# Goggle$ nightly start (Ben asked for it, Dec 14): scheduled runs only fire from the default branch, so this file
+# lives here and runs the line feed from the claude/goggles branch. Three starts cover a full game day in ET:
+# late morning (early weekend tips and pregame lines), late afternoon (the evening slate), and late night (West Coast
+# games). Each run reads every ~2 minutes for up to 5.5 hours and stops early once every game is final, publishing
+# lines.json, history.json and goggles.html to the `goggles-lines` branch. Free public-repo runner minutes, no keys, $0.
+name: goggles-nightly
+on:
+  schedule:
+    - { cron: "0 15 * * *" }    # 10:00 ET (EST)
+    - { cron: "30 20 * * *" }   # 15:30 ET
+    - { cron: "0 2 * * *" }     # 21:00 ET
+  workflow_dispatch: {}
+permissions: { contents: write }
+# Same group as the push-triggered feed: a run that starts while another is reading waits its turn instead of
+# racing it to the goggles-lines branch.
+concurrency: { group: goggles-lines, cancel-in-progress: false }
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/goggles }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tests
+        run: node --test goggles/test/goggles.test.mjs
+      - name: Read lines every 2 minutes until every game is final
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: node goggles/feed/lines-feed.mjs 330
