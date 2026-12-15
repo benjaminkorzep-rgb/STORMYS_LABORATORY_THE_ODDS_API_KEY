@@ -140,19 +140,21 @@ function infoView() {
 
 // ---------- detail sheet ----------
 function sheetHtml(r) {
-  const c = r.card || {}; const m = r.model || {}; const geo = L.rangeGeometry(m, r.line); const mv = L.lineMove(r);
+  const c = r.card || {}; const hc = L.callOf(r); const m = r.model || {}; const geo = L.rangeGeometry(m, r.line); const mv = L.lineMove(r);
   const ul = (a, none) => (a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="mute">${none}</p>`);
   const flags = (r.flags || []).map((f) => `<span class="flag k-${esc(f.k)}">${esc(f.t)}</span>`).join('');
   return `<div class="grab"></div><button class="close" data-close="1" aria-label="Close">✕</button>
   <div class="sh-head"><b>${esc(r.player)}</b><small>${esc(r.team)} · ${esc(r.matchup)} · ${esc(r.gameState === 'in' ? 'LIVE ' + L.gameLabel(gameOf(r.e)) : r.gameState === 'post' ? 'Final' : L.fmtTimeET(r.tip))}</small>
-  <div class="call big"><span class="side ${esc(r.side)}">${sideTxt(r)}</span> <b>${esc(r.line)}</b> ${esc(r.statLabel)} <span class="price">${esc(L.fmtOdds(r.price))}</span></div>
-  <div class="score-row"><span class="score ${wordClass(r.word)}"><b>${r.verdict === 'held' ? '–' : r.score}</b><small>${esc(r.word)}</small></span>${r.verdict === 'held' ? `<span class="reason">Held: ${esc(L.heldReason(r))}</span>` : ''}</div></div>
-  <p class="verdict">${esc(r.why?.[0] || '')}</p>
+  <div class="call big"><span class="side ${esc(hc.side)}">${esc((hc.side || '').toUpperCase())}</span> <b>${esc(r.line)}</b> ${esc(r.statLabel)} <span class="price">${esc(L.fmtOdds(hc.price))}</span></div>
+  ${r.bt ? `<div class="score-row"><span class="score rank ${r.bt.pick ? 'w-Strong' : (r.bt.ev ?? 0) > 0 ? 'w-Lean' : 'w-Pass'}"><b>#${esc(r.bt.rank ?? '–')}</b><small>${r.bt.pick ? 'Pick' : (r.bt.ev ?? 0) > 0 ? 'Lean' : 'Pass'}</small></span></div></div>
+  <p class="verdict">Backtest model ${L.fmtPct(r.bt.pSide)} vs market ${L.fmtPct(r.bt.pMkt)} on the ${esc(r.bt.side)} ${esc(r.line)}. Calibrated chance ${L.fmtPct(r.bt.pCal)}.</p>`
+  : `<div class="score-row"><span class="score ${wordClass(r.word)}"><b>${r.verdict === 'held' ? '–' : r.score}</b><small>${esc(r.word)}</small></span>${r.verdict === 'held' ? `<span class="reason">Held: ${esc(L.heldReason(r))}</span>` : ''}</div></div>
+  <p class="verdict">${esc(r.why?.[0] || '')}</p>`}
   ${r.bt ? `<h3>Backtest model</h3><div class="kv"><div><small>Call</small><b>${esc(r.bt.side.toUpperCase())} ${esc(r.line)} at ${esc(L.fmtOdds(r.bt.price))}</b></div><div><small>Rank tonight</small><b>#${esc(r.bt.rank ?? '–')}${r.bt.pick ? ' · Pick' : ''}</b></div>
    <div><small>Model chance · market</small><b>${L.fmtPct(r.bt.pSide)} · ${L.fmtPct(r.bt.pMkt)}</b></div><div><small>Expected return</small><b class="${r.bt.ev > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.bt.ev)}</b></div>
    <div><small>Calibrated chance</small><b>${L.fmtPct(r.bt.pCal)}</b></div><div><small>Calibrated return</small><b class="${(r.bt.evCal ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.bt.evCal)}</b></div>
    <div><small>Recent mean</small><b>${esc(r.bt.mean)}</b></div><div><small>Recent minutes · games used</small><b>${esc(r.bt.min)} · ${esc(r.bt.n)}</b></div></div>
-   <p class="mute small">Picks need an expected return of 15%+. On past games this model made +6.5% on 102 test picks (not proven). The calibrated chance is the most accurate chance tested on past games; it rates the model's edge much smaller.</p><h3>Old Goggle$ model (lost the backtest)</h3>` : ''}
+   <p class="mute small">Picks need an expected return of 15%+. On past games this model made +6.5% on 102 test picks (not proven). The calibrated chance is the most accurate chance tested on past games; it rates the model's edge much smaller.</p><h3>Old Goggle$ model (lost the backtest)</h3><p class="mute">Its call: ${esc((r.side || '').toUpperCase())} ${esc(r.line)}, score ${r.verdict === 'held' ? 'held: ' + esc(L.heldReason(r)) : esc(r.score) + ' ' + esc(r.word)}. ${esc(r.why?.[0] || '')}</p>` : ''}
   <div class="kv">
    <div><small>Goggle$ chance</small><b>${L.fmtPct(r.pSide)}</b></div><div><small>Market chance (no vig)</small><b>${L.fmtPct(r.pMkt)}</b></div>
    <div><small>Edge</small><b class="${(r.edge ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEdge(r.edge)}</b></div><div><small>Expected return at ${esc(L.fmtOdds(r.price))}</small><b class="${(r.ev ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.ev)}</b></div>
