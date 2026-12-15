@@ -122,3 +122,19 @@ test('icon is a valid 180×180 PNG and the shell has the Home Screen tags', () =
   for (const tag of ['apple-mobile-web-app-capable', 'viewport-fit=cover', 'apple-touch-icon', 'manifest.webmanifest']) assert.ok(html.includes(tag), `missing ${tag}`);
   assert.ok(!html.includes('</script>"'), 'inlined payload must not close the script tag');
 });
+
+test('empty state explains where the slate is', () => {
+  assert.equal(L.emptyMessage({ games: [] }), 'No NBA games on this slate.');
+  assert.match(L.emptyMessage({ games: [{ state: 'post' }], rows: [] }), /games are over/);
+  assert.match(L.emptyMessage({ games: [{ state: 'pre' }], rows: [] }), /not posted player props/);
+  assert.match(L.emptyMessage({ games: [{ state: 'in' }, { state: 'post' }], rows: [{}] }), /tips off/);
+});
+
+test('saved fixture renders through the app helpers', async () => {
+  const fs = await import('node:fs');
+  const P = JSON.parse(fs.readFileSync(new URL('./fixture-app-report.json', import.meta.url), 'utf8'));
+  assert.equal(P.rows.length, 40);
+  const { ranked, held } = L.splitRows(P.rows);
+  assert.equal(ranked.length + held.length, 40);
+  for (const r of held) assert.ok(L.heldReason(r).length > 0, `held row ${r.id} has no reason`);
+});

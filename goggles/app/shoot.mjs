@@ -32,7 +32,9 @@ try {
   out.stamp = await p.locator('#stamp').textContent();
   // Layout pass with pick cards on screen even when no game is pregame: a copy of the payload with every held
   // row shown as ranked (screenshots only; never published as data).
-  const demo = { ...payload, at: new Date().toISOString(), rows: payload.rows.map((r, i) => ({ ...r, verdict: 'ranked', score: Math.max(20, 90 - i), word: ['Elite', 'Strong', 'Solid', 'Lean'][Math.min(3, Math.floor(i / 5))], heldReason: null })) };
+  // When the slate is over the live payload has no rows, so use the saved Dec 14 fixture instead.
+  const base = payload.rows.length >= 10 ? payload : JSON.parse(fs.readFileSync(new URL('../test/fixture-app-report.json', import.meta.url), 'utf8'));
+  const demo = { ...base, at: new Date().toISOString(), rows: base.rows.map((r, i) => ({ ...r, verdict: 'ranked', score: Math.max(20, 90 - i), word: ['Elite', 'Strong', 'Solid', 'Lean'][Math.min(3, Math.floor(i / 5))], heldReason: null })) };
   await p.evaluate((d) => { localStorage.clear(); window.__demo = d; }, demo);
   await p.route('**/report.json*', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(demo) }));
   await p.goto('http://localhost:8123/'); await p.waitForTimeout(3000);

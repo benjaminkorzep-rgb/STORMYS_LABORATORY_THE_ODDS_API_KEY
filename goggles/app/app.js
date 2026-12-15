@@ -66,7 +66,7 @@ function picksView() {
   <p class="unproven">Unproven model: treat edges as leads to check. Tap the line above for why.</p>
   ${filterBar([...ranked, ...held])}
   <h2>Ranked <small>${rk.length}</small></h2>
-  ${list(rk, ranked.length ? 'No ranked props match these filters.' : 'Nothing ranked right now. During live games most pregame lines are held back; the next slate ranks once lines post.')}
+  ${list(rk, ranked.length ? 'No ranked props match these filters.' : L.emptyMessage(P))}
   <details class="heldbox" ${heldOpen ? 'open' : ''}><summary>Held back for risk <small>${hd.length}</small></summary>
   <div class="reasons">${reasons.map(([t, a]) => `<p><b>${esc(t)}</b> · ${a.length}<br><small>${esc(L.HOLD_HELP[t] || '')}</small></p>`).join('')}</div>
   ${heldOpen ? `<div class="list">${hd.slice(0, 120).map(rowCard).join('')}</div>${hd.length > 120 ? `<p class="empty">Showing the top 120. Use the filters or the Players tab to find the rest.</p>` : ''}` : ''}</details>`;

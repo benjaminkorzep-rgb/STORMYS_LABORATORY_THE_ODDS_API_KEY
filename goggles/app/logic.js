@@ -177,3 +177,13 @@ export function reconcileUi(u, P) {
   if (out.game !== 'all' && !(P?.games || []).some((g) => g.id === out.game)) out.game = 'all';
   return out;
 }
+
+// What to say when nothing is ranked, depending on where the slate is.
+export function emptyMessage(P) {
+  const g = P?.games || [];
+  if (!g.length) return 'No NBA games on this slate.';
+  if (g.every((x) => x.state === 'post')) return "Tonight's games are over. The next slate's lines load from 10 AM ET.";
+  if (!(P.rows || []).length) return 'ESPN BET has not posted player props for these games yet. The feed checks every 2 minutes.';
+  if (g.some((x) => x.state === 'in')) return 'Nothing ranked right now. Once a game tips off its pregame lines are held back; ranked picks return with the next slate.';
+  return 'Nothing clears the bar right now. Every priced prop is in Held back below, with the reason.';
+}
