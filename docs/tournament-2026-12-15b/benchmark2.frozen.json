@@ -1,0 +1,35 @@
+{
+  "frozenAt": "2026-12-15T23:45:18Z",
+  "target": "Goggle$ live pipeline as shipped Dec 15 23:17Z (goggles/web/hybrid.js + model.js devigPower)",
+  "rule": "Frozen before any challenger is built. Cases, thresholds, splits and the promotion rule may not change after results are seen.",
+  "data": "23,194 graded ESPN BET archived lines (Oct 20-Dec 14), opening price (always pre-tip); pre-tip close where both sides were last updated before tip. Actual box-score result. Player history strictly before tip.",
+  "splits": { "tune": "game day < 2026-11-24 (challengers are built and fitted only here)", "oos": "2026-11-24..2026-12-14, run once per finalist after tune selection" },
+  "honestyNote": "The OOS window was already used once in the first tournament (design selection). It is reused here because no newer finished games exist; the primary metric is therefore log loss over all ~7,500 OOS lines, not ROI on ~100 picks.",
+  "promotionRule": "A challenger replaces the incumbent only if it is better on the tune split AND on the OOS primary metric for its subsystem, and fails no failure-mode case. Ties within 0.0005 log loss keep the incumbent.",
+  "subsystems": {
+    "S1": "mean projection (hybridMean)",
+    "S2": "distribution: mean -> P(over line)",
+    "S3": "market probability (de-vig of the two prices)",
+    "S4": "model/market combination (logit blend w=0.35)",
+    "S5": "selection and ranking (EV >= 15%, rank by EV)"
+  },
+  "cases": [
+    {"id": "B1", "what": "OOS log loss of final P(over), all lines (pushes dropped)", "pass": "lower is better; primary for S1-S4"},
+    {"id": "B2", "what": "OOS Brier score of final P(over), all lines", "pass": "lower is better"},
+    {"id": "B3", "what": "OOS expected calibration error, 10 equal-count bins", "pass": "lower is better"},
+    {"id": "B4", "what": "OOS AUC of final P(over) (discrimination)", "pass": "higher is better"},
+    {"id": "B5", "what": "OOS log loss per market: pts, reb, ast, fg3m, pra", "pass": "no market worse than the market-only probability by more than 0.002"},
+    {"id": "B6", "what": "OOS log loss, players with 3-6 prior games (thin history)", "pass": "not worse than market-only"},
+    {"id": "B7", "what": "OOS log loss, deceptive lines: |model mean - line| > 1.5 x sqrt(mean)", "pass": "reported; must not exceed market-only by more than 0.01"},
+    {"id": "B8", "what": "OOS log loss, longshot prices (either side decimal >= 2.5)", "pass": "reported"},
+    {"id": "B9", "what": "OOS flat ROI of picks with 95% day-bootstrap CI and pick count", "pass": "primary for S5; > 0, n reported; n < 200 = too small to judge"},
+    {"id": "B10", "what": "OOS ROI with every price 2% worse", "pass": "> 0"},
+    {"id": "B11", "what": "OOS ROI without the 5 best days", "pass": "reported (robustness)"},
+    {"id": "B12", "what": "OOS ROI per week (Nov24-30, Dec1-7, Dec8-14)", "pass": "no week below -15%"},
+    {"id": "B13", "what": "OOS ROI at pre-tip closing prices (subset)", "pass": "reported"},
+    {"id": "B14", "what": "Random-pick 95th percentile ROI with the same pick count", "pass": "strategy above it to call the edge real"},
+    {"id": "B15", "what": "Failure modes: 0/2 prior games, zero-minute rows, decimal price <= 1, fair prob 0 or 1, whole-number line, mean 60 pts, mean 0.2 threes, NaN stats", "pass": "returns null or a finite probability in [0,1]; never throws"},
+    {"id": "B16", "what": "Speed: one full slate (500 props, 15-game histories)", "pass": "under 250 ms in Node"},
+    {"id": "B17", "what": "Tune-period log loss (B1 on tune)", "pass": "challenger must also beat incumbent here"}
+  ]
+}
