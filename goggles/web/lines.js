@@ -5,7 +5,8 @@
 import { toDecimal, devigPower, logit, ladderProb } from './model.js';
 
 const MAIN = { 'total points': 'pts', 'total rebounds': 'reb', 'total assists': 'ast', 'total 3-point field goals': 'fg3m',
-  'total points, rebounds, and assists': 'pra', 'total points and rebounds': 'pr', 'total points and assists': 'pa', 'total assists and rebounds': 'ra' };
+  'total points, rebounds, and assists': 'pra', 'total points and rebounds': 'pr', 'total points and assists': 'pa', 'total assists and rebounds': 'ra',
+  'total steals': 'stl', 'total blocks': 'blk', 'total turnovers': 'tov', 'total steals and blocks': 'stlblk' };
 const LADDER = { 'points milestones': 'pts', 'rebounds milestones': 'reb', 'assists milestones': 'ast', '3-point field goals milestones': 'fg3m',
   'points + assists + rebounds milestones': 'pra', 'points + rebounds milestones': 'pr', 'points + assists milestones': 'pa', 'rebounds + assists milestones': 'ra',
   'steals milestones': 'stl', 'blocks milestones': 'blk', 'steals + blocks milestones': 'stlblk' };

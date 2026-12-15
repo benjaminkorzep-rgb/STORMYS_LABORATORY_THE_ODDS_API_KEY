@@ -1,0 +1,42 @@
+# Goggle$ line feed: reads every ESPN BET NBA player prop (plus free PrizePicks, Underdog, Kalshi and Polymarket
+# data) every ~2 minutes from a free GitHub runner until the slate is final, and publishes lines.json, history.json
+# and the self-contained goggles.html report to the `goggles-lines` branch. No Cloudflare, no keys, $0.
+name: goggles-lines
+on:
+  push: { branches: [claude/goggles], paths: ["goggles/**", ".github/workflows/goggles-lines.yml"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: goggles-lines, cancel-in-progress: true }
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tests
+        run: node --test goggles/test/goggles.test.mjs
+      - name: Read lines every 2 minutes until every game is final
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: node goggles/feed/lines-feed.mjs 330
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Wait for the first published read, then check and screenshot goggles.html like an iPhone
+        run: |
+          sleep 240
+          mkdir -p verify
+          npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node goggles/feed/check.mjs | tee verify/check.txt
+      - name: Publish the check to goggles-verify
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp -r verify/. /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub && git init -q -b goggles-verify && git config user.name "goggles-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "goggles check $(date -u +%FT%TZ) ${GITHUB_SHA::7}" || exit 0
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" goggles-verify

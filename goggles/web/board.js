@@ -25,12 +25,13 @@ export function liveLinesFromSummary(summary) {
       const v = a.stats || []; const get = (re) => { const i = keys.findIndex((k) => re.test(k)); return i >= 0 ? v[i] : null; };
       const n = (x) => { const m = String(x ?? '').match(/^-?\d+(\.\d+)?/); return m ? Number(m[0]) : 0; };
       const threes = String(get(/^3pt|threepoint|3pm|fieldgoalsmade-fieldgoalsattempted3/) ?? get(/3pt/) ?? '0').split('-')[0];
-      out[String(a.athlete?.id)] = { pts: n(get(/^points$|^pts$/)), reb: n(get(/^rebounds$|^reb$/)), ast: n(get(/^assists$|^ast$/)), fg3m: n(threes), min: n(get(/^minutes$|^min$/)), pf: n(get(/^fouls$|^pf$/)), dnp: !!a.didNotPlay };
+      out[String(a.athlete?.id)] = { pts: n(get(/^points$|^pts$/)), reb: n(get(/^rebounds$|^reb$/)), ast: n(get(/^assists$|^ast$/)), fg3m: n(threes), min: n(get(/^minutes$|^min$/)), pf: n(get(/^fouls$|^pf$/)),
+        stl: n(get(/^steals$|^stl$/)), blk: n(get(/^blocks$|^blk$/)), tov: n(get(/^turnovers$|^to$|^tov$/)), dnp: !!a.didNotPlay };
     }
   }
   return out;
 }
-const liveVal = (L, stat) => stat === 'pra' ? L.pts + L.reb + L.ast : stat === 'pr' ? L.pts + L.reb : stat === 'pa' ? L.pts + L.ast : stat === 'ra' ? L.reb + L.ast : L[stat];
+const liveVal = (L, stat) => stat === 'pra' ? L.pts + L.reb + L.ast : stat === 'pr' ? L.pts + L.reb : stat === 'pa' ? L.pts + L.ast : stat === 'ra' ? L.reb + L.ast : stat === 'stlblk' ? (L.stl || 0) + (L.blk || 0) : L[stat];
 
 export function evaluateOffer(o, ctx) {
   const { idx, gameState = {}, live = {}, nowMs = Date.now() } = ctx;
@@ -56,7 +57,7 @@ export function evaluateOffer(o, ctx) {
   const need = o.line - already;
   const pModel = need < 0 ? 1 : M.probOver(pmf, need);
   const expFinal = already + dist.mean;
-  row.model = { mean: +expFinal.toFixed(1), p10: already + M.quantile(pmf, 0.1), p90: already + M.quantile(pmf, 0.9), pOver: pModel, minutes: proj.minMean, live: liveNote };
+  row.model = { mean: +expFinal.toFixed(1), p10: already + M.quantile(pmf, 0.1), p90: already + M.quantile(pmf, 0.9), median: already + M.quantile(pmf, 0.5), pOver: pModel, minutes: proj.minMean, live: liveNote };
   // Frozen line during a live game: ESPN may stop updating pregame lines at tip.
   const lineTime = o.updated ? Date.parse(o.updated.length <= 17 ? o.updated + ':00Z' : o.updated) : NaN;
   const tipMs = Date.parse(row.tip || '');
@@ -87,6 +88,7 @@ export function evaluateOffer(o, ctx) {
   if ((pl.min?.foulRisk ?? 0) > 0.12) add('Foul risk', 'warn', 0.9);
   const n = pl.form?.season?.n ?? 0; if (n < 5) add(`Only ${n} games`, 'warn', 0.65, 'Small sample this season.');
   const pBlow = game?.analysis?.pBlowout15; if (pBlow > 0.3 && side === 'over' && pl.starter) add(`Blowout ${Math.round(pBlow * 100)}%`, 'warn', 0.85, 'Starters lose late minutes in blowouts.');
+  if (proj.rateOnly) add('Rate-only projection', 'info', 0.6, 'No engine projection for this stat: per-36 rate times projected minutes, with an unfitted spread.');
   if (o.labelBy === 'order') add('Side by order', 'info', 0.85, 'ESPN does not label over/under here and no ladder confirmed it; side taken from item order.');
   if ((o.margin ?? 0) > 0.09) add(`Vig ${(o.margin * 100).toFixed(1)}%`, 'info', 0.9);
   if (move) { const agree = (move > 0) === (side === 'over'); if (agree) add('Market moving our way', 'good', 1.1, 'Line or price has moved toward this side since open.'); else add('Market moving against', 'bad', 0.7, 'Line or price has moved away from this side since open.'); }

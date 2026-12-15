@@ -3,7 +3,7 @@
 # Uses the existing repo secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID; nothing secret is written anywhere.
 name: deploy-goggles
 on:
-  push: { branches: [claude/goggles], paths: ["goggles/**", ".github/workflows/deploy-goggles.yml"] }
+  # Cloudflare deploys stopped at Ben's request (Dec 14): run by hand only.
   workflow_dispatch: {}
 permissions: { contents: write }
 concurrency: { group: goggles, cancel-in-progress: false }

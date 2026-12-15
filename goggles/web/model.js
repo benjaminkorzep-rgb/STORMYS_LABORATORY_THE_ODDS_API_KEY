@@ -1,11 +1,11 @@
 // Goggle$ model: pure functions shared by the phone app and the Node tests. No network, no DOM.
 // Probabilities here are research estimates. The final number always leans on the market (see blend()).
 
-export const STATS = ['pts', 'reb', 'ast', 'fg3m', 'pra', 'pr', 'pa', 'ra'];
-export const STAT_LABEL = { pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: '3-Pointers', pra: 'Pts+Reb+Ast', pr: 'Pts+Reb', pa: 'Pts+Ast', ra: 'Reb+Ast' };
+export const STATS = ['pts', 'reb', 'ast', 'fg3m', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'tov', 'stlblk'];
+export const STAT_LABEL = { pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: '3-Pointers', pra: 'Pts+Reb+Ast', pr: 'Pts+Reb', pa: 'Pts+Ast', ra: 'Reb+Ast', stl: 'Steals', blk: 'Blocks', tov: 'Turnovers', stlblk: 'Steals+Blocks' };
 // Negative-binomial dispersion per stat (var = mu + mu^2/k). Best log score on the 2026-12-12 graded slate
 // (test/calibrate.mjs): pts 6, reb 10, ast 6, fg3m 9, pra 9; values below are lightly shrunk toward those.
-export const DISPERSION = { pts: 7, reb: 11, ast: 9, fg3m: 12, pra: 10, pr: 9, pa: 9, ra: 10 }; // one slate (n=156 per stat), shrunk toward wider
+export const DISPERSION = { pts: 7, reb: 11, ast: 9, fg3m: 12, pra: 10, pr: 9, pa: 9, ra: 10, stl: 8, blk: 5, tov: 15, stlblk: 8 }; // stl/blk/tov: priors, not yet fitted on graded slates // one slate (n=156 per stat), shrunk toward wider
 // Weight on the model when blending with the de-vigged market, in logit space. The repo's own record says the
 // model alone is worse than the market (pick ledger log loss 0.792 vs 0.707, BLACKBOX 0.846 vs 0.687), so the
 // market carries most of the weight. Raised only when graded picks show the model adds information.
@@ -85,16 +85,23 @@ export function probOver(pmf, line) { // P(X > line); a whole-number line counts
 export function quantile(pmf, q) { let c = 0; for (let n = 0; n < pmf.length; n++) { c += pmf[n]; if (c >= q) return n; } return pmf.length - 1; }
 
 // Projection for a stat from the Hoop Goggles snapshot player record.
+export const RATE_ONLY = { stl: ['STL'], blk: ['BLK'], tov: ['TOV'], stlblk: ['STL', 'BLK'] };
 export function projectionFor(player, stat) {
   const P = player?.proj; if (!P) return null;
+  const m = player.min || {};
+  const minMean = Number(m.mean) || null;
+  const minSd = minMean ? Math.max(1.5, ((Number(m.p90) - Number(m.p10)) / 2.563 || 3) * MINUTES_WIDEN) : null;
+  // Steals, blocks and turnovers have no engine projection: per-36 rate (engine, shrunk) x projected minutes.
+  if (RATE_ONLY[stat]) {
+    const per36 = player.v2?.rates?.per36; if (!per36 || !minMean) return null;
+    const r = RATE_ONLY[stat].reduce((s, k) => s + (Number(per36[k]) || 0), 0);
+    return { mean: (r * minMean) / 36, minMean, minSd, rateOnly: true };
+  }
   const get = (s) => P[s]?.mean;
   const mean = stat === 'pr' ? (get('pts') ?? NaN) + (get('reb') ?? NaN)
     : stat === 'pa' ? (get('pts') ?? NaN) + (get('ast') ?? NaN)
     : stat === 'ra' ? (get('reb') ?? NaN) + (get('ast') ?? NaN) : get(stat);
   if (!Number.isFinite(mean)) return null;
-  const m = player.min || {};
-  const minMean = Number(m.mean) || null;
-  const minSd = minMean ? Math.max(1.5, ((Number(m.p90) - Number(m.p10)) / 2.563 || 3) * MINUTES_WIDEN) : null;
   return { mean, minMean, minSd };
 }
 

@@ -61,3 +61,59 @@ test('live: already past the line means over is certain', () => {
   const r = M.liveRemaining({ mean: 20, minMean: 32, minSd: 4 }, { cur: 25, minPlayed: 30, period: 4, clockSec: 300 });
   assert.ok(r.minLeft >= 0 && r.minLeft <= 5.5);
 });
+
+// ---- feed, analysis and report ----
+import { parsePrizePicks, parseUnderdog, dfsIndex, mergeHistory, normName, kalshiMarkets, marketsFor } from '../web/feed.js';
+import { logProfile, statOf } from '../web/analysis.js';
+import { buildReport, renderReport } from '../web/report.js';
+
+test('names normalise across sources', () => {
+  assert.equal(normName('Nikola Jokić'), 'nikolajokic'); assert.equal(normName('Jaren Jackson Jr.'), 'jarenjackson');
+});
+test('PrizePicks: standard lines only, mapped stat and player', () => {
+  const j = { data: [{ attributes: { stat_type: 'Points', line_score: 24.5, odds_type: 'standard' }, relationships: { new_player: { data: { id: '9' } } } },
+    { attributes: { stat_type: 'Points', line_score: 30.5, odds_type: 'demon' }, relationships: { new_player: { data: { id: '9' } } } }],
+    included: [{ type: 'new_player', id: '9', attributes: { name: 'Jalen Brunson', league: 'NBA', team: 'NYK' } }] };
+  const out = parsePrizePicks(j); assert.equal(out.length, 1); assert.deepEqual([out[0].stat, out[0].line, out[0].key], ['pts', 24.5, 'jalenbrunson']);
+});
+test('Underdog: joins line → appearance → player', () => {
+  const j = { over_under_lines: [{ stat_value: '7.5', status: 'active', over_under: { appearance_stat: { appearance_id: 'a1', stat: 'rebounds' } } }], appearances: [{ id: 'a1', player_id: 'p1' }], players: [{ id: 'p1', first_name: 'Evan', last_name: 'Mobley', sport_id: 'NBA' }] };
+  const out = parseUnderdog(j); assert.deepEqual(out.map((x) => [x.key, x.stat, x.line]), [['evanmobley', 'reb', 7.5]]);
+  assert.deepEqual(dfsIndex(out)['evanmobley|reb'], [{ src: 'Underdog', line: 7.5 }]);
+});
+test('Kalshi markets match a player by name in the title', () => {
+  const m = kalshiMarkets({ markets: [{ status: 'active', title: 'Jalen Brunson: 25+ points', ticker: 'X', yes_bid: 41, yes_ask: 44 }, { status: 'active', title: 'Knicks win', ticker: 'Y' }] });
+  assert.equal(marketsFor(m, 'Jalen Brunson').length, 1); assert.equal(marketsFor(m, 'Josh Hart').length, 0);
+});
+test('line history adds a point only on a change, or every 30 minutes', () => {
+  const o = [{ eventId: '1', playerId: '2', stat: 'pts', line: 20.5, pOverFair: 0.5 }];
+  let h = mergeHistory({}, o, 0); h = mergeHistory(h, o, 60000); assert.equal(h['1|2|pts'].length, 1);
+  h = mergeHistory(h, [{ ...o[0], line: 21.5 }], 120000); assert.equal(h['1|2|pts'].length, 2);
+  h = mergeHistory(h, [{ ...o[0], line: 21.5 }], 120000 + 31 * 60000); assert.equal(h['1|2|pts'].length, 3);
+});
+test('rate-only projection for steals uses per-36 times minutes', () => {
+  const p = { proj: { pts: { mean: 10 } }, min: { mean: 36, p10: 30, p90: 40 }, v2: { rates: { per36: { STL: 1.5, BLK: 0.5 } } } };
+  assert.ok(Math.abs(M.projectionFor(p, 'stl').mean - 1.5) < 1e-9); assert.ok(Math.abs(M.projectionFor(p, 'stlblk').mean - 2) < 1e-9); assert.equal(M.projectionFor(p, 'stl').rateOnly, true);
+});
+test('game-log profile: windows, hit counts, DNPs left out', () => {
+  const log = Array.from({ length: 12 }, (_, i) => ({ date: `2026-12-${String(20 - i).padStart(2, '0')}`, min: 30, pts: i < 5 ? 30 : 20, reb: 5, ast: 5, home: i % 2 === 0 }));
+  log.push({ date: '2026-11-30', min: 0, pts: 0 });
+  const lp = logProfile({ log }, 'pts', 24.5);
+  assert.equal(lp.n, 12); assert.equal(lp.l5.avg, 30); assert.equal(lp.l5.overs, 5); assert.equal(lp.season.overs, 5); assert.equal(lp.per36, 29);
+  assert.equal(statOf({ pts: 10, reb: 4, ast: 3 }, 'pra'), 17);
+});
+test('report: builds cards and renders every ranked prop', () => {
+  const player = { id: '7', name: 'Test Guard', team: 'AAA', status: 'Active', pPlay: 1, starter: true, min: { mean: 34, p10: 30, p90: 38 }, proj: { pts: { mean: 26 } }, form: { season: { n: 20 } }, v2: { rates: { per36: { PTS: 27 }, se36: { PTS: 3 } } }, splits: [] };
+  const snapshot = { generatedAt: '2026-12-14T23:00:00Z', slateDate: '2026-12-14', games: [{ id: '1', odds: { details: 'AAA -4', total: 230 }, injuries: [], analysis: { pBlowout15: 0.2, players: [player] } }] };
+  const log = Array.from({ length: 15 }, (_, i) => ({ date: `2026-12-${String(13 - (i % 13)).padStart(2, '0')}`, min: 34, pts: 27, reb: 3, ast: 5, home: true }));
+  const daily = { generatedAt: '2026-12-14T22:00:00Z', teams: { AAA: { abbr: 'AAA', players: [{ id: '7', name: 'Test Guard', log }] } } };
+  const lines = { at: '2026-12-15T00:00:00Z', slateDate: '20261214', games: [{ id: '1', state: 'pre', date: '2026-12-15T01:00:00Z', matchup: 'BBB @ AAA', odds: {} }], perGame: { 1: { ok: true, items: 2 } },
+    offers: [{ eventId: '1', playerId: '7', stat: 'pts', line: 22.5, openLine: 22.5, overDec: 1.91, underDec: 1.91, overAm: '-110', underAm: '-110', pOverFair: 0.5, pOverOpenFair: 0.5, margin: 0.047, labelBy: 'ladder', updated: '2026-12-14T23:50Z', ladder: [] }],
+    names: {}, dfs: [{ src: 'PrizePicks', key: 'testguard', stat: 'pts', line: 24.5 }], sources: { 'espn-scoreboard': { status: 200, bytes: 100 } } };
+  const R = buildReport({ lines, snapshot, daily, history: {}, record: null, nowMs: Date.parse('2026-12-15T00:01:00Z') });
+  assert.equal(R.ranked.length, 1); const r = R.ranked[0];
+  assert.equal(r.side, 'over'); assert.ok(r.edge > 0, `edge ${r.edge}`);
+  assert.ok(r.card.support.some((s) => /PrizePicks has the line higher/.test(s)), JSON.stringify(r.card.support));
+  assert.ok(r.card.facts.some((f) => f.k === 'This season' && /cleared 22.5 in 15 of 15/.test(f.v)), JSON.stringify(r.card.facts));
+  const html = renderReport(R); assert.ok(html.includes('Test Guard') && html.includes('How the number is made') && html.includes('Not built yet'));
+});
