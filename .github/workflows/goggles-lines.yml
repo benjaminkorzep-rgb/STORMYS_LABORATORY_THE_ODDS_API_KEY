@@ -31,11 +31,11 @@ jobs:
         run: |
           sleep 90
           mkdir -p verify
-          npm i --no-save playwright@1 >/dev/null 2>&1
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1 >/dev/null 2>&1) && ln -sfn /tmp/pw/node_modules node_modules
           # The runner already has Google Chrome; only download Playwright's own browser if that is missing.
           command -v google-chrome >/dev/null || npx playwright install --with-deps chromium >/dev/null 2>&1
-          node goggles/app/shoot.mjs | tee verify/app-check.txt || true
-          node goggles/feed/check.mjs | tee verify/check.txt || true
+          timeout 300 node goggles/app/shoot.mjs 2>&1 | tee verify/app-check.txt || true
+          timeout 180 node goggles/feed/check.mjs 2>&1 | tee verify/check.txt || true
       - name: Publish the check to goggles-verify
         if: always()
         run: |

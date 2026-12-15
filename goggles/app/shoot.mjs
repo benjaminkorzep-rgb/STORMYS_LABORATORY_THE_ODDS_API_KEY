@@ -5,6 +5,8 @@ import http from 'node:http';
 import path from 'node:path';
 import { buildApp } from './build.mjs';
 
+setTimeout(() => { console.log('shoot: gave up after 4 minutes'); process.exit(2); }, 240000).unref();
+
 const RAW = 'https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/goggles-lines';
 const dir = path.resolve('verify/app'); const site = path.join(dir, 'site');
 fs.mkdirSync(site, { recursive: true });
@@ -16,9 +18,9 @@ const srv = http.createServer((q, s) => { const f = path.join(site, decodeURICom
 const out = { at: new Date().toISOString(), payloadAt: payload.at, rows: payload.rows.length, shots: [] };
 try {
   const { chromium, devices } = await import('playwright');
-  const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage(); const errs = [];
+  const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage(); p.setDefaultTimeout(10000); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-  const shot = async (name) => { await p.waitForTimeout(500); const ov = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); await p.screenshot({ path: `${dir}/${name}.png` }); out.shots.push({ name, overflowPx: ov }); };
+  const shot = async (name) => { console.log('shot', name); await p.waitForTimeout(500); const ov = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); await p.screenshot({ path: `${dir}/${name}.png` }); out.shots.push({ name, overflowPx: ov }); };
   await p.goto('http://localhost:8123/'); await p.waitForTimeout(4000);
   await shot('1-picks');
   await p.evaluate(() => window.scrollBy(0, 700)); await shot('2-picks-scrolled');
@@ -33,3 +35,4 @@ try {
 srv.close();
 fs.writeFileSync(`${dir}/check.json`, JSON.stringify(out, null, 1));
 console.log(JSON.stringify(out, null, 1));
+process.exit(0);
