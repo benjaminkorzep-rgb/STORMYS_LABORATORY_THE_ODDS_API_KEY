@@ -1,0 +1,6 @@
+# Goggle$ — live NBA player-prop identifier. Free Workers plan: no KV, no cron, no paid features.
+name = "goggles"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Account comes from the CLOUDFLARE_ACCOUNT_ID secret in the deploy-goggles job (Ben's own account).

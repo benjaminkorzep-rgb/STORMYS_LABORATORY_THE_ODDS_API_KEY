@@ -1,0 +1,40 @@
+# Goggle$: test, deploy the goggles Worker to Ben's Cloudflare account (free plan), then check it live on the
+# current slate and publish the check (verify.json + phone screenshots) to the goggles-verify branch.
+# Uses the existing repo secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID; nothing secret is written anywhere.
+name: deploy-goggles
+on:
+  push: { branches: [claude/goggles], paths: ["goggles/**", ".github/workflows/deploy-goggles.yml"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: goggles, cancel-in-progress: false }
+env: { GOGGLES_URL: "https://goggles.benkorzep13.workers.dev" }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tests
+        run: node --test goggles/test/goggles.test.mjs
+      - name: Embed the app into the Worker
+        run: node goggles/build.mjs
+      - name: Deploy
+        run: npx --yes wrangler@4 deploy --config goggles/wrangler.toml
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+      - name: Check the live app on tonight's slate
+        run: sleep 15 && node goggles/verify.mjs "$GOGGLES_URL"
+      - name: Phone screenshots
+        if: always()
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node goggles/shot.mjs "$GOGGLES_URL" | tee verify/shot.json
+      - name: Publish the check to goggles-verify
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp -r verify/. /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub && git init -q -b goggles-verify && git config user.name "goggles-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "goggles verify $(date -u +%FT%TZ) ${GITHUB_SHA::7}" || exit 0
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" goggles-verify
