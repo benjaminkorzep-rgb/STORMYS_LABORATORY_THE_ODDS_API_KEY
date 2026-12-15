@@ -30,7 +30,7 @@ export function rowPayload(r) {
     marketMean: r1(r.marketMean), margin: r3(r.margin), labelBy: r.labelBy || null, heldReason: r.verdict === 'held' ? heldReason(r) : null,
     flags: (r.flags || []).map((f) => ({ t: f.t, k: f.k })), why: r.why || [],
     ladder: (r.ladder || []).map((l) => [l.over, l.am]),
-    bt: r.bt ? { side: r.bt.side, pSide: r3(r.bt.pSide), pMkt: r3(r.bt.pMkt), ev: r3(r.bt.ev), mean: r1(r.bt.mean), min: r1(r.bt.min), n: r.bt.n, pick: !!r.bt.pick,
+    bt: r.bt ? { side: r.bt.side, pSide: r3(r.bt.pSide), pMkt: r3(r.bt.pMkt), ev: r3(r.bt.ev), mean: r1(r.bt.mean), min: r1(r.bt.min), n: r.bt.n, pick: !!r.bt.pick, pCal: r.bt.pCal == null ? null : r3(r.bt.pCal), evCal: r.bt.evCal == null ? null : r3(r.bt.evCal),
       price: r.bt.side === 'over' ? r.overAm ?? null : r.underAm ?? null, rank: r.btRank ?? null } : null,
     card: { facts: (c.facts || []).filter(usefulFact).map((f) => ({ k: f.k, v: plain(f.v) })), support: c.support || [], against: c.against || [], invalidate: c.invalidate || [], quality: c.quality || [] },
   };

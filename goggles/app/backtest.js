@@ -21,4 +21,17 @@ export const BACKTEST = Object.freeze({
     byWeek: [['Nov 24–30', 37, -1.4], ['Dec 1–7', 27, 4.3], ['Dec 8–14', 38, 15.8]],
     stress: [['Every price 2% worse', 4.4], ['Without its 5 best days', -16.2]],
   },
+  // Tournament 2 (Dec 15): rivals for the five parts of the live model, benchmark frozen first, judged by log loss
+  // (lower = more accurate chances) over all 7,541 held-out lines, and by pick ROI. Market alone: 0.68729.
+  t2: {
+    marketLL: 0.68729,
+    parts: [
+      { part: 'Chance blend', inc: 'Fixed 35% model / 65% market', win: 'Calibrated per-market fit', ll: [0.68724, 0.68663], shipped: 'Shipped as the calibrated chance' },
+      { part: 'Player mean', inc: 'Recent per-minute rate x minutes', win: 'Kept (rivals: shorter memory, median, role minutes)', ll: [0.68663, 0.68639], shipped: 'Rival better but under the preset margin' },
+      { part: 'Spread', inc: 'Negative binomial', win: 'Kept (rivals: normal, real past misses)', ll: [0.68663, 0.68662], shipped: 'Tie' },
+      { part: 'Market chance', inc: 'Power de-vig', win: 'Kept (rivals: proportional, additive, Shin, fitted)', ll: [0.68724, 0.68719], shipped: 'Tie' },
+      { part: 'Pick rule', inc: 'Expected return 15%+', win: 'Kept (rivals: other cut-offs, unders only, calibrated picks)', roi: [[102, 6.5], [34, 1.6]], shipped: 'Current rule won' },
+    ],
+    verdict: 'One of five parts measurably improved. A second round of rivals did not change that, so the target of three was not met.',
+  },
 });

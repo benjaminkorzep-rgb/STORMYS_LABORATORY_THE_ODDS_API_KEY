@@ -24,14 +24,14 @@ function rowCard(r) {
   const when = r.gameState === 'in' ? `<span class="live">LIVE</span> ${esc(L.gameLabel(g))}` : r.gameState === 'post' ? 'Final' : esc(L.fmtTimeET(r.tip));
   const held = r.verdict === 'held'; const c = L.callOf(r);
   const bar = c.pSide != null && c.pMkt != null ? `<div class="bars"><div class="bar g" style="width:${Math.round(c.pSide * 100)}%"></div><div class="bar m" style="width:${Math.round(c.pMkt * 100)}%"></div></div>` : '';
-  const eng = r.verdict === 'ranked' ? `Old model ${r.score} ${esc(r.word)}` : r.verdict === 'held' ? `Old model held: ${esc(L.heldReason(r))}` : 'No old-model projection';
+  const cal = r.bt?.pCal != null ? `Calibrated chance ${L.fmtPct(r.bt.pCal)} · return ${L.fmtEv(r.bt.evCal)}` : '';
   const badge = c.src === 'bt' ? `<div class="score rank ${c.pick ? 'w-Strong' : (c.ev ?? 0) > 0 ? 'w-Lean' : 'w-Pass'}"><b>#${esc(c.rank ?? '–')}</b><small>${c.pick ? 'Pick' : (c.ev ?? 0) > 0 ? 'Lean' : 'Pass'}</small></div>`
     : `<div class="score ${wordClass(r.word)}"><b>${held ? '–' : r.score}</b><small>${esc(r.word)}</small></div>`;
   return `<button class="pick ${c.pick ? 'btpick' : ''}" data-id="${esc(r.id)}">
   <div class="top"><div class="who"><b>${esc(r.player)}</b><small>${esc(r.team)} · ${esc(r.matchup)} · ${when}</small></div>${badge}</div>
   <div class="call"><span class="side ${esc(c.side)}">${esc((c.side || '').toUpperCase())}</span> <b>${esc(r.line)}</b> ${esc(r.short)} <span class="price">${esc(L.fmtOdds(c.price))}</span></div>
   <div class="nums"><span>Model <b>${L.fmtPct(c.pSide)}</b></span><span>Market <b>${L.fmtPct(c.pMkt)}</b></span><span class="${(c.ev ?? 0) > 0 ? 'pos' : 'neg'}">Return ${L.fmtEv(c.ev)}</span></div>
-  ${bar}<div class="reason">${c.src === 'bt' ? eng : 'Backtest model: not enough games this season'}</div></button>`;
+  ${bar}<div class="reason">${c.src === 'bt' ? cal : 'Backtest model: not enough games this season'}</div></button>`;
 }
 
 function list(rows, emptyText) {
@@ -52,8 +52,8 @@ function filterBar(rows, { showGame = true } = {}) {
   ${showGame && games.length > 1 ? chips('game', [['all', 'All games'], ...games.map((g) => [g.id, g.matchup])], ui.game) : ''}
   <div class="selects">
     <label>Side<select data-s="side">${[['any', 'Any'], ['over', 'Over'], ['under', 'Under']].map(([v, t]) => `<option value="${v}" ${ui.side === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Show<select data-s="show">${[['all', 'Everything'], ['picks', 'Picks only'], ['engine50', 'Old model 50+']].map(([v, t]) => `<option value="${v}" ${ui.show === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Sort<select data-s="sort">${[['bt', 'Rank'], ['score', 'Old score'], ['edge', 'Old edge'], ['tip', 'Tip time']].map(([v, t]) => `<option value="${v}" ${ui.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Show<select data-s="show">${[['all', 'Everything'], ['picks', 'Picks only']].map(([v, t]) => `<option value="${v}" ${ui.show === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Sort<select data-s="sort">${[['bt', 'Rank'], ['tip', 'Tip time']].map(([v, t]) => `<option value="${v}" ${ui.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   </div></div>`;
 }
 
@@ -83,6 +83,9 @@ function roiView() {
   <h3>By side</h3>${tbl(B.f1.bySide)}
   <h3>By week</h3>${tbl(B.f1.byWeek)}
   <h3>Stress tests</h3><table class="roi"><tbody>${B.f1.stress.map(([k, r]) => `<tr><td>${esc(k)}</td><td>${sg(r)}</td></tr>`).join('')}</tbody></table>
+  <h3>Second test: rivals for each part of the model</h3><p class="mute">Accuracy of the chances on all ${'7,541'} held-out lines (log loss, lower is better; market alone ${B.t2.marketLL}).</p>
+  <table class="roi"><thead><tr><th>Part</th><th>Before → after</th><th>Result</th></tr></thead><tbody>${B.t2.parts.map((p) => `<tr><td>${esc(p.part)}<br><small>${esc(p.win)}</small></td><td>${p.ll ? `${p.ll[0]} → ${p.ll[1]}` : `${p.roi[0][0]} picks ${p.roi[0][1]}% vs ${p.roi[1][0]} picks ${p.roi[1][1]}%`}</td><td>${esc(p.shipped)}</td></tr>`).join('')}</tbody></table>
+  <p class="warn">${esc(B.t2.verdict)}</p>
   ${rec?.graded ? `<h3>Live record of the old model</h3><p class="mute">${esc(rec.graded)} picks graded since Dec 13. Its chances scored ${esc(rec.modelLogLoss)} against the market's ${esc(rec.marketLogLoss)} (lower is better).</p>` : ''}
   <p class="mute">Backtest run ${esc(B.ranAt)}. Code and full results: docs/backtest-2026-12-15 on branch claude/goggles-backtest. Research only.</p>`;
 }
@@ -147,8 +150,9 @@ function sheetHtml(r) {
   <p class="verdict">${esc(r.why?.[0] || '')}</p>
   ${r.bt ? `<h3>Backtest model</h3><div class="kv"><div><small>Call</small><b>${esc(r.bt.side.toUpperCase())} ${esc(r.line)} at ${esc(L.fmtOdds(r.bt.price))}</b></div><div><small>Rank tonight</small><b>#${esc(r.bt.rank ?? '–')}${r.bt.pick ? ' · Pick' : ''}</b></div>
    <div><small>Model chance · market</small><b>${L.fmtPct(r.bt.pSide)} · ${L.fmtPct(r.bt.pMkt)}</b></div><div><small>Expected return</small><b class="${r.bt.ev > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.bt.ev)}</b></div>
+   <div><small>Calibrated chance</small><b>${L.fmtPct(r.bt.pCal)}</b></div><div><small>Calibrated return</small><b class="${(r.bt.evCal ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.bt.evCal)}</b></div>
    <div><small>Recent mean</small><b>${esc(r.bt.mean)}</b></div><div><small>Recent minutes · games used</small><b>${esc(r.bt.min)} · ${esc(r.bt.n)}</b></div></div>
-   <p class="mute small">Picks need an expected return of 15%+. On past games this model made +6.5% on 102 test picks (not proven).</p><h3>Old Goggle$ model</h3>` : ''}
+   <p class="mute small">Picks need an expected return of 15%+. On past games this model made +6.5% on 102 test picks (not proven). The calibrated chance is the most accurate chance tested on past games; it rates the model's edge much smaller.</p><h3>Old Goggle$ model (lost the backtest)</h3>` : ''}
   <div class="kv">
    <div><small>Goggle$ chance</small><b>${L.fmtPct(r.pSide)}</b></div><div><small>Market chance (no vig)</small><b>${L.fmtPct(r.pMkt)}</b></div>
    <div><small>Edge</small><b class="${(r.edge ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEdge(r.edge)}</b></div><div><small>Expected return at ${esc(L.fmtOdds(r.price))}</small><b class="${(r.ev ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.ev)}</b></div>

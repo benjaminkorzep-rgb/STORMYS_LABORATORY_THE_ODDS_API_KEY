@@ -72,7 +72,7 @@ export function filterRows(rows, f = {}) {
     && (!f.game || f.game === 'all' || r.e === f.game)
     && (!f.side || f.side === 'any' || callOf(r).side === f.side)
     && (!(f.minScore > 0) || (r.score ?? 0) >= f.minScore)
-    && (!f.show || f.show === 'all' || (f.show === 'picks' ? !!r.bt?.pick : f.show === 'engine50' ? r.verdict === 'ranked' && (r.score ?? 0) >= 50 : true))
+    && (!f.show || f.show === 'all' || (f.show === 'picks' ? !!r.bt?.pick : true))
     && (!q || `${r.player} ${r.team} ${r.matchup} ${r.short} ${r.statLabel}`.toLowerCase().includes(q)));
 }
 
@@ -179,9 +179,9 @@ export function summary(P) {
 export function normalizeUi(saved) {
   const u = { ...DEFAULT_UI, ...(saved && typeof saved === 'object' ? saved : {}) };
   if (!['picks', 'games', 'markets', 'players', 'roi', 'info'].includes(u.tab)) u.tab = 'picks';
-  if (!['all', 'picks', 'engine50'].includes(u.show)) u.show = 'all';
+  if (!['all', 'picks'].includes(u.show)) u.show = 'all';
   if (!['any', 'over', 'under'].includes(u.side)) u.side = 'any';
-  if (!['bt', 'score', 'edge', 'tip'].includes(u.sort)) u.sort = 'bt';
+  if (!['bt', 'tip'].includes(u.sort)) u.sort = 'bt';
   u.minScore = [0, 35, 50, 65].includes(Number(u.minScore)) ? Number(u.minScore) : 0;
   return u;
 }

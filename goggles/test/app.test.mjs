@@ -147,7 +147,7 @@ test('feed: engine ticket codes become plain words', async () => {
 });
 
 // ---- Backtest model rankings and the ROI tab ----
-import { hybridMean, hybridCall, HYBRID } from '../web/hybrid.js';
+import { hybridMean, hybridCall, HYBRID, calibratedChance } from '../web/hybrid.js';
 import { boxRows, playerHistory } from '../web/boxscore.js';
 import { BACKTEST } from '../app/backtest.js';
 
@@ -193,14 +193,36 @@ test('rankings: backtest call wins over the engine call, sorted by expected retu
 });
 
 test('rankings: payload carries the backtest call and rank', () => {
-  const p = rowPayload({ ...row({ id: 'x' }), overAm: -115, underAm: -105, btRank: 4, bt: { side: 'under', pSide: 0.61234, pMkt: 0.5, ev: 0.1666, mean: 18.44, min: 31.27, n: 12, pick: true } });
-  assert.deepEqual(p.bt, { side: 'under', pSide: 0.612, pMkt: 0.5, ev: 0.167, mean: 18.4, min: 31.3, n: 12, pick: true, price: -105, rank: 4 });
+  const p = rowPayload({ ...row({ id: 'x' }), overAm: -115, underAm: -105, btRank: 4, bt: { side: 'under', pSide: 0.61234, pMkt: 0.5, ev: 0.1666, mean: 18.44, min: 31.27, n: 12, pick: true, pCal: 0.52345, evCal: 0.00051 } });
+  assert.deepEqual(p.bt, { side: 'under', pSide: 0.612, pMkt: 0.5, ev: 0.167, mean: 18.4, min: 31.3, n: 12, pick: true, pCal: 0.523, evCal: 0.001, price: -105, rank: 4 });
 });
 
-test('ui: ROI tab and the new sort are accepted; old saved sorts survive', () => {
+test('ui: ROI tab accepted; sorts and filters of the defeated old model fall back to the ranking', () => {
   assert.equal(L.normalizeUi({ tab: 'roi' }).tab, 'roi');
   assert.equal(L.normalizeUi({}).sort, 'bt');
-  assert.equal(L.normalizeUi({ sort: 'score' }).sort, 'score');
+  assert.equal(L.normalizeUi({ sort: 'score' }).sort, 'bt');
+  assert.equal(L.normalizeUi({ sort: 'tip' }).sort, 'tip');
+  assert.equal(L.normalizeUi({ show: 'engine50' }).show, 'all');
+});
+
+test('calibrated chance: market-led, model nudges it, junk in gives null', () => {
+  const c = calibratedChance(0.7, 0.5, 'ast');
+  assert.ok(c > 0.5 && c < 0.6, 'a 70% model and a 50% market gives a small lean, not 60%');
+  assert.ok(calibratedChance(0.5, 0.7, 'ast') > 0.6, 'the market carries most of the weight');
+  assert.equal(calibratedChance(NaN, 0.5, 'pts'), null);
+  assert.equal(calibratedChance(0.5, 0.5, 'stl'), null);
+  for (const [a, b] of [[0, 0.5], [1, 0.5], [0.5, 0], [0.5, 1]]) { const v = calibratedChance(a, b, 'pts'); assert.ok(v >= 0 && v <= 1); }
+  const h = hybridCall({ games: gms(10, { ast: 9 }), stat: 'ast', line: 6.5, overDec: 1.91, underDec: 1.91, pOverFair: 0.5 });
+  assert.ok(h.pCal > 0.5 && h.pCal < h.pSide, 'calibrated chance sits between the market and the blend');
+  assert.ok(Math.abs(h.evCal - (h.pCal * 1.91 - 1)) < 1e-12);
+});
+
+test('calibrated chance: failure inputs never throw (frozen case B15)', () => {
+  for (const g of [[], gms(2), gms(5, { min: 0 }), gms(5, { pts: NaN })]) assert.equal(hybridCall({ games: g, stat: 'pts', line: 20.5, overDec: 1.9, underDec: 1.9, pOverFair: 0.5 }), null);
+  for (const [o, u, f] of [[1, 1.9, 0.5], [1.9, 1.9, 0], [1.9, 1.9, 1]]) assert.equal(hybridCall({ games: gms(10), stat: 'pts', line: 20.5, overDec: o, underDec: u, pOverFair: f }), null);
+  const big = hybridCall({ games: gms(10, { pts: 60 }), stat: 'pts', line: 20, overDec: 1.9, underDec: 1.9, pOverFair: 0.5 });
+  const tiny = hybridCall({ games: gms(10, { fg3m: 0.2 }), stat: 'fg3m', line: 0.5, overDec: 1.9, underDec: 1.9, pOverFair: 0.5 });
+  for (const c of [big, tiny]) assert.ok(c.pCal >= 0 && c.pCal <= 1 && Number.isFinite(c.ev));
 });
 
 test('ROI tab: the live model is the one with the best held-out return', () => {
