@@ -62,7 +62,8 @@ function picksView() {
   const rk = L.sortRows(L.filterRows(ranked, f), ui.sort);
   const hd = L.sortRows(L.filterRows(held, { ...f, minScore: 0 }), ui.sort);
   const reasons = [...L.groupBy(hd, (r) => L.heldReason(r))].sort((a, b) => b[1].length - a[1].length);
-  return `<section class="summary">${S.lines.map((l) => `<p>${esc(l)}</p>`).join('')}<p class="warn">${esc(S.unproven)}</p></section>
+  return `<details class="summary"><summary><span><b>${S.ranked}</b> ranked · <b>${S.solid}</b> Solid+ · ${esc((P.funnel?.twoWayOffers ?? 0).toLocaleString('en-US'))} props read</span></summary>${S.lines.map((l) => `<p>${esc(l)}</p>`).join('')}<p class="warn">${esc(S.unproven)}</p></details>
+  <p class="unproven">Unproven model: treat edges as leads to check. Tap the line above for why.</p>
   ${filterBar([...ranked, ...held])}
   <h2>Ranked <small>${rk.length}</small></h2>
   ${list(rk, ranked.length ? 'No ranked props match these filters.' : 'Nothing ranked right now. During live games most pregame lines are held back; the next slate ranks once lines post.')}
@@ -79,7 +80,7 @@ function gamesView() {
     return `<button class="game" data-game="${esc(g.id)}"><div class="top"><b>${esc(g.matchup)}</b><span class="${g.state === 'in' ? 'live' : 'mute'}">${esc(L.gameLabel(g))}</span></div>
     <small>${esc(g.spread || 'No spread')}${g.total != null ? ` · total ${esc(g.total)}` : ''}${g.pBlowout != null ? ` · blowout risk ${L.fmtPct(g.pBlowout)}` : ''}</small>
     <div class="nums"><span>${rows.length} props</span><span>${rk.length} ranked</span>${best ? `<span>Best: ${esc(best.player)} ${sideTxt(best)} ${esc(best.line)} ${esc(best.short)}</span>` : ''}</div>
-    ${g.lines ? '' : '<small class="neg">No ESPN BET lines read for this game</small>'}</button>`;
+    ${g.lines || g.state === 'post' ? '' : '<small class="neg">No ESPN BET lines read for this game yet</small>'}</button>`;
   }).join('')}</div>`;
 }
 

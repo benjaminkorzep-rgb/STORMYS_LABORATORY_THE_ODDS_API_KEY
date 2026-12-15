@@ -84,11 +84,11 @@ export function indexHtml({ css, js, payload = null }) {
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>${css}</style></head><body>
-<header class="bar-top"><h1>Goggle$</h1><div class="meta"><small id="slate"></small><small id="stamp" class="stamp">Loading…</small></div><button id="refresh" aria-label="Refresh">↻</button></header>
+<header class="bar-top"><h1>Goggle$</h1><div class="meta"><small id="slate"></small><small id="stamp" class="stamp">Loading…</small></div><button id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
 <div id="err" hidden></div>
 <main id="view"><p class="empty">Loading tonight's lines…</p></main>
 <nav class="tabs">
-<button data-tab="picks"><span>★</span>Picks</button><button data-tab="games"><span>◷</span>Games</button><button data-tab="markets"><span>▤</span>Markets</button><button data-tab="players"><span>⌕</span>Players</button><button data-tab="info"><span>ⓘ</span>Info</button>
+<button data-tab="picks"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Picks</button><button data-tab="games"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Games</button><button data-tab="markets"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Markets</button><button data-tab="players"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Players</button><button data-tab="info"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Info</button>
 </nav>
 <div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"></div>
 ${inline}<script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;

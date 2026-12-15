@@ -29,7 +29,17 @@ try {
   await p.evaluate(() => window.scrollTo(0, 0));
   const held = p.locator('details.heldbox > summary'); if (await held.count()) { await held.click(); await held.scrollIntoViewIfNeeded(); await shot('5-held'); }
   for (const t of ['games', 'markets', 'players', 'info']) { await p.locator(`.tabs button[data-tab=${t}]`).click(); await p.evaluate(() => window.scrollTo(0, 0)); await shot(`6-${t}`); }
-  out.stamp = await p.locator('#stamp').textContent(); out.err = await p.locator('#err').textContent(); out.errors = errs;
+  out.stamp = await p.locator('#stamp').textContent();
+  // Layout pass with pick cards on screen even when no game is pregame: a copy of the payload with every held
+  // row shown as ranked (screenshots only; never published as data).
+  const demo = { ...payload, at: new Date().toISOString(), rows: payload.rows.map((r, i) => ({ ...r, verdict: 'ranked', score: Math.max(20, 90 - i), word: ['Elite', 'Strong', 'Solid', 'Lean'][Math.min(3, Math.floor(i / 5))], heldReason: null })) };
+  await p.evaluate((d) => { localStorage.clear(); window.__demo = d; }, demo);
+  await p.route('**/report.json*', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(demo) }));
+  await p.goto('http://localhost:8123/'); await p.waitForTimeout(3000);
+  await shot('demo-1-picks');
+  await p.locator('button.pick').first().click(); await shot('demo-2-detail');
+  await p.locator('#sheet').evaluate((e) => e.scrollBy(0, 650)); await shot('demo-3-detail-scrolled');
+  await p.locator('#sheet').evaluate((e) => e.scrollBy(0, 900)); await shot('demo-4-detail-evidence'); out.err = await p.locator('#err').textContent(); out.errors = errs;
   await b.close();
 } catch (e) { out.shotError = String(e.stack || e); }
 srv.close();
