@@ -117,3 +117,18 @@ test('report: builds cards and renders every ranked prop', () => {
   assert.ok(r.card.facts.some((f) => f.k === 'This season' && /cleared 22.5 in 15 of 15/.test(f.v)), JSON.stringify(r.card.facts));
   const html = renderReport(R); assert.ok(html.includes('Test Guard') && html.includes('How the number is made') && html.includes('Not built yet'));
 });
+import { parseEspnTime, lastChange } from '../web/board.js';
+test('ESPN times without seconds parse as UTC', () => {
+  assert.equal(parseEspnTime('2026-12-14T20:51Z'), Date.parse('2026-12-14T20:51:00Z')); assert.equal(parseEspnTime('2026-12-14T20:51'), Date.parse('2026-12-14T20:51:00Z')); assert.ok(Number.isNaN(parseEspnTime(null)));
+});
+test('last real change ignores the 30-minute keep-alive points', () => {
+  assert.equal(lastChange([{ t: 1, line: 5.5, p: 0.5 }, { t: 2, line: 5.5, p: 0.5 }, { t: 3, line: 6.5, p: 0.5 }, { t: 4, line: 6.5, p: 0.5 }]), 3);
+});
+test('live game: a pregame line the player already cleared is held, not ranked', () => {
+  const player = { id: '7', name: 'Shooter', team: 'AAA', status: 'Active', pPlay: 1, starter: true, min: { mean: 32, p10: 28, p90: 36 }, proj: { fg3m: { mean: 2.5 } }, form: { season: { n: 20 } } };
+  const snapshot = { games: [{ id: '1', injuries: [], analysis: { players: [player] } }] };
+  const offer = { eventId: '1', playerId: '7', stat: 'fg3m', line: 1.5, openLine: 1.5, overDec: 2.58, underDec: 1.48, overAm: '+158', underAm: '-210', pOverFair: 0.35, pOverOpenFair: 0.35, margin: 0.06, labelBy: 'ladder', updated: '2026-12-15T02:31Z' };
+  const gs = { 1: { id: '1', state: 'in', date: '2026-12-15T00:00Z', period: 2, clockSec: 95, margin: 5 } };
+  const b = buildBoard({ offers: [offer], snapshot, gameState: gs, live: { 7: { pts: 9, reb: 0, ast: 1, fg3m: 3, min: 14, pf: 0 } }, propStats: [], history: {}, nowMs: Date.parse('2026-12-15T00:40:00Z') });
+  assert.equal(b.rows[0].verdict, 'held'); assert.ok(b.rows[0].flags.some((f) => f.t === 'Pregame line, game live'));
+});

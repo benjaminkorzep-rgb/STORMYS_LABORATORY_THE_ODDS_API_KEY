@@ -2,6 +2,7 @@
 // against it, what could invalidate it, and how good the data is. Pure, used by the report builder and the phone.
 import * as M from './model.js';
 import { normName } from './feed.js';
+import { parseEspnTime } from './board.js';
 
 const SUM = { pra: ['pts', 'reb', 'ast'], pr: ['pts', 'reb'], pa: ['pts', 'ast'], ra: ['reb', 'ast'], stlblk: ['stl', 'blk'] };
 export const statOf = (g, stat) => (SUM[stat] || [stat]).reduce((s, k) => s + (Number(g[k]) || 0), 0);
@@ -81,7 +82,7 @@ export function analyzeRow(r, ctx) {
   if (r.move?.dir) (r.move.dir > 0) === over ? support.push('ESPN BET has moved toward this side since open.') : against.push('ESPN BET has moved away from this side since open.');
   if (r.edge != null && r.edge < 0.01) against.push('Edge under 1 point: Goggle$ and the market nearly agree.');
   if (r.labelBy === 'order') quality.push('Over/under labelled by item order (no ladder to confirm).');
-  if (r.updated && linesAt) { const age = (Date.parse(linesAt) - Date.parse(r.updated.length <= 17 ? r.updated + ':00Z' : r.updated)) / 60000; if (age > 180) quality.push(`ESPN last changed this line ${Math.round(age / 60)} h ago.`); }
+  if (r.updated && linesAt) { const age = (Date.parse(linesAt) - parseEspnTime(r.updated)) / 60000; if (age > 180) quality.push(`ESPN last changed this line ${Math.round(age / 60)} h ago.`); }
   invalidate.push('A late scratch, starting-lineup change or minutes restriction announced after this read.');
   // Fair line: the model's median, and the market's implied median.
   return { facts, support, against, invalidate, quality, fairModel: r.model ? r.model.median : null };

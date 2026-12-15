@@ -31,6 +31,10 @@ export function liveLinesFromSummary(summary) {
   }
   return out;
 }
+// ESPN writes lastUpdated as e.g. 2026-12-14T20:51Z (no seconds).
+export const parseEspnTime = (u) => { if (!u) return NaN; const x = /T\d\d:\d\dZ$/.test(u) ? u.replace(/Z$/, ':00Z') : /T\d\d:\d\d$/.test(u) ? u + ':00Z' : u; return Date.parse(x); };
+// Time of the last real change (line moved or over chance moved >= 0.5 pt) in a feed history series.
+export const lastChange = (a) => { if (!a?.length) return null; let t = a[0].t; for (let i = 1; i < a.length; i++) if (a[i].line !== a[i - 1].line || Math.abs(a[i].p - a[i - 1].p) >= 0.005) t = a[i].t; return t; };
 const liveVal = (L, stat) => stat === 'pra' ? L.pts + L.reb + L.ast : stat === 'pr' ? L.pts + L.reb : stat === 'pa' ? L.pts + L.ast : stat === 'ra' ? L.reb + L.ast : stat === 'stlblk' ? (L.stl || 0) + (L.blk || 0) : L[stat];
 
 export function evaluateOffer(o, ctx) {
@@ -43,7 +47,9 @@ export function evaluateOffer(o, ctx) {
   if (st.state === 'post') { row.verdict = 'final'; row.score = 0; row.word = 'Final'; return row; }
   const status = statusRank(pl?.injury?.status || pl?.status);
   row.status = pl?.injury?.status || pl?.status || 'Active';
-  const proj = pl && !pl.noProjection ? M.projectionFor(pl, o.stat) : null;
+  const proj0 = pl && !pl.noProjection ? M.projectionFor(pl, o.stat) : null;
+  const scale = ctx.scale?.[o.stat] ?? 1;
+  const proj = proj0 && { ...proj0, mean: proj0.mean * scale };
   if (status === 'out') { row.verdict = 'out'; row.score = 0; row.word = 'Out'; row.flags.push({ t: 'Ruled out', k: 'bad' }); return row; }
   if (!proj) { row.verdict = 'unmodelled'; row.score = 0; row.word = 'No model'; row.why.push('No Hoop Goggles projection for this player (outside the 26-man rotation list).'); return row; }
   let dist = proj, already = 0, liveNote = null;
@@ -57,11 +63,17 @@ export function evaluateOffer(o, ctx) {
   const need = o.line - already;
   const pModel = need < 0 ? 1 : M.probOver(pmf, need);
   const expFinal = already + dist.mean;
-  row.model = { mean: +expFinal.toFixed(1), p10: already + M.quantile(pmf, 0.1), p90: already + M.quantile(pmf, 0.9), median: already + M.quantile(pmf, 0.5), pOver: pModel, minutes: proj.minMean, live: liveNote };
+  row.model = { raw: +(proj0.mean).toFixed(1), scale, mean: +expFinal.toFixed(1), p10: already + M.quantile(pmf, 0.1), p90: already + M.quantile(pmf, 0.9), median: already + M.quantile(pmf, 0.5), pOver: pModel, minutes: proj.minMean, live: liveNote };
   // Frozen line during a live game: ESPN may stop updating pregame lines at tip.
-  const lineTime = o.updated ? Date.parse(o.updated.length <= 17 ? o.updated + ':00Z' : o.updated) : NaN;
+  const lineTime = parseEspnTime(o.updated);
   const tipMs = Date.parse(row.tip || '');
-  const frozen = st.state === 'in' && Number.isFinite(lineTime) && Number.isFinite(tipMs) && lineTime < tipMs;
+  // In a live game a pregame line that ESPN left up is not a price: treat it as frozen when it was last set
+  // before tip, when the player has already cleared it but the over is not priced near-certain, or when the
+  // feed has seen no change to it for 15 minutes of game time.
+  const lastMove = lastChange(ctx.history?.[`${o.eventId}|${o.playerId}|${o.stat}`]);
+  const frozen = st.state === 'in' && ((Number.isFinite(lineTime) && Number.isFinite(tipMs) && lineTime < tipMs)
+    || (already > o.line && (o.pOverFair ?? 0) < 0.9)
+    || (Number.isFinite(tipMs) && nowMs - tipMs > 15 * 60000 && (lastMove == null || nowMs - lastMove > 15 * 60000)));
   const pFair = o.pOverFair;
   const pBlend = frozen ? pModel : M.blend(pModel, pFair);
   const side = pBlend >= pFair ? 'over' : 'under';
@@ -89,13 +101,14 @@ export function evaluateOffer(o, ctx) {
   const n = pl.form?.season?.n ?? 0; if (n < 5) add(`Only ${n} games`, 'warn', 0.65, 'Small sample this season.');
   const pBlow = game?.analysis?.pBlowout15; if (pBlow > 0.3 && side === 'over' && pl.starter) add(`Blowout ${Math.round(pBlow * 100)}%`, 'warn', 0.85, 'Starters lose late minutes in blowouts.');
   if (proj.rateOnly) add('Rate-only projection', 'info', 0.6, 'No engine projection for this stat: per-36 rate times projected minutes, with an unfitted spread.');
-  if (o.labelBy === 'order') add('Side by order', 'info', 0.85, 'ESPN does not label over/under here and no ladder confirmed it; side taken from item order.');
+  if (o.labelBy === 'order') add('Side by order', 'info', 0.95, 'ESPN does not label over/under here and no ladder confirmed it; side taken from item order (which agreed with the ladder every time it could be checked tonight).');
   if ((o.margin ?? 0) > 0.09) add(`Vig ${(o.margin * 100).toFixed(1)}%`, 'info', 0.9);
   if (move) { const agree = (move > 0) === (side === 'over'); if (agree) add('Market moving our way', 'good', 1.1, 'Line or price has moved toward this side since open.'); else add('Market moving against', 'bad', 0.7, 'Line or price has moved away from this side since open.'); }
   const teamOut = (game?.injuries || []).filter((i) => AB(i.team) === AB(pl.team) && statusRank(i.status) === 'out').length;
   if (teamOut >= 2) row.flags.push({ t: `${teamOut} teammates out`, k: 'info' });
-  if (frozen) { add('Line frozen at tip', 'info', 0, 'ESPN stopped updating this line at tip-off; shown for tracking, not ranked.'); }
-  if (st.state === 'in' && !frozen) row.flags.push({ t: 'LIVE line', k: 'good' });
+  if (frozen) { add('Pregame line, game live', 'info', 0, 'This is a pregame line ESPN has not updated for the game in progress; shown for tracking, not ranked.'); }
+  if (!frozen && Math.abs(pModel - pFair) > 0.3) add('Model and market far apart', 'warn', 0.5, `Model ${Math.round(pModel * 100)}% vs market ${Math.round(pFair * 100)}% on the over: a gap this big usually means news or a role change the model missed.`);
+  if (st.state === 'in' && !frozen) add('Live: in-game model unvalidated', 'warn', 0.7, 'In-game pricing uses a simple minutes-left model that has not been tested on graded games.');
   if (L?.dnp) add('Not playing', 'bad', 0);
   row.quality = q;
   row.score = M.confidenceScore(row.edge, q);
@@ -109,7 +122,16 @@ export function evaluateOffer(o, ctx) {
 
 export function buildBoard({ offers, snapshot, gameState, live, names, teams, history, propStats, nowMs }) {
   const idx = indexSnapshot(snapshot);
-  const rows = offers.map((o) => evaluateOffer(o, { idx, gameState, live, names, teams, history, nowMs }));
+  const ctx = { idx, gameState, live, names, teams, history, nowMs };
+  // Slate-level bias check: on pregame props, the median ratio of the model's mean to the market's implied mean,
+  // per stat. The engine has run below the market slate-wide (and lost to it on graded picks), so each stat's
+  // projections are rescaled by that median before pricing; what remains is player-relative disagreement.
+  const first = offers.map((o) => evaluateOffer(o, ctx));
+  const bias = {};
+  for (const r of first) if (r.gameState === 'pre' && r.model && r.marketMean > 0) (bias[r.stat] = bias[r.stat] || []).push(r.model.mean / r.marketMean);
+  const scale = {};
+  for (const [st, a] of Object.entries(bias)) { a.sort((x, y) => x - y); const med = a[Math.floor(a.length / 2)]; bias[st] = { n: a.length, medianRatio: +med.toFixed(3) }; if (a.length >= 15) scale[st] = 1 / med; }
+  const rows = offers.map((o) => evaluateOffer(o, { ...ctx, scale }));
   const order = { ranked: 0, held: 1, unmodelled: 2, out: 3, final: 4 };
   rows.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (b.edge ?? -1) - (a.edge ?? -1));
   rows.forEach((r, i) => { r.rank = i + 1; });
@@ -125,5 +147,5 @@ export function buildBoard({ offers, snapshot, gameState, live, names, teams, hi
     byWord: Object.fromEntries(M.WORDS.map(([, w]) => [w, ranked.filter((r) => r.word === w).length])),
   };
   funnel.check = funnel.finalGames + funnel.out + funnel.unmodelled + funnel.held + funnel.ranked === funnel.twoWayOffers;
-  return { rows, funnel };
+  return { rows, funnel, bias, scale };
 }

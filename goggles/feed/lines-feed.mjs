@@ -62,13 +62,13 @@ async function cycle() {
   const [pp, ud] = await Promise.all([
     getJ('prizepicks', 'https://api.prizepicks.com/projections?league_id=7&per_page=1000&single_stat=true', 20000, { 'user-agent': 'Mozilla/5.0' }),
     getJ('underdog', 'https://api.underdogfantasy.com/beta/v5/over_under_lines', 20000, { 'user-agent': 'Mozilla/5.0' }),
-  ]);
+  ]).then(async ([a, b]) => [a, b || (sources.underdog?.status === 426 ? await getJ('underdog-v6', 'https://api.underdogfantasy.com/beta/v6/over_under_lines', 20000, { 'user-agent': 'Mozilla/5.0' }) : null)]);
   const dfs = [...(pp ? parsePrizePicks(pp) : []), ...(ud ? parseUnderdog(ud) : [])];
   // Kalshi: find NBA player-stat series once per run, then read their open markets each cycle.
   if (!kalshiSeries) { const ser = await getJ('kalshi-series', 'https://api.elections.kalshi.com/trade-api/v2/series?category=Sports', 20000);
-    kalshiSeries = (ser?.series || []).filter((x) => /nba|pro basketball/i.test(`${x.title} ${x.ticker}`) && /point|rebound|assist|three|3-point|player|steal|block/i.test(x.title || '')).map((x) => x.ticker).slice(0, 12); }
+    kalshiSeries = (ser?.series || []).filter((x) => /\bnba\b|pro basketball/i.test(`${x.title} ${x.ticker}`) && !/wnba|draft|summer|mvp|series|conference|contest|season/i.test(`${x.title} ${x.ticker}`) && /point|rebound|assist|three|3-point|player|steal|block/i.test(x.title || '')).map((x) => x.ticker).slice(0, 12); }
   const kalshi = []; for (const t of kalshiSeries || []) { const j = await getJ(`kalshi-${t}`, `https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=${encodeURIComponent(t)}&status=open&limit=1000`, 20000); kalshi.push(...kalshiMarkets(j)); }
-  const poly = polymarketMarkets(await getJ('polymarket', 'https://gamma-api.polymarket.com/events?tag_slug=nba&closed=false&limit=200', 20000));
+  const poly = polymarketMarkets(await getJ('polymarket', 'https://gamma-api.polymarket.com/events?tag_slug=nba&closed=false&limit=200', 20000)).filter((m) => /points|rebounds|assists|threes|3-pointers|o\/u/i.test(m.title || ''));
   // Live box scores for games in progress.
   const live = {}; for (const g of open.filter((x) => x.state === 'in')) { const s = await getJ(`summary-${g.id}`, `${SITE}/summary?event=${g.id}`); if (s) Object.assign(live, liveLinesFromSummary(s)); }
   for (const g of games) { const s = (sb.events || []).find((e) => String(e.id) === g.id); const c = s?.competitions?.[0]; const clock = String(s?.status?.displayClock || '12:00').split(':').map(Number);
