@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-15T04:34:30.171Z",
+ "updatedAt": "2026-12-15T05:31:36.214Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -9288,6 +9288,90 @@
    "result": "loss",
    "actual": 12,
    "gradedUtc": "2026-12-15T04:34:30.171Z"
+  },
+  {
+   "id": "83e82b9aaa9d8fe5",
+   "result": "win",
+   "actual": 9,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "930fca4ae82c96a0",
+   "result": "loss",
+   "actual": 9,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "9303f6ff8e2fde12",
+   "result": "loss",
+   "actual": 5,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "279f2fbb340ddff3",
+   "result": "loss",
+   "actual": 4,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "951ea14e47a8b07b",
+   "result": "win",
+   "actual": 15,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "9e8096a434296438",
+   "result": "win",
+   "actual": 14,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "63825adc79620b8a",
+   "result": "loss",
+   "actual": 4,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "e679470a8fd6b76c",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "01743f8b431a4fb6",
+   "result": "win",
+   "actual": 8,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "368896e5a2e786c9",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "763b55a6bc042d81",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "515b3979204d416e",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "fb174df2963f4f22",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "eabfc7e31f546cb7",
+   "result": "loss",
+   "actual": 32,
+   "gradedUtc": "2026-12-15T05:31:36.214Z"
   }
  ],
  "log": [
@@ -9321,6 +9405,11 @@
    "at": "2026-12-15T04:34:30.171Z",
    "op": "grade",
    "added": 191
+  },
+  {
+   "at": "2026-12-15T05:31:36.214Z",
+   "op": "grade",
+   "added": 14
   }
  ]
 }
