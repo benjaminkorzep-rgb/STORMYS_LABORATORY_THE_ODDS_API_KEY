@@ -11,6 +11,7 @@ import { htmlFor } from './build-html.mjs';
 import { buildReport } from '../web/report.js';
 import { appPayload } from '../web/app-data.js';
 import { singleFile } from '../app/build.mjs';
+import { seasonHistory } from './season.mjs';
 
 const BUDGET_MIN = Number(process.argv[2] || 330);
 const EVERY_MS = 120000;
@@ -19,7 +20,7 @@ const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
 const RAW = 'https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/goggles-lines';
 const OUT = '/tmp/goggles-lines';
 const SNAP = 'https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/snapshot-data';
-let daily = null, kalshiSeries = null;
+let daily = null, kalshiSeries = null, season = null, seasonAt = 0;
 const started = Date.now();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const etDate = () => { const et = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); if (et.getHours() < 6) et.setDate(et.getDate() - 1); return `${et.getFullYear()}${String(et.getMonth() + 1).padStart(2, '0')}${String(et.getDate()).padStart(2, '0')}`; };
@@ -86,7 +87,9 @@ async function cycle() {
   try {
     if (!daily || daily.date !== date.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')) daily = await getJ('daily-logs', `${SNAP}/daily.json`, 30000);
     const snapshot = await getJ('engine-snapshot', `${SNAP}/latest.json`, 30000); const record = await getJ('pick-ledger', `${SNAP}/ledger-summary.json`, 20000);
-    const R = buildReport({ lines: doc, snapshot, daily, history, record, nowMs: now });
+    if (!season || now - seasonAt > 3 * 3600e3) { try { season = await seasonHistory(getJ, now); seasonAt = now; console.log(`season history: ${season.games} games (${season.added} new since the archive)`); } catch (e) { console.log('season history failed:', e.message); }
+      for (const k of Object.keys(sources)) if (/^season-(sb|box)-/.test(k)) delete sources[k]; }
+    const R = buildReport({ lines: doc, snapshot, daily, history, record, hist: season?.hist || null, nowMs: now });
     // report.json feeds the iPhone app (GitHub Pages); goggles.html is the single downloadable file.
     const payload = appPayload(R);
     fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(payload));

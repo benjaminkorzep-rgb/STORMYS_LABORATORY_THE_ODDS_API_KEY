@@ -30,12 +30,18 @@ export function rowPayload(r) {
     marketMean: r1(r.marketMean), margin: r3(r.margin), labelBy: r.labelBy || null, heldReason: r.verdict === 'held' ? heldReason(r) : null,
     flags: (r.flags || []).map((f) => ({ t: f.t, k: f.k })), why: r.why || [],
     ladder: (r.ladder || []).map((l) => [l.over, l.am]),
+    bt: r.bt ? { side: r.bt.side, pSide: r3(r.bt.pSide), pMkt: r3(r.bt.pMkt), ev: r3(r.bt.ev), mean: r1(r.bt.mean), min: r1(r.bt.min), n: r.bt.n, pick: !!r.bt.pick,
+      price: r.bt.side === 'over' ? r.overAm ?? null : r.underAm ?? null, rank: r.btRank ?? null } : null,
     card: { facts: (c.facts || []).filter(usefulFact).map((f) => ({ k: f.k, v: plain(f.v) })), support: c.support || [], against: c.against || [], invalidate: c.invalidate || [], quality: c.quality || [] },
   };
 }
 
 export function appPayload(R) {
-  const rows = R.board.rows.filter((r) => r.verdict === 'ranked' || r.verdict === 'held').map(rowPayload);
+  // Full rankings: every pregame or live prop with a line, not only the ones the engine ranked; the backtest
+  // model's order (expected value of its better side) is the main ranking.
+  const keep = R.board.rows.filter((r) => r.verdict === 'ranked' || r.verdict === 'held' || (r.verdict === 'unmodelled' && r.bt));
+  [...keep].filter((r) => r.bt).sort((a, b) => b.bt.ev - a.bt.ev).forEach((r, i) => { r.btRank = i + 1; });
+  const rows = keep.map(rowPayload);
   const props = {}; for (const r of rows) props[r.e] = (props[r.e] || 0) + 1;
   const rec = R.record;
   return {

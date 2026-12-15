@@ -1,9 +1,10 @@
 // Goggle$ phone app. Reads one JSON payload (report.json) from the free GitHub feed and renders it as a
 // native-feeling iPhone app: tabs, pick cards, filters and a detail sheet. Research only; it never links to bets.
 import * as L from './logic.js';
+import { BACKTEST } from './backtest.js';
 
 const DATA_URL = 'https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/goggles-lines/report.json';
-const KEY_DATA = 'goggles.payload.v1'; const KEY_UI = 'goggles.ui.v1';
+const KEY_DATA = 'goggles.payload.v1'; const KEY_UI = 'goggles.ui.v2';
 const PAGE = 60;
 const $ = (s) => document.querySelector(s);
 const { esc } = L;
@@ -21,14 +22,16 @@ const gameOf = (id) => (P?.games || []).find((g) => g.id === id);
 function rowCard(r) {
   const g = gameOf(r.e);
   const when = r.gameState === 'in' ? `<span class="live">LIVE</span> ${esc(L.gameLabel(g))}` : r.gameState === 'post' ? 'Final' : esc(L.fmtTimeET(r.tip));
-  const held = r.verdict === 'held';
-  const bar = r.pSide != null && r.pMkt != null ? `<div class="bars"><div class="bar g" style="width:${Math.round(r.pSide * 100)}%"></div><div class="bar m" style="width:${Math.round(r.pMkt * 100)}%"></div></div>` : '';
-  return `<button class="pick ${held ? 'held' : ''}" data-id="${esc(r.id)}">
-  <div class="top"><div class="who"><b>${esc(r.player)}</b><small>${esc(r.team)} · ${esc(r.matchup)} · ${when}</small></div>
-  <div class="score ${wordClass(r.word)}"><b>${held ? '–' : r.score}</b><small>${esc(r.word)}</small></div></div>
-  <div class="call"><span class="side ${esc(r.side)}">${sideTxt(r)}</span> <b>${esc(r.line)}</b> ${esc(r.short)} <span class="price">${esc(L.fmtOdds(r.price))}</span></div>
-  <div class="nums"><span>Goggle$ <b>${L.fmtPct(r.pSide)}</b></span><span>Market <b>${L.fmtPct(r.pMkt)}</b></span><span class="${(r.edge ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEdge(r.edge)}</span></div>
-  ${bar}${held ? `<div class="reason">Held: ${esc(L.heldReason(r))}</div>` : ''}</button>`;
+  const held = r.verdict === 'held'; const c = L.callOf(r);
+  const bar = c.pSide != null && c.pMkt != null ? `<div class="bars"><div class="bar g" style="width:${Math.round(c.pSide * 100)}%"></div><div class="bar m" style="width:${Math.round(c.pMkt * 100)}%"></div></div>` : '';
+  const eng = r.verdict === 'ranked' ? `Old model ${r.score} ${esc(r.word)}` : r.verdict === 'held' ? `Old model held: ${esc(L.heldReason(r))}` : 'No old-model projection';
+  const badge = c.src === 'bt' ? `<div class="score rank ${c.pick ? 'w-Strong' : (c.ev ?? 0) > 0 ? 'w-Lean' : 'w-Pass'}"><b>#${esc(c.rank ?? '–')}</b><small>${c.pick ? 'Pick' : (c.ev ?? 0) > 0 ? 'Lean' : 'Pass'}</small></div>`
+    : `<div class="score ${wordClass(r.word)}"><b>${held ? '–' : r.score}</b><small>${esc(r.word)}</small></div>`;
+  return `<button class="pick ${c.pick ? 'btpick' : ''}" data-id="${esc(r.id)}">
+  <div class="top"><div class="who"><b>${esc(r.player)}</b><small>${esc(r.team)} · ${esc(r.matchup)} · ${when}</small></div>${badge}</div>
+  <div class="call"><span class="side ${esc(c.side)}">${esc((c.side || '').toUpperCase())}</span> <b>${esc(r.line)}</b> ${esc(r.short)} <span class="price">${esc(L.fmtOdds(c.price))}</span></div>
+  <div class="nums"><span>Model <b>${L.fmtPct(c.pSide)}</b></span><span>Market <b>${L.fmtPct(c.pMkt)}</b></span><span class="${(c.ev ?? 0) > 0 ? 'pos' : 'neg'}">Return ${L.fmtEv(c.ev)}</span></div>
+  ${bar}<div class="reason">${c.src === 'bt' ? eng : 'Backtest model: not enough games this season'}</div></button>`;
 }
 
 function list(rows, emptyText) {
@@ -49,27 +52,39 @@ function filterBar(rows, { showGame = true } = {}) {
   ${showGame && games.length > 1 ? chips('game', [['all', 'All games'], ...games.map((g) => [g.id, g.matchup])], ui.game) : ''}
   <div class="selects">
     <label>Side<select data-s="side">${[['any', 'Any'], ['over', 'Over'], ['under', 'Under']].map(([v, t]) => `<option value="${v}" ${ui.side === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Score<select data-s="minScore">${[[0, 'Any'], [35, '35+'], [50, '50+'], [65, '65+']].map(([v, t]) => `<option value="${v}" ${ui.minScore === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Sort<select data-s="sort">${[['score', 'Score'], ['edge', 'Edge'], ['tip', 'Tip time']].map(([v, t]) => `<option value="${v}" ${ui.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Show<select data-s="show">${[['all', 'Everything'], ['picks', 'Picks only'], ['engine50', 'Old model 50+']].map(([v, t]) => `<option value="${v}" ${ui.show === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Sort<select data-s="sort">${[['bt', 'Rank'], ['score', 'Old score'], ['edge', 'Old edge'], ['tip', 'Tip time']].map(([v, t]) => `<option value="${v}" ${ui.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   </div></div>`;
 }
 
 // ---------- tabs ----------
 function picksView() {
-  const { ranked, held } = L.splitRows(P.rows);
-  const S = L.summary(P);
-  const f = { market: ui.market, game: ui.game, side: ui.side, minScore: ui.minScore };
-  const rk = L.sortRows(L.filterRows(ranked, f), ui.sort);
-  const hd = L.sortRows(L.filterRows(held, { ...f, minScore: 0 }), ui.sort);
-  const reasons = [...L.groupBy(hd, (r) => L.heldReason(r))].sort((a, b) => b[1].length - a[1].length);
-  return `<details class="summary"><summary><span><b>${S.ranked}</b> ranked · <b>${S.solid}</b> Solid+ · ${esc((P.funnel?.twoWayOffers ?? 0).toLocaleString('en-US'))} props read</span></summary>${S.lines.map((l) => `<p>${esc(l)}</p>`).join('')}<p class="warn">${esc(S.unproven)}</p></details>
-  <p class="unproven">Unproven model: treat edges as leads to check. Tap the line above for why.</p>
-  ${filterBar([...ranked, ...held])}
-  <h2>Ranked <small>${rk.length}</small></h2>
-  ${list(rk, ranked.length ? 'No ranked props match these filters.' : L.emptyMessage(P))}
-  <details class="heldbox" ${heldOpen ? 'open' : ''}><summary>Held back for risk <small>${hd.length}</small></summary>
-  <div class="reasons">${reasons.map(([t, a]) => `<p><b>${esc(t)}</b> · ${a.length}<br><small>${esc(L.HOLD_HELP[t] || '')}</small></p>`).join('')}</div>
-  ${heldOpen ? `<div class="list">${hd.slice(0, 120).map(rowCard).join('')}</div>${hd.length > 120 ? `<p class="empty">Showing the top 120. Use the filters or the Players tab to find the rest.</p>` : ''}` : ''}</details>`;
+  const S = L.rankSummary(P); const T = BACKTEST.designs[0];
+  const f = { market: ui.market, game: ui.game, side: ui.side, show: ui.show, q };
+  const rows = L.sortRows(L.filterRows(P.rows, f), ui.sort);
+  return `<div class="hero"><p><b>${S.withBt}</b> props ranked tonight · <b>${S.picks}</b> picks (expected return 15%+)</p>
+  <p class="mute">Ranked by the backtest model: <b class="${T.test[1] > 0 ? 'pos' : 'neg'}">${T.test[1] > 0 ? '+' : ''}${T.test[1]}% ROI</b> on ${T.test[0]} held-out picks (Nov 24–Dec 14), range ${T.ci[0]}% to +${T.ci[1]}%. Not proven: random picks reach +9% often enough. <button class="linkbtn" data-tab="roi">See full ROI</button></p></div>
+  ${filterBar(P.rows)}
+  <h2>Full rankings <small>${rows.length}</small></h2>
+  ${list(rows, P.rows.length ? 'No props match these filters.' : L.emptyMessage(P))}`;
+}
+
+function roiView() {
+  const B = BACKTEST; const sg = (x) => `<b class="${x > 0 ? 'pos' : x < 0 ? 'neg' : ''}">${x > 0 ? '+' : ''}${x}%</b>`;
+  const tbl = (rows) => `<table class="roi"><thead><tr><th></th><th>Picks</th><th>ROI</th></tr></thead><tbody>${rows.map(([k, n, r]) => `<tr><td>${esc(k)}</td><td>${esc(n)}</td><td>${sg(r)}</td></tr>`).join('')}</tbody></table>`;
+  const rec = P?.record;
+  return `<h2>ROI on past games</h2>
+  <p>Every model was tested on <b>${B.data.lines.toLocaleString('en-US')}</b> real ${esc(B.data.book)} lines from all ${B.data.games} games, ${esc(B.data.from)}–${esc(B.data.to)}, graded against the box scores. Tuned on games to ${esc(B.data.tuneTo)}, then scored once on ${esc(B.data.testFrom)}–${esc(B.data.testTo)} (${B.data.testLines.toLocaleString('en-US')} lines), 1 unit per pick at the posted price.</p>
+  <div class="list">${B.designs.map((d) => `<div class="pick roi-card ${d.live ? 'btpick' : ''}"><div class="top"><div class="who"><b>${esc(d.name)}</b><small>${esc(d.how)}</small></div><div class="score ${d.test[1] > 0 ? 'w-Strong' : 'w-Pass'}"><b>${d.test[1] > 0 ? '+' : ''}${d.test[1]}%</b><small>test ROI</small></div></div>
+   <div class="nums"><span>Test picks <b>${d.test[0]}</b></span><span>Range <b>${d.ci[0]}% to ${d.ci[1] > 0 ? '+' : ''}${d.ci[1]}%</b></span><span>Tuning ${sg(d.tune[1])} <small>(${d.tune[0]})</small></span></div></div>`).join('')}</div>
+  <h3>For comparison</h3>${tbl(B.baselines.map((b) => [b.name, b.n.toLocaleString('en-US'), b.roi]))}
+  <p class="warn">No model reached +18%. The best, the backtest model, made ${sg(B.designs[0].test[1])} on ${B.designs[0].test[0]} test picks, but random picks on the same lines reach about +9% often enough, so the gain is not proven. The book's cut costs about 6% on every line.</p>
+  <h3>Backtest model, test picks by market</h3>${tbl(B.f1.byMarket)}
+  <h3>By side</h3>${tbl(B.f1.bySide)}
+  <h3>By week</h3>${tbl(B.f1.byWeek)}
+  <h3>Stress tests</h3><table class="roi"><tbody>${B.f1.stress.map(([k, r]) => `<tr><td>${esc(k)}</td><td>${sg(r)}</td></tr>`).join('')}</tbody></table>
+  ${rec?.graded ? `<h3>Live record of the old model</h3><p class="mute">${esc(rec.graded)} picks graded since Dec 13. Its chances scored ${esc(rec.modelLogLoss)} against the market's ${esc(rec.marketLogLoss)} (lower is better).</p>` : ''}
+  <p class="mute">Backtest run ${esc(B.ranAt)}. Code and full results: docs/backtest-2026-12-15 on branch claude/goggles-backtest. Research only.</p>`;
 }
 
 function gamesView() {
@@ -130,6 +145,10 @@ function sheetHtml(r) {
   <div class="call big"><span class="side ${esc(r.side)}">${sideTxt(r)}</span> <b>${esc(r.line)}</b> ${esc(r.statLabel)} <span class="price">${esc(L.fmtOdds(r.price))}</span></div>
   <div class="score-row"><span class="score ${wordClass(r.word)}"><b>${r.verdict === 'held' ? '–' : r.score}</b><small>${esc(r.word)}</small></span>${r.verdict === 'held' ? `<span class="reason">Held: ${esc(L.heldReason(r))}</span>` : ''}</div></div>
   <p class="verdict">${esc(r.why?.[0] || '')}</p>
+  ${r.bt ? `<h3>Backtest model</h3><div class="kv"><div><small>Call</small><b>${esc(r.bt.side.toUpperCase())} ${esc(r.line)} at ${esc(L.fmtOdds(r.bt.price))}</b></div><div><small>Rank tonight</small><b>#${esc(r.bt.rank ?? '–')}${r.bt.pick ? ' · Pick' : ''}</b></div>
+   <div><small>Model chance · market</small><b>${L.fmtPct(r.bt.pSide)} · ${L.fmtPct(r.bt.pMkt)}</b></div><div><small>Expected return</small><b class="${r.bt.ev > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.bt.ev)}</b></div>
+   <div><small>Recent mean</small><b>${esc(r.bt.mean)}</b></div><div><small>Recent minutes · games used</small><b>${esc(r.bt.min)} · ${esc(r.bt.n)}</b></div></div>
+   <p class="mute small">Picks need an expected return of 15%+. On past games this model made +6.5% on 102 test picks (not proven).</p><h3>Old Goggle$ model</h3>` : ''}
   <div class="kv">
    <div><small>Goggle$ chance</small><b>${L.fmtPct(r.pSide)}</b></div><div><small>Market chance (no vig)</small><b>${L.fmtPct(r.pMkt)}</b></div>
    <div><small>Edge</small><b class="${(r.edge ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEdge(r.edge)}</b></div><div><small>Expected return at ${esc(L.fmtOdds(r.price))}</small><b class="${(r.ev ?? 0) > 0 ? 'pos' : 'neg'}">${L.fmtEv(r.ev)}</b></div>
@@ -173,7 +192,7 @@ function render() {
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === ui.tab));
   const main = $('#view');
   if (!P) { main.innerHTML = '<p class="empty">Loading tonight\'s lines…</p>'; return; }
-  const v = { picks: picksView, games: gamesView, markets: marketsView, players: playersView, info: infoView }[ui.tab] || picksView;
+  const v = { picks: picksView, games: gamesView, markets: marketsView, players: playersView, roi: roiView, info: infoView }[ui.tab] || picksView;
   main.innerHTML = v();
 }
 

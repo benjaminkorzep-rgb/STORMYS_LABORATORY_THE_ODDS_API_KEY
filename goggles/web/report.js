@@ -14,12 +14,12 @@ const etStamp = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { timeZone
 const slateLabel = (d) => { const m = String(d || '').replace(/-/g, '').match(/^(\d{4})(\d{2})(\d{2})$/); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : d || '–'; };
 const ageMin = (iso, now) => (iso ? Math.round((now - Date.parse(iso)) / 60000) : null);
 
-export function buildReport({ lines, snapshot, daily, history, record, nowMs = Date.now() }) {
+export function buildReport({ lines, snapshot, daily, history, record, hist = null, nowMs = Date.now() }) {
   const games = lines?.games || [];
   const gameState = Object.fromEntries(games.map((g) => [g.id, { ...g }]));
   const propStats = Object.entries(lines?.perGame || {}).map(([gameId, s]) => ({ gameId, ...s }));
   const board = buildBoard({ offers: lines?.offers || [], snapshot, gameState, live: lines?.live || {}, names: Object.fromEntries(Object.entries(lines?.names || {}).map(([k, v]) => [k, v.name])),
-    teams: Object.fromEntries(Object.entries(lines?.names || {}).map(([k, v]) => [k, v.team])), history: history || {}, propStats, nowMs });
+    teams: Object.fromEntries(Object.entries(lines?.names || {}).map(([k, v]) => [k, v.team])), history: history || {}, propStats, hist, nowMs });
   const logs = indexLogs(daily); const dfs = dfsIndex(lines?.dfs); const mk = [...(lines?.kalshi || []), ...(lines?.polymarket || [])];
   const snapGames = new Map((snapshot?.games || []).map((g) => [String(g.id), g]));
   const snapPlayers = new Map((snapshot?.games || []).flatMap((g) => (g.analysis?.players || []).map((p) => [String(p.id), p])));

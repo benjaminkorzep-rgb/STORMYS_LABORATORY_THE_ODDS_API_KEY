@@ -28,7 +28,7 @@ try {
   if (await first.count()) { await first.click(); await shot('3-detail'); await p.locator('#sheet').evaluate((e) => e.scrollBy(0, 700)); await shot('4-detail-scrolled'); await p.locator('button.close').click(); }
   await p.evaluate(() => window.scrollTo(0, 0));
   const held = p.locator('details.heldbox > summary'); if (await held.count()) { await held.click(); await held.scrollIntoViewIfNeeded(); await shot('5-held'); }
-  for (const t of ['games', 'markets', 'players', 'info']) { await p.locator(`.tabs button[data-tab=${t}]`).click(); await p.evaluate(() => window.scrollTo(0, 0)); await shot(`6-${t}`); }
+  for (const t of ['games', 'markets', 'players', 'roi', 'info']) { await p.locator(`.tabs button[data-tab=${t}]`).click(); await p.evaluate(() => window.scrollTo(0, 0)); await shot(`6-${t}`); }
   out.stamp = await p.locator('#stamp').textContent();
   // Layout pass with pick cards on screen even when no game is pregame: a copy of the payload with every held
   // row shown as ranked (screenshots only; never published as data).

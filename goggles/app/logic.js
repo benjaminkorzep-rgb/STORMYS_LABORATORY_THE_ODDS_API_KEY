@@ -2,7 +2,13 @@
 
 export const MARKET_ORDER = ['pts', 'reb', 'ast', 'fg3m', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'tov', 'stlblk'];
 export const SHORT = { pts: 'PTS', reb: 'REB', ast: 'AST', fg3m: '3PM', pra: 'PRA', pr: 'P+R', pa: 'P+A', ra: 'R+A', stl: 'STL', blk: 'BLK', tov: 'TOV', stlblk: 'STL+BLK' };
-export const DEFAULT_UI = { tab: 'picks', market: 'all', game: 'all', side: 'any', minScore: 0, sort: 'score' };
+export const DEFAULT_UI = { tab: 'picks', market: 'all', game: 'all', side: 'any', minScore: 0, sort: 'bt', show: 'all' };
+
+// The call a card shows: the backtest model's when it has one, else the old engine's.
+export function callOf(r) {
+  if (r?.bt) return { side: r.bt.side, pSide: r.bt.pSide, pMkt: r.bt.pMkt, ev: r.bt.ev, price: r.bt.price, src: 'bt', pick: r.bt.pick, rank: r.bt.rank };
+  return { side: r?.side ?? null, pSide: r?.pSide ?? null, pMkt: r?.pMkt ?? null, ev: r?.ev ?? null, price: r?.price ?? null, src: 'engine', pick: false, rank: null };
+}
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -64,15 +70,17 @@ export function filterRows(rows, f = {}) {
   const q = (f.q || '').trim().toLowerCase();
   return (rows || []).filter((r) => (!f.market || f.market === 'all' || r.stat === f.market)
     && (!f.game || f.game === 'all' || r.e === f.game)
-    && (!f.side || f.side === 'any' || r.side === f.side)
+    && (!f.side || f.side === 'any' || callOf(r).side === f.side)
     && (!(f.minScore > 0) || (r.score ?? 0) >= f.minScore)
+    && (!f.show || f.show === 'all' || (f.show === 'picks' ? !!r.bt?.pick : f.show === 'engine50' ? r.verdict === 'ranked' && (r.score ?? 0) >= 50 : true))
     && (!q || `${r.player} ${r.team} ${r.matchup} ${r.short} ${r.statLabel}`.toLowerCase().includes(q)));
 }
 
 export function sortRows(rows, by = 'score') {
   const a = [...(rows || [])];
   const tip = (r) => { const t = parseTime(r.tip); return Number.isFinite(t) ? t : Infinity; };
-  if (by === 'edge') a.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9) || (y.score ?? 0) - (x.score ?? 0));
+  if (by === 'bt') a.sort((x, y) => (y.bt ? 1 : 0) - (x.bt ? 1 : 0) || (y.bt?.ev ?? -9) - (x.bt?.ev ?? -9) || (y.score ?? 0) - (x.score ?? 0));
+  else if (by === 'edge') a.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9) || (y.score ?? 0) - (x.score ?? 0));
   else if (by === 'tip') a.sort((x, y) => tip(x) - tip(y) || (y.score ?? 0) - (x.score ?? 0));
   else a.sort((x, y) => (y.score ?? 0) - (x.score ?? 0) || (y.edge ?? -9) - (x.edge ?? -9));
   return a;
@@ -170,9 +178,10 @@ export function summary(P) {
 
 export function normalizeUi(saved) {
   const u = { ...DEFAULT_UI, ...(saved && typeof saved === 'object' ? saved : {}) };
-  if (!['picks', 'games', 'markets', 'players', 'info'].includes(u.tab)) u.tab = 'picks';
+  if (!['picks', 'games', 'markets', 'players', 'roi', 'info'].includes(u.tab)) u.tab = 'picks';
+  if (!['all', 'picks', 'engine50'].includes(u.show)) u.show = 'all';
   if (!['any', 'over', 'under'].includes(u.side)) u.side = 'any';
-  if (!['score', 'edge', 'tip'].includes(u.sort)) u.sort = 'score';
+  if (!['bt', 'score', 'edge', 'tip'].includes(u.sort)) u.sort = 'bt';
   u.minScore = [0, 35, 50, 65].includes(Number(u.minScore)) ? Number(u.minScore) : 0;
   return u;
 }
@@ -192,4 +201,11 @@ export function emptyMessage(P) {
   if (!(P.rows || []).length) return 'ESPN BET has not posted player props for these games yet. The feed checks every 2 minutes.';
   if (g.some((x) => x.state === 'in')) return 'Nothing ranked right now. Once a game tips off its pregame lines are held back; ranked picks return with the next slate.';
   return 'Nothing clears the bar right now. Every priced prop is in Held back below, with the reason.';
+}
+
+// Counts for the top of the rankings.
+export function rankSummary(P) {
+  const rows = P?.rows || [];
+  const bt = rows.filter((r) => r.bt);
+  return { total: rows.length, withBt: bt.length, picks: bt.filter((r) => r.bt.pick).length, positive: bt.filter((r) => r.bt.ev > 0).length };
 }

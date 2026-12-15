@@ -1,6 +1,7 @@
 // Builds the Goggle$ board: every ESPN two-way player prop on the slate, priced by the model, blended with the
 // market, flagged for risk and ranked. Pure: the phone app and the Node verifier both call buildBoard().
 import * as M from './model.js';
+import { hybridCall } from './hybrid.js';
 
 const AB = (t) => String(t || '').toUpperCase();
 const statusRank = (s) => { const x = String(s || '').toLowerCase(); return /out|suspend|inactive/.test(x) ? 'out' : /doubt/.test(x) ? 'doubtful' : /question|game.?time|gtd|day.?to.?day|probable/.test(x) ? (/probable/.test(x) ? 'probable' : 'questionable') : 'active'; };
@@ -45,6 +46,9 @@ export function evaluateOffer(o, ctx) {
   const st = gameState[o.eventId] || { state: game?.state || 'pre' };
   row.gameState = st.state; row.matchup = st.matchup || (game ? `${game.away?.abbr} @ ${game.home?.abbr}` : ''); row.tip = st.date || game?.date || null;
   if (st.state === 'post') { row.verdict = 'final'; row.score = 0; row.word = 'Final'; return row; }
+  // Backtest model (design F1): pregame only, from the player's games before tip.
+  if (st.state === 'pre' && ctx.hist) { const tipMs0 = Date.parse(st.date || game?.date || ''); const games = (ctx.hist[o.playerId] || []).filter((x) => !Number.isFinite(tipMs0) || x.t < tipMs0);
+    row.bt = hybridCall({ games, stat: o.stat, line: o.line, overDec: o.overDec, underDec: o.underDec, pOverFair: o.pOverFair }); }
   const status = statusRank(pl?.injury?.status || pl?.status);
   row.status = pl?.injury?.status || pl?.status || 'Active';
   const proj0 = pl && !pl.noProjection ? M.projectionFor(pl, o.stat) : null;
@@ -120,9 +124,9 @@ export function evaluateOffer(o, ctx) {
   return row;
 }
 
-export function buildBoard({ offers, snapshot, gameState, live, names, teams, history, propStats, nowMs }) {
+export function buildBoard({ offers, snapshot, gameState, live, names, teams, history, propStats, hist = null, nowMs }) {
   const idx = indexSnapshot(snapshot);
-  const ctx = { idx, gameState, live, names, teams, history, nowMs };
+  const ctx = { idx, gameState, live, names, teams, history, hist, nowMs };
   // Slate-level bias check: on pregame props, the median ratio of the model's mean to the market's implied mean,
   // per stat. The engine has run below the market slate-wide (and lost to it on graded picks), so each stat's
   // projections are rescaled by that median before pricing; what remains is player-relative disagreement.

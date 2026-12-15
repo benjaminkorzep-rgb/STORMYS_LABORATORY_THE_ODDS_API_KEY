@@ -68,7 +68,7 @@ details.player>summary{font-weight:400}details.player .top{flex:1;align-items:ce
 .src p span,.ev p span{color:var(--mute);flex:0 0 38%}.ev p b{font-weight:500;text-align:right;overflow-wrap:anywhere}
 .disclaimer{margin:20px 0;text-align:center;color:var(--mute);font-size:13px}
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);padding:6px calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl));background:rgba(11,15,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);padding:6px calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl));background:rgba(11,15,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--mute);font-size:11px}
 .tabs svg{display:block}
 .tabs button.on{color:var(--gold)}
@@ -93,3 +93,11 @@ body.sheet-open #scrim{opacity:1;pointer-events:auto}body.sheet-open #sheet{tran
 .flag.k-bad{color:var(--neg)}.flag.k-warn{color:var(--amber)}.flag.k-good{color:var(--pos)}.flag.k-info{color:var(--blue)}
 #sheet ul{padding-left:20px;margin:4px 0}#sheet li{margin:5px 0;font-size:14px}
 @media (min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr}}
+
+.hero{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0 10px}.hero p{margin:4px 0;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
+.pick.btpick{box-shadow:inset 3px 0 0 var(--pos)}
+.score.rank b{font-size:17px}
+.warn{color:var(--amber);font-size:14px}
+table.roi{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 12px}table.roi td,table.roi th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}table.roi th{color:var(--mute);font-weight:500;font-size:12px}
+.roi-card .who small{white-space:normal}

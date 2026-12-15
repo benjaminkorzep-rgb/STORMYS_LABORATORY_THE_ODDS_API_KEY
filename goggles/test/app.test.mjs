@@ -145,3 +145,66 @@ test('feed: engine ticket codes become plain words', async () => {
   assert.equal(plain('+1.5 raw (n=7) — not used: personal splits failed out of sample (FV-2026-05) and must pass §10 first'), '+1.5 raw (n=7) — not used: personal splits did not hold up when tested on past games');
   assert.equal(plain('x (FV-2026-07) y'), 'x y');
 });
+
+// ---- Backtest model rankings and the ROI tab ----
+import { hybridMean, hybridCall, HYBRID } from '../web/hybrid.js';
+import { boxRows, playerHistory } from '../web/boxscore.js';
+import { BACKTEST } from '../app/backtest.js';
+
+const gms = (n, o = {}) => Array.from({ length: n }, (_, i) => ({ t: i, min: 30, pts: 20, reb: 6, ast: 4, fg3m: 2, ...o }));
+
+test('hybrid model: needs 3 games and a known market', () => {
+  assert.equal(hybridMean(gms(2), 'pts'), null);
+  assert.equal(hybridMean(gms(5), 'stl'), null);
+  const m = hybridMean(gms(10), 'pts');
+  assert.ok(Math.abs(m.mean - 20) < 1e-9 && m.n === 10);
+  assert.ok(Math.abs(hybridMean(gms(10), 'pra').mean - 30) < 1e-9);
+});
+
+test('hybrid model: a line far under the player mean is an over pick, blended toward the market', () => {
+  const c = hybridCall({ games: gms(10, { pts: 28 }), stat: 'pts', line: 20.5, overDec: 1.91, underDec: 1.91, pOverFair: 0.5 });
+  assert.equal(c.side, 'over');
+  assert.ok(c.pModel > c.pSide && c.pSide > 0.5, 'market weight pulls the model chance toward 50%');
+  assert.equal(c.pick, c.ev >= HYBRID.thr);
+  assert.equal(hybridCall({ games: gms(10), stat: 'pts', line: 20.5, overDec: 1, underDec: 1.91, pOverFair: 0.5 }), null);
+});
+
+test('box scores: rows parse and history keeps played games in date order', () => {
+  const sum = { boxscore: { players: [{ team: { abbreviation: 'LAL' }, statistics: [{ keys: ['minutes', 'points', 'rebounds', 'assists', 'threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
+    athletes: [{ athlete: { id: 7, displayName: 'A' }, stats: ['31', '22', '5', '3', '2-6'] }, { athlete: { id: 8, displayName: 'B' }, didNotPlay: true, stats: [] }] }] }] } };
+  const rows = boxRows(sum);
+  assert.deepEqual(rows[0], { pid: '7', name: 'A', team: 'LAL', starter: false, dnp: false, min: 31, pts: 22, reb: 5, ast: 3, fg3m: 2 });
+  assert.equal(rows[1].dnp, true);
+  const h = playerHistory([{ id: 'b', start: '2026-12-02T00:00Z' }, { id: 'a', start: '2026-12-01T00:00Z' }], { a: rows, b: [{ ...rows[0], pts: 10 }] });
+  assert.deepEqual(h['7'].map((x) => x.pts), [22, 10]);
+  assert.equal(h['8'], undefined);
+});
+
+test('rankings: backtest call wins over the engine call, sorted by expected return', () => {
+  const a = row({ id: 'a', score: 80 });
+  const b = row({ id: 'b', score: 20, bt: { side: 'under', pSide: 0.6, pMkt: 0.5, ev: 0.2, price: -110, pick: true, rank: 1 } });
+  const c = row({ id: 'c', score: 10, bt: { side: 'over', pSide: 0.52, pMkt: 0.5, ev: 0.01, price: -110, pick: false, rank: 2 } });
+  assert.deepEqual(L.sortRows([a, c, b], 'bt').map((r) => r.id), ['b', 'c', 'a']);
+  assert.equal(L.callOf(b).side, 'under');
+  assert.equal(L.callOf(a).src, 'engine');
+  assert.deepEqual(L.filterRows([a, b, c], { show: 'picks' }).map((r) => r.id), ['b']);
+  assert.deepEqual(L.filterRows([a, b, c], { side: 'under' }).map((r) => r.id), ['b']);
+  assert.deepEqual(L.rankSummary({ rows: [a, b, c] }), { total: 3, withBt: 2, picks: 1, positive: 2 });
+});
+
+test('rankings: payload carries the backtest call and rank', () => {
+  const p = rowPayload({ ...row({ id: 'x' }), overAm: -115, underAm: -105, btRank: 4, bt: { side: 'under', pSide: 0.61234, pMkt: 0.5, ev: 0.1666, mean: 18.44, min: 31.27, n: 12, pick: true } });
+  assert.deepEqual(p.bt, { side: 'under', pSide: 0.612, pMkt: 0.5, ev: 0.167, mean: 18.4, min: 31.3, n: 12, pick: true, price: -105, rank: 4 });
+});
+
+test('ui: ROI tab and the new sort are accepted; old saved sorts survive', () => {
+  assert.equal(L.normalizeUi({ tab: 'roi' }).tab, 'roi');
+  assert.equal(L.normalizeUi({}).sort, 'bt');
+  assert.equal(L.normalizeUi({ sort: 'score' }).sort, 'score');
+});
+
+test('ROI tab: the live model is the one with the best held-out return', () => {
+  const live = BACKTEST.designs.find((d) => d.live);
+  assert.equal(Math.max(...BACKTEST.designs.map((d) => d.test[1])), live.test[1]);
+  assert.ok(BACKTEST.designs.every((d) => d.test[1] < 18), 'no design reached the +18% target, and the tab must not say otherwise');
+});
