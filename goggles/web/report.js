@@ -28,7 +28,7 @@ export function buildReport({ lines, snapshot, daily, history, record, nowMs = D
   const byStat = {}; for (const r of ranked) (byStat[r.stat] = byStat[r.stat] || []).push(r);
   const production = Object.fromEntries(['pts', 'reb', 'ast', 'fg3m', 'pra', 'stl', 'blk'].map((s) => [s, productionRanking(snapshot, s).slice(0, 15)]));
   const ages = { lines: ageMin(lines?.at, nowMs), snapshot: ageMin(snapshot?.generatedAt, nowMs), logs: ageMin(daily?.generatedAt, nowMs) };
-  return { at: new Date(nowMs).toISOString(), slateDate: lines?.slateDate || snapshot?.slateDate, games, board, ranked, byStat, production, ages, sources: lines?.sources || {}, record, lines, snapshotAt: snapshot?.generatedAt, logsAt: daily?.generatedAt, dfsCount: (lines?.dfs || []).length, marketsCount: mk.length };
+  return { at: new Date(nowMs).toISOString(), slateDate: lines?.slateDate || snapshot?.slateDate, games, board, ranked, byStat, production, ages, sources: lines?.sources || {}, record, lines, snapOdds: Object.fromEntries([...snapGames].map(([id, g]) => [id, { details: g.odds?.details || null, total: g.odds?.total ?? null, provider: g.odds?.provider || null, pBlowout: g.analysis?.pBlowout15 ?? null }])), snapshotAt: snapshot?.generatedAt, logsAt: daily?.generatedAt, dfsCount: (lines?.dfs || []).length, marketsCount: mk.length };
 }
 
 function rowHtml(r) {
@@ -76,7 +76,7 @@ export function renderReport(R) {
   <section><h2>Sources (this read)</h2><table>${src}</table><p class="mute">All free and public. No accounts, keys or paid data.</p></section>`;
 }
 
-const METHOD = `<ol>
+export const METHOD = `<ol>
 <li><b>Target.</b> For each prop: the chance the player finishes over the line, the fair line, and the gap to the price. A player's projected production and a prop's value are ranked separately.</li>
 <li><b>Minutes first.</b> The Hoop Goggles engine projects minutes from an exponentially weighted average (half-life 5 games), the last 5, role, the team-total fit, game script and blowout odds, foul risk and play chance. Its 10–90% minutes band is widened 1.35× because it ran too narrow on graded slates.</li>
 <li><b>Rate per minute.</b> Per-36 rates are shrunk toward position and league priors by sample size (player weight 0.75 falling to 0.55 by game 40), then adjusted for pace and for what the opponent allows to the position (defense-vs-position, about ±3%). Home/away, day of week, month and opponent splits are shown on each card but are not used: they failed an out-of-sample test in the engine's own research.</li>
@@ -87,7 +87,7 @@ const METHOD = `<ol>
 <li><b>Score.</b> Edge = Goggle$ chance − no-vig chance on the chosen side. Score = 100 × (1 − e^(−edge × quality / 4.5 pts)). Quality starts at 1 and is cut by flags: doubtful ×0.15, questionable ×0.55, play chance under 90% ×0.7, volatile minutes ×0.85, minutes models disagree ×0.85, foul risk ×0.9, under 5 games ×0.65, blowout on a starter's over ×0.85, rate-only projection ×0.6, side by order ×0.95, live in-game ×0.7, model and market more than 30 pts apart ×0.5, vig over 9% ×0.9, market moving against ×0.7, moving with ×1.1. These multipliers are set by hand, not learned. Under 0.3 quality the prop is held, not ranked.</li>
 <li><b>Live.</b> During a game the remaining minutes come from the clock, fouls and score margin, and the stat so far is added. Lines ESPN stopped updating at tip are shown but not ranked.</li></ol>`;
 
-function validation(R) {
+export function validation(R) {
   const rec = R.record;
   return `<ul>
 <li><b>Pick ledger (out of sample, locked before tip):</b> ${rec ? `${rec.locked} locked, ${rec.graded} graded, ${rec.decided} decided, hit rate ${pct(rec.hitRate)}, flat ROI ${sgn((rec.flatRoi || 0) * 100)}%. Model log loss ${rec.model?.logLoss ?? '–'} vs market ${rec.marketOnSamePicks?.logLoss ?? '–'} on the same picks (lower is better). Status: ${esc(rec.promotion?.status || '–')}.` : 'unavailable in this build.'} The model has not beaten the market; that is why it gets only 35% weight.</li>

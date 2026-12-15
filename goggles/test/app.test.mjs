@@ -1,0 +1,124 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as L from '../app/logic.js';
+import { heldReason as feedHeldReason, rowPayload } from '../web/app-data.js';
+import { iconPng, indexHtml } from '../app/build.mjs';
+
+const row = (o) => ({ id: o.id, e: 'g1', pid: o.pid || o.id, player: o.player || o.id, team: 'LAL', matchup: 'NO @ LAL', stat: 'pts', short: 'PTS', statLabel: 'Points', line: 20.5, side: 'over', score: 50, edge: 0.05, verdict: 'ranked', tip: '2026-12-15T03:00Z', ...o });
+
+test('formatting: percent, edge, EV, odds', () => {
+  assert.equal(L.fmtPct(0.654), '65%');
+  assert.equal(L.fmtPct(0.003), '<1%');
+  assert.equal(L.fmtPct(0.998), '>99%');
+  assert.equal(L.fmtPct(null), '–');
+  assert.equal(L.fmtEdge(0.093), '+9.3 pts');
+  assert.equal(L.fmtEdge(-0.021), '-2.1 pts');
+  assert.equal(L.fmtEv(-0.016), '-2%');
+  assert.equal(L.fmtOdds('145'), '+145');
+  assert.equal(L.fmtOdds('-140'), '-140');
+  assert.equal(L.fmtOdds(null), '–');
+});
+
+test('times: ESPN short ISO parses; ET clock and slate date', () => {
+  assert.equal(L.parseTime('2026-12-15T03:00Z'), Date.parse('2026-12-15T03:00:00Z'));
+  assert.equal(L.fmtTimeET('2026-12-15T03:00Z'), '10:00 PM ET');
+  assert.equal(L.fmtSlateDate('20261214'), 'Mon, Dec 14');
+  assert.equal(L.ageMinutes('2026-12-15T03:00:00Z', Date.parse('2026-12-15T03:12:00Z')), 12);
+  assert.equal(L.ageLabel(0), 'just now');
+  assert.equal(L.ageLabel(75), '1 h 15 min ago');
+});
+
+test('staleness: ok to 10 min, amber past 10, red past 30 or unknown', () => {
+  assert.equal(L.staleLevel(10), 'ok');
+  assert.equal(L.staleLevel(11), 'amber');
+  assert.equal(L.staleLevel(30), 'amber');
+  assert.equal(L.staleLevel(31), 'red');
+  assert.equal(L.staleLevel(null), 'red');
+});
+
+test('held props never mix into the ranked list', () => {
+  const { ranked, held } = L.splitRows([row({ id: 'a' }), row({ id: 'b', verdict: 'held' }), row({ id: 'c' })]);
+  assert.deepEqual(ranked.map((r) => r.id), ['a', 'c']);
+  assert.deepEqual(held.map((r) => r.id), ['b']);
+});
+
+test('filters: market, game, side, min score, text', () => {
+  const rows = [row({ id: 'a', stat: 'reb', short: 'REB', score: 70 }), row({ id: 'b', side: 'under', score: 40 }), row({ id: 'c', e: 'g2', score: 55, player: 'Saddiq Bey' })];
+  assert.deepEqual(L.filterRows(rows, { market: 'reb' }).map((r) => r.id), ['a']);
+  assert.deepEqual(L.filterRows(rows, { game: 'g2' }).map((r) => r.id), ['c']);
+  assert.deepEqual(L.filterRows(rows, { side: 'under' }).map((r) => r.id), ['b']);
+  assert.deepEqual(L.filterRows(rows, { minScore: 50 }).map((r) => r.id), ['a', 'c']);
+  assert.deepEqual(L.filterRows(rows, { q: 'bey' }).map((r) => r.id), ['c']);
+  assert.equal(L.filterRows(rows, { market: 'all', game: 'all', side: 'any', minScore: 0 }).length, 3);
+});
+
+test('sorting by score, edge and tip time', () => {
+  const rows = [row({ id: 'a', score: 40, edge: 0.09, tip: '2026-12-15T02:00Z' }), row({ id: 'b', score: 80, edge: 0.03, tip: '2026-12-15T03:00Z' }), row({ id: 'c', score: 60, edge: 0.05, tip: '2026-12-15T00:30Z' })];
+  assert.deepEqual(L.sortRows(rows, 'score').map((r) => r.id), ['b', 'c', 'a']);
+  assert.deepEqual(L.sortRows(rows, 'edge').map((r) => r.id), ['a', 'c', 'b']);
+  assert.deepEqual(L.sortRows(rows, 'tip').map((r) => r.id), ['c', 'a', 'b']);
+});
+
+test('markets come out in a fixed order; player search ignores accents', () => {
+  assert.deepEqual(L.marketsPresent([row({ id: 'a', stat: 'ast' }), row({ id: 'b', stat: 'pts' })]), ['pts', 'ast']);
+  const ps = L.searchPlayers([row({ id: 'a', pid: '1', player: 'Nikola Jokić' }), row({ id: 'b', pid: '2', player: 'Bey', verdict: 'held' })], 'jokic');
+  assert.equal(ps.length, 1);
+  assert.equal(ps[0].player, 'Nikola Jokić');
+});
+
+test('range geometry puts the line and the 10–90% band on one 0–100 scale', () => {
+  const g = L.rangeGeometry({ p10: 10, p90: 30, median: 20 }, 20);
+  assert.equal(g.median, g.line);
+  assert.ok(g.p10 < g.median && g.median < g.p90, `expected p10 < median < p90, got ${JSON.stringify(g)}`);
+  assert.equal(L.rangeGeometry({ p10: null, p90: 30 }, 20), null);
+});
+
+test('line movement says whether it moved toward the pick', () => {
+  assert.equal(L.lineMove({ side: 'under', line: 39.5, openLine: 40.5, pOver: 0.45, pOverOpen: 0.5 }).toward, 'toward');
+  assert.equal(L.lineMove({ side: 'over', line: 20.5, openLine: 20.5, pOver: 0.45, pOverOpen: 0.5 }).toward, 'away');
+  assert.equal(L.lineMove({ side: 'over', line: 20.5, openLine: 20.5, pOver: 0.5, pOverOpen: 0.5 }).moved, false);
+});
+
+test('summary counts ranked, Solid+ and states the model weight', () => {
+  const P = { modelWeight: 0.35, games: [{}, {}], funnel: { twoWayOffers: 774, itemsRead: 4281, held: 1, out: 2 }, record: { graded: 18, modelLogLoss: 0.79213, marketLogLoss: 0.70716 },
+    rows: [row({ id: 'a', score: 81 }), row({ id: 'b', score: 40 }), row({ id: 'c', verdict: 'held' })] };
+  const S = L.summary(P);
+  assert.equal(S.ranked, 2);
+  assert.equal(S.solid, 1);
+  assert.equal(S.lines[0], '774 props priced from 4,281 ESPN BET prices across 2 games.');
+  assert.match(S.unproven, /18 graded picks .* 0\.79213 .* 0\.70716 .* 35% model and 65% market/);
+});
+
+test('saved UI state is cleaned against today\'s payload', () => {
+  assert.equal(L.normalizeUi({ tab: 'nope', minScore: 7, sort: 'x' }).tab, 'picks');
+  assert.equal(L.normalizeUi({ minScore: 7 }).minScore, 0);
+  const u = L.reconcileUi({ ...L.DEFAULT_UI, market: 'blk', game: 'old' }, { rows: [row({ id: 'a' })], games: [{ id: 'g1' }] });
+  assert.equal(u.market, 'all');
+  assert.equal(u.game, 'all');
+});
+
+test('feed: held reason prefers a hard problem, then a frozen line, then a warning', () => {
+  assert.equal(feedHeldReason({ flags: [{ t: 'Side by order', k: 'info' }, { t: 'Pregame line, game live', k: 'info' }, { t: 'Not playing', k: 'bad' }] }), 'Not playing');
+  assert.equal(feedHeldReason({ flags: [{ t: 'Side by order', k: 'info' }, { t: 'Pregame line, game live', k: 'info' }] }), 'Pregame line, game live');
+  assert.equal(feedHeldReason({ flags: [{ t: 'Side by order', k: 'info' }, { t: 'Market moving against', k: 'warn' }] }), 'Market moving against');
+  assert.equal(feedHeldReason({ flags: [] }), 'Too many risk flags');
+});
+
+test('feed: phone row keeps projected minutes and drops priceless Kalshi noise', () => {
+  const p = rowPayload({ eventId: 'g', playerId: '1', stat: 'pts', line: 20.5, verdict: 'ranked', model: { mean: 21.04, p10: 12, p90: 30, median: 21, minutes: 33.27 },
+    card: { facts: [{ k: 'Kalshi', v: 'X: 30+ points: yes bid –¢, ask –¢' }, { k: 'Kalshi', v: 'X: 30+ points: yes bid 31¢, ask 33¢' }, { k: 'Last 5', v: '22' }] } });
+  assert.equal(p.model.minMean, 33.3);
+  assert.equal(p.model.mean, 21);
+  assert.deepEqual(p.card.facts.map((f) => f.v), ['X: 30+ points: yes bid 31¢, ask 33¢', '22']);
+  assert.equal(p.id, 'g-1-pts-20.5');
+});
+
+test('icon is a valid 180×180 PNG and the shell has the Home Screen tags', () => {
+  const png = iconPng(180);
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.equal(png.readUInt32BE(16), 180);
+  assert.equal(png.readUInt32BE(20), 180);
+  const html = indexHtml({ css: '', js: '', payload: { a: '</script>' } });
+  for (const tag of ['apple-mobile-web-app-capable', 'viewport-fit=cover', 'apple-touch-icon', 'manifest.webmanifest']) assert.ok(html.includes(tag), `missing ${tag}`);
+  assert.ok(!html.includes('</script>"'), 'inlined payload must not close the script tag');
+});

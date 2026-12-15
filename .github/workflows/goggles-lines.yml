@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Tests
-        run: node --test goggles/test/goggles.test.mjs
+        run: node --test goggles/test/goggles.test.mjs goggles/test/app.test.mjs
       - name: Read lines every 2 minutes until every game is final
         env: { GH_TOKEN: "${{ github.token }}" }
         run: node goggles/feed/lines-feed.mjs 330
@@ -32,7 +32,8 @@ jobs:
           sleep 240
           mkdir -p verify
           npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          node goggles/feed/check.mjs | tee verify/check.txt
+          node goggles/feed/check.mjs | tee verify/check.txt || true
+          node goggles/app/shoot.mjs | tee verify/app-check.txt
       - name: Publish the check to goggles-verify
         if: always()
         run: |

@@ -11,8 +11,8 @@ export function clientBundle() {
   bundle = execFileSync('npx', ['--yes', 'esbuild', `${here}../web/client.js`, '--bundle', '--format=iife', '--minify', '--target=safari16'], { encoding: 'utf8', maxBuffer: 1 << 26 });
   return bundle;
 }
-export function buildHtml(inputs) {
-  const R = buildReport(inputs);
+export function buildHtml(inputs) { return htmlFor(buildReport(inputs)); }
+export function htmlFor(R) {
   const css = fs.readFileSync(`${here}report.css`, 'utf8');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Goggle$ · ${R.slateDate}</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="built" content="${R.at}"><style>${css}</style></head><body><main>${renderReport(R)}</main>

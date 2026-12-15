@@ -7,7 +7,10 @@ import { execFileSync } from 'node:child_process';
 import { parsePropBets } from '../web/lines.js';
 import { parsePrizePicks, parseUnderdog, mergeHistory, kalshiMarkets, polymarketMarkets } from '../web/feed.js';
 import { liveLinesFromSummary } from '../web/board.js';
-import { buildHtml } from './build-html.mjs';
+import { htmlFor } from './build-html.mjs';
+import { buildReport } from '../web/report.js';
+import { appPayload } from '../web/app-data.js';
+import { singleFile } from '../app/build.mjs';
 
 const BUDGET_MIN = Number(process.argv[2] || 330);
 const EVERY_MS = 120000;
@@ -83,7 +86,12 @@ async function cycle() {
   try {
     if (!daily || daily.date !== date.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')) daily = await getJ('daily-logs', `${SNAP}/daily.json`, 30000);
     const snapshot = await getJ('engine-snapshot', `${SNAP}/latest.json`, 30000); const record = await getJ('pick-ledger', `${SNAP}/ledger-summary.json`, 20000);
-    fs.writeFileSync(`${OUT}/goggles.html`, buildHtml({ lines: doc, snapshot, daily, history, record, nowMs: now }));
+    const R = buildReport({ lines: doc, snapshot, daily, history, record, nowMs: now });
+    // report.json feeds the iPhone app (GitHub Pages); goggles.html is the single downloadable file.
+    const payload = appPayload(R);
+    fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(payload));
+    fs.writeFileSync(`${OUT}/goggles.html`, singleFile(payload));
+    fs.writeFileSync(`${OUT}/goggles-report.html`, htmlFor(R)); // the older long-form page, readable with no JavaScript
   } catch (e) { console.log('html build failed:', e.message); }
   publish(`lines ${doc.at} ${offers.length} props ${dfs.length} dfs`);
   console.log(`${doc.at} games ${games.length} open ${open.length} props ${offers.length} dfs ${dfs.length} pp ${sources.prizepicks?.status} ud ${sources.underdog?.status}`);
