@@ -13,7 +13,7 @@ fs.mkdirSync('verify', { recursive: true }); fs.writeFileSync('verify/goggles.ht
 fs.writeFileSync('verify/lines-sample.json', JSON.stringify({ ...lines, offers: lines.offers.slice(0, 60), history: undefined }, null, 1));
 try {
   const { chromium, devices } = await import('playwright');
-  const b = await chromium.launch();
+  const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
   for (const js of [true, false]) {
     const ctx = await b.newContext({ ...devices['iPhone 15'], javaScriptEnabled: js }); const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));

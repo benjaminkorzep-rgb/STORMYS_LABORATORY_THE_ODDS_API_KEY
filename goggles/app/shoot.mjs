@@ -16,7 +16,7 @@ const srv = http.createServer((q, s) => { const f = path.join(site, decodeURICom
 const out = { at: new Date().toISOString(), payloadAt: payload.at, rows: payload.rows.length, shots: [] };
 try {
   const { chromium, devices } = await import('playwright');
-  const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage(); const errs = [];
+  const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   const shot = async (name) => { await p.waitForTimeout(500); const ov = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); await p.screenshot({ path: `${dir}/${name}.png` }); out.shots.push({ name, overflowPx: ov }); };
   await p.goto('http://localhost:8123/'); await p.waitForTimeout(4000);
