@@ -129,8 +129,10 @@ export function buildBoard({ offers, snapshot, gameState, live, names, teams, hi
   const first = offers.map((o) => evaluateOffer(o, ctx));
   const bias = {};
   for (const r of first) if (r.gameState === 'pre' && r.model && r.marketMean > 0) (bias[r.stat] = bias[r.stat] || []).push(r.model.mean / r.marketMean);
-  const scale = {};
-  for (const [st, a] of Object.entries(bias)) { a.sort((x, y) => x - y); const med = a[Math.floor(a.length / 2)]; bias[st] = { n: a.length, medianRatio: +med.toFixed(3) }; if (a.length >= 15) scale[st] = 1 / med; }
+  // Stats with fewer than 6 pregame props (late in the night, one game left) borrow the all-stat median.
+  const scale = {}; const all = Object.values(bias).flat().sort((x, y) => x - y); const allMed = all.length >= 6 ? all[Math.floor(all.length / 2)] : null;
+  for (const [st, a] of Object.entries(bias)) { a.sort((x, y) => x - y); const med = a[Math.floor(a.length / 2)]; bias[st] = { n: a.length, medianRatio: +med.toFixed(3) }; scale[st] = a.length >= 6 ? 1 / med : allMed ? 1 / allMed : 1; }
+  if (allMed) for (const st of new Set(offers.map((o) => o.stat))) if (scale[st] == null) scale[st] = 1 / allMed;
   const rows = offers.map((o) => evaluateOffer(o, { ...ctx, scale }));
   const order = { ranked: 0, held: 1, unmodelled: 2, out: 3, final: 4 };
   rows.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (b.edge ?? -1) - (a.edge ?? -1));

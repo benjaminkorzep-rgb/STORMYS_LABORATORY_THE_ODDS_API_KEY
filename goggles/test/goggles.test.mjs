@@ -132,3 +132,12 @@ test('live game: a pregame line the player already cleared is held, not ranked',
   const b = buildBoard({ offers: [offer], snapshot, gameState: gs, live: { 7: { pts: 9, reb: 0, ast: 1, fg3m: 3, min: 14, pf: 0 } }, propStats: [], history: {}, nowMs: Date.parse('2026-12-15T00:40:00Z') });
   assert.equal(b.rows[0].verdict, 'held'); assert.ok(b.rows[0].flags.some((f) => f.t === 'Pregame line, game live'));
 });
+test('slate bias: a model sitting 20% under the market is rescaled toward it', () => {
+  const players = Array.from({ length: 6 }, (_, i) => ({ id: String(i), name: `P${i}`, team: 'AAA', status: 'Active', pPlay: 1, starter: true, min: { mean: 32, p10: 28, p90: 36 }, proj: { pts: { mean: 16 } }, form: { season: { n: 20 } } }));
+  const snapshot = { games: [{ id: '1', injuries: [], analysis: { players } }] };
+  const offers = players.map((p) => ({ eventId: '1', playerId: p.id, stat: 'pts', line: 19.5, overDec: 1.91, underDec: 1.91, overAm: '-110', underAm: '-110', pOverFair: 0.5, margin: 0.047, labelBy: 'ladder' }));
+  const b = buildBoard({ offers, snapshot, gameState: { 1: { state: 'pre' } }, live: {}, propStats: [], history: {} });
+  assert.ok(b.bias.pts.medianRatio > 0.75 && b.bias.pts.medianRatio < 0.85, `ratio ${b.bias.pts.medianRatio}`);
+  assert.ok(Math.abs(b.rows[0].model.mean - 19.5) < 1.5, `rescaled mean ${b.rows[0].model.mean}`);
+  assert.ok(b.rows.every((r) => Math.abs(r.edge) < 0.05), 'no edge left once the bias is removed');
+});

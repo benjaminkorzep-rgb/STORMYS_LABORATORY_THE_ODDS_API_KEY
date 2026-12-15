@@ -19,7 +19,7 @@ try {
     p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     await p.goto('file://' + process.cwd() + '/verify/goggles.html'); await p.waitForTimeout(js ? 6000 : 500);
     await p.screenshot({ path: `verify/shot-${js ? 'js' : 'nojs'}-top.png` });
-    if (js) { const card = p.locator('details.game').first(); await card.locator('summary').click(); const c = card.locator('details.card').first(); await c.locator('summary').click(); await c.scrollIntoViewIfNeeded(); await p.screenshot({ path: 'verify/shot-js-card.png' });
+    if (js) { const card = p.locator('details.game').first(); await card.locator(':scope > summary').click(); const c = card.locator('details.card').first(); await c.locator(':scope > summary').click(); await c.scrollIntoViewIfNeeded(); await p.screenshot({ path: 'verify/shot-js-card.png' });
       out.refreshText = await p.locator('#live').textContent(); }
     out[`errors_${js ? 'js' : 'nojs'}`] = errs;
     await ctx.close();
