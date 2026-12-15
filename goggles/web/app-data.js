@@ -7,6 +7,9 @@ const SHORT = { pts: 'PTS', reb: 'REB', ast: 'AST', fg3m: '3PM', pra: 'PRA', pr:
 const r3 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 1000) / 1000);
 const r1 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10);
 // Kalshi/Polymarket matches with no live price add nothing on a phone screen.
+// Engine notes carry internal ticket codes; say the same thing in plain words on the phone.
+export const plain = (v) => String(v ?? '').replace(/personal splits failed out of sample \(FV-[\w-]+\) and must pass §\d+ first/g, 'personal splits did not hold up when tested on past games')
+  .replace(/\s*\(FV-[\w-]+\)/g, '').replace(/\s*and must pass §\d+ first/g, '');
 const usefulFact = (f) => !(/^(Kalshi|Polymarket)$/.test(f.k) && /bid –¢, ask –¢/.test(f.v));
 
 // Why a prop was held back, in one phrase: a hard problem first, then a frozen line, then the strongest warning.
@@ -27,7 +30,7 @@ export function rowPayload(r) {
     marketMean: r1(r.marketMean), margin: r3(r.margin), labelBy: r.labelBy || null, heldReason: r.verdict === 'held' ? heldReason(r) : null,
     flags: (r.flags || []).map((f) => ({ t: f.t, k: f.k })), why: r.why || [],
     ladder: (r.ladder || []).map((l) => [l.over, l.am]),
-    card: { facts: (c.facts || []).filter(usefulFact), support: c.support || [], against: c.against || [], invalidate: c.invalidate || [], quality: c.quality || [] },
+    card: { facts: (c.facts || []).filter(usefulFact).map((f) => ({ k: f.k, v: plain(f.v) })), support: c.support || [], against: c.against || [], invalidate: c.invalidate || [], quality: c.quality || [] },
   };
 }
 

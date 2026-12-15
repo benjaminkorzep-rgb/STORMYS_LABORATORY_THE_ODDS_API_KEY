@@ -79,7 +79,7 @@ body.sheet-open{overflow:hidden}
 body.sheet-open #scrim{opacity:1;pointer-events:auto}body.sheet-open #sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:3px;background:#2c3947;margin:2px auto 6px}
 .close{position:absolute;right:calc(10px + var(--sr));top:8px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--mute);font-size:18px}
-.sh-head{padding-right:44px}.sh-head b{font-size:20px;display:block}.sh-head small{font-size:13px}
+.sh-head{padding-right:44px}.sh-head>b{font-size:20px;display:block}.sh-head small{font-size:13px}
 .score-row{display:flex;align-items:center;gap:12px}.score-row .reason{margin:0}
 .verdict{background:var(--card);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14.5px}
 .range{margin:14px 0 4px}.range small{font-size:12px}

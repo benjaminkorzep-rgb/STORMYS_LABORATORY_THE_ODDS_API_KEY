@@ -74,7 +74,8 @@ test('range geometry puts the line and the 10–90% band on one 0–100 scale', 
 });
 
 test('line movement says whether it moved toward the pick', () => {
-  assert.equal(L.lineMove({ side: 'under', line: 39.5, openLine: 40.5, pOver: 0.45, pOverOpen: 0.5 }).toward, 'toward');
+  assert.equal(L.lineMove({ side: 'under', line: 39.5, openLine: 40.5, pOver: 0.51, pOverOpen: 0.48 }).toward, 'toward');
+  assert.equal(L.lineMove({ side: 'over', line: 39.5, openLine: 40.5, pOver: 0.51, pOverOpen: 0.48 }).toward, 'away');
   assert.equal(L.lineMove({ side: 'over', line: 20.5, openLine: 20.5, pOver: 0.45, pOverOpen: 0.5 }).toward, 'away');
   assert.equal(L.lineMove({ side: 'over', line: 20.5, openLine: 20.5, pOver: 0.5, pOverOpen: 0.5 }).moved, false);
 });
@@ -137,4 +138,10 @@ test('saved fixture renders through the app helpers', async () => {
   const { ranked, held } = L.splitRows(P.rows);
   assert.equal(ranked.length + held.length, 40);
   for (const r of held) assert.ok(L.heldReason(r).length > 0, `held row ${r.id} has no reason`);
+});
+
+test('feed: engine ticket codes become plain words', async () => {
+  const { plain } = await import('../web/app-data.js');
+  assert.equal(plain('+1.5 raw (n=7) — not used: personal splits failed out of sample (FV-2026-05) and must pass §10 first'), '+1.5 raw (n=7) — not used: personal splits did not hold up when tested on past games');
+  assert.equal(plain('x (FV-2026-07) y'), 'x y');
 });

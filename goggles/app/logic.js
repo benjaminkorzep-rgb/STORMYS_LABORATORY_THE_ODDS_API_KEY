@@ -139,10 +139,16 @@ export function rangeGeometry(model, line) {
   return { p10: at(model.p10), p90: at(model.p90), median: at(model.median ?? model.mean), line: at(line), min: a, max: b };
 }
 
+// Which way the market moved relative to the pick. A line that moved is read by its direction (a lower line
+// means the market expects less: toward the under); an unchanged line is read by its over chance.
 export function lineMove(r) {
-  const moved = r.openLine != null && r.openLine !== r.line;
-  const dp = r.pOver != null && r.pOverOpen != null ? r.pOver - r.pOverOpen : null;
-  const toward = dp == null ? null : (r.side === 'over' ? dp > 0.005 : dp < -0.005) ? 'toward' : Math.abs(dp) <= 0.005 ? 'flat' : 'away';
+  const moved = r.openLine != null && r.line != null && r.openLine !== r.line;
+  let toward = null;
+  if (moved) { const down = r.line < r.openLine; toward = (r.side === 'under') === down ? 'toward' : 'away'; }
+  else if (r.pOver != null && r.pOverOpen != null) {
+    const dp = r.pOver - r.pOverOpen;
+    toward = Math.abs(dp) <= 0.005 ? 'flat' : (r.side === 'over') === (dp > 0) ? 'toward' : 'away';
+  }
   return { moved, from: r.openLine, to: r.line, overFrom: r.pOverOpen, overTo: r.pOver, toward };
 }
 
