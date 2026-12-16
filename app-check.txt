@@ -1,0 +1,75 @@
+shot 1-picks
+shot 2-picks-scrolled
+shot 3-detail
+shot 4-detail-scrolled
+shot 6-games
+shot 6-markets
+shot 6-players
+shot 6-roi
+shot 6-info
+shot demo-1-picks
+shot demo-2-detail
+shot demo-3-detail-scrolled
+shot demo-4-detail-evidence
+{
+ "at": "2026-12-16T00:01:59.079Z",
+ "payloadAt": "2026-12-16T00:00:18.910Z",
+ "rows": 201,
+ "shots": [
+  {
+   "name": "1-picks",
+   "overflowPx": 0
+  },
+  {
+   "name": "2-picks-scrolled",
+   "overflowPx": 0
+  },
+  {
+   "name": "3-detail",
+   "overflowPx": 0
+  },
+  {
+   "name": "4-detail-scrolled",
+   "overflowPx": 0
+  },
+  {
+   "name": "6-games",
+   "overflowPx": 0
+  },
+  {
+   "name": "6-markets",
+   "overflowPx": 0
+  },
+  {
+   "name": "6-players",
+   "overflowPx": 0
+  },
+  {
+   "name": "6-roi",
+   "overflowPx": 0
+  },
+  {
+   "name": "6-info",
+   "overflowPx": 0
+  },
+  {
+   "name": "demo-1-picks",
+   "overflowPx": 0
+  },
+  {
+   "name": "demo-2-detail",
+   "overflowPx": 0
+  },
+  {
+   "name": "demo-3-detail-scrolled",
+   "overflowPx": 0
+  },
+  {
+   "name": "demo-4-detail-evidence",
+   "overflowPx": 0
+  }
+ ],
+ "stamp": "Lines 2 min ago",
+ "err": "",
+ "errors": []
+}

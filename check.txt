@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-16T00:02:35.273Z",
+ "linesAt": "2026-12-16T00:02:17.944Z",
+ "games": [
+  "SA @ CLE pre 12/15 - 8:00 PM EST",
+  "DEN @ POR pre 12/15 - 11:00 PM EST"
+ ],
+ "offers": 201,
+ "dfs": 0,
+ "kalshi": 429,
+ "polymarket": 2926,
+ "htmlBytes": 568482,
+ "cards": 0,
+ "shotError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('details.game').first().locator(':scope > summary')\n"
+}
+{"espn-scoreboard":{"status":200,"bytes":43422,"ms":100,"cors":"*"},"roster":{"status":200,"bytes":87127,"ms":1572,"cors":"*"},"props-401910115":{"status":200,"bytes":760614,"ms":162,"cors":"*"},"props-401910116":{"status":200,"bytes":760910,"ms":167,"cors":"*"},"props-401910115-p2":{"status":200,"bytes":187918,"ms":7,"cors":"*"},"props-401910116-p2":{"status":200,"bytes":184877,"ms":9,"cors":"*"},"prizepicks":{"status":403,"bytes":496,"ms":36,"cors":"*"},"underdog":{"status":426,"bytes":240,"ms":67,"cors":null},"underdog-v6":{"status":426,"bytes":240,"ms":65,"cors":null},"kalshi-series":{"status":200,"bytes":7050799,"ms":137,"cors":null},"kalshi-KXNBASTL":{"status":200,"bytes":116280,"ms":48,"cors":null},"kalshi-KXNBAPA":{"status":200,"bytes":27,"ms":12,"cors":null},"kalshi-KXNBAPRA":{"status":200,"bytes":186176,"ms":38,"cors":null},"kalshi-KXNBAPTSPROT":{"status":200,"bytes":244697,"ms":33,"cors":null},"kalshi-KXNBARACE":{"status":200,"bytes":188849,"ms":10,"cors":null},"kalshi-KXNBA30PTSTREAK":{"status":200,"bytes":27,"ms":25,"cors":null},"kalshi-KXNBACOMPETE":{"status":200,"bytes":27,"ms":25,"cors":null},"kalshi-KXNBAMIMP":{"status":200,"bytes":107119,"ms":33,"cors":null},"kalshi-KXNBADPOY":{"status":200,"bytes":83877,"ms":26,"cors":null},"kalshi-KXNBA3DPROT":{"status":200,"bytes":22824,"ms":24,"cors":null},"kalshi-KXNBASTOCKPROT":{"status":200,"bytes":45525,"ms":11,"cors":null},"kalshi-KXNBA3PEAT":{"status":200,"bytes":27,"ms":23,"cors":null},"polymarket":{"status":200,"bytes":22681752,"ms":906,"cors":null},"daily-logs":{"status":200,"bytes":2023520,"ms":201,"cors":"*"},"engine-snapshot":{"status":200,"bytes":305629,"ms":9,"cors":"*"},"pick-ledger":{"status":200,"bytes":21874,"ms":125,"cors":"*"},"season-archive":{"status":200,"bytes":1344439,"ms":112,"cors":"*"}}
