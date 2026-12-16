@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-16T00:00:13.461Z",
+ "updatedAt": "2026-12-16T07:47:31.392Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -10488,6 +10488,192 @@
    "result": "loss",
    "actual": 32,
    "gradedUtc": "2026-12-15T05:31:36.214Z"
+  },
+  {
+   "id": "3a25a12b3d2ee30d",
+   "result": "win",
+   "actual": 12,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "3f3aaae009d84907",
+   "result": "win",
+   "actual": 16,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "1e34a40255190c07",
+   "result": "loss",
+   "actual": 6,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "7df72e0cf17270bd",
+   "result": "win",
+   "actual": 23,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "f77574b578929bb1",
+   "result": "win",
+   "actual": 39,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "898dd7f15ad1b882",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "46976ea88bb582f6",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "2d44cf90333de0d2",
+   "result": "win",
+   "actual": 12,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "fae982ad764bf57d",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "a19e646137b5a122",
+   "result": "win",
+   "actual": 16,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "0376405c9f84a38c",
+   "result": "loss",
+   "actual": 18,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "71cd46cc4418fd4a",
+   "result": "loss",
+   "actual": 12,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "05d02189782016db",
+   "result": "win",
+   "actual": 9,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "2628909600df6d54",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "fdbc0241f24d6eab",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "6d5a2fd28737366c",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "7ec94b6279398cfc",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "38394c7ab72b9701",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "ea6001417121e632",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "9a894705234b3a61",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "dd89324d37dfff3b",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "81a117f613e68a2c",
+   "result": "win",
+   "actual": 0,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "0063bbc6627e9e04",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "be9b97dfc1aae137",
+   "result": "loss",
+   "actual": 32,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "682f6f6ac0162148",
+   "result": "win",
+   "actual": 15,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "3dd342f40f5bea2a",
+   "result": "win",
+   "actual": 34,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "d6c9736e4dd3e1c0",
+   "result": "loss",
+   "actual": 14,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "95191fc7f607493e",
+   "result": "loss",
+   "actual": 14,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "5f4cbd7e7f21cda7",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "2e2d5953db88636a",
+   "result": "win",
+   "actual": 52,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
+  },
+  {
+   "id": "a3f739d5f97f23ba",
+   "result": "win",
+   "actual": 10,
+   "gradedUtc": "2026-12-16T07:47:31.392Z"
   }
  ],
  "log": [
@@ -10573,6 +10759,11 @@
     "held:status": 8,
     "noEdge": 35
    }
+  },
+  {
+   "at": "2026-12-16T07:47:31.392Z",
+   "op": "grade",
+   "added": 31
   }
  ]
 }
