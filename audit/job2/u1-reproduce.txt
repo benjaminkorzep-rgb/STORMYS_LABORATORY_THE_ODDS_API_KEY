@@ -1,0 +1,16 @@
+$ ls -la engine/
+total 64
+drwxr-xr-x  2 root root  4096 Nov 22 05:56 .
+drwxr-xr-x 19 root root  4096 Dec 17 10:24 ..
+-rw-r--r--  1 root root 14037 Nov 22 05:54 backfill.mjs
+-rw-r--r--  1 root root 27090 Nov 22 05:56 backtest.mjs
+-rw-r--r--  1 root root 11506 Nov 22 05:53 metrics.js
+exit=0
+
+$ cat engine/params.prior.json
+cat: engine/params.prior.json: No such file or directory
+exit=1
+
+$ node engine/backtest.mjs
+[backtest] Error: ENOENT: no such file or directory, open '/home/user/STORMYS_LABORATORY_THE_ODDS_API_KEY/engine/params.prior.json'
+exit=1

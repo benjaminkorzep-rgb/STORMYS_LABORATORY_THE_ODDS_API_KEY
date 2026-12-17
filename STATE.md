@@ -80,7 +80,8 @@
 | J1-fixtures (ii) | DONE | inline `node --input-type=module` run of runGates() on each fixture separately (clean base = real payload + espnSlateCount, minutes balanced to 240, reference proof supplied) | 0 | this commit | audit/fixture-results.json sha12 4faae288923d, fixtures in audit/fixtures/: base fails only G8 (by design until ≥10 modules live). a CHA Reid+Allen → BLOCKED, adds G3 (+G4,G5,G10); b aged 360 s → BLOCKED, adds G2; c –/–/– → BLOCKED, adds G6; d placeholder WHY → BLOCKED, adds G7. all_blocked_by_expected: true. No fixture publishes. |
 | J1 gate report (job close) | DONE | gate on real production payload (audit/before-snapshot.json) | — | this commit | audit/gate-report.before-snapshot.json sha12 3dac6d9acb44: G1 PASS, G2 FAIL (payload predates espnSlateCount), G3 PASS, G4 PASS, G5 FAIL (team sums 237.1–242.9), G6 PASS, G7 PASS, G8 FAIL (0 of 18), G9 FAIL (no params / backtest), G10 PASS; totals 6/4/0/10; publish_blocked true → once deployed, the last good snapshot stays live with its true age |
 | J1 join proof + 4 fixtures | TODO | | | | |
-| J2-U1 … U7 | TODO | | | | |
+| J2-U1 reproduce | DONE — declared **MISSING** | `ls -la engine/; cat engine/params.prior.json; timeout 120 node engine/backtest.mjs` | ls 0 / cat 1 / backtest 1 | this commit (tree 9b0180b) | audit/job2/u1-reproduce.txt sha12 a61e1f1257a9: engine/ holds backfill.mjs, backtest.mjs, metrics.js only; `cat: engine/params.prior.json: No such file or directory`; backtest stderr `[backtest] Error: ENOENT: no such file or directory, open '…/engine/params.prior.json'`, exit 1 |
+| J2-U2 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
@@ -96,7 +97,7 @@
 | D3 | confidence 7.5/100 on unanalysed games | Dec 16 external audit | OPEN (J2.5b) |
 | D4 | flat 70% injury factor | to grep in J2.5c | OPEN |
 | D5 | Odds API 401 | to diagnose with one request in J2.5c | OPEN |
-| D6 | engine/params.prior.json missing → backtest crash | `ls -la engine/` shows backfill.mjs, backtest.mjs, metrics.js only | OPEN (J2-U1) |
+| D6 | engine/params.prior.json missing → backtest crash | J2-U1 proof (MISSING, exit 1) | OPEN (J2-U3/U4) |
 | D7 | engine/nightly.mjs, engine/weekly-trends.mjs absent | same ls | OPEN (J2-U5: confirm real nightly entry point) |
 | D8 | OREB/DREB filled 0 not null (core/normalize.js:106) | prior session | OPEN |
 | D9 | 0 of 18 v2 modules in live chain | census above | OPEN (J3) |
@@ -110,4 +111,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2-U1 reproduce, do not fix: `ls -la engine/`, `cat engine/params.prior.json` (exit), `node engine/backtest.mjs` (stderr + exit) → one proof object; declare MISSING / INVALID-JSON / SCHEMA-INVALID.
+J2-U2 schema from consumers only: every read of params.prior.json across engine/ core/ worker/ → field table.
