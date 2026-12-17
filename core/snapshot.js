@@ -110,7 +110,17 @@ const GATES = {
     }
     return gateResult(v);
   },
+  // G7 engine coverage: every game carries an analysis object from the engine (engineVersion set), and the placeholder
+  // WHY text (site/app.js:360) appears nowhere in the published snapshot.
+  G7(snap) {
+    const v = [];
+    for (const g of snap.games || []) if (!g.analysis || typeof g.analysis !== 'object' || !g.analysis.engineVersion) v.push({ rule: 'noAnalysis', game: g.id, engineError: g.engineError || null });
+    const hits = (JSON.stringify(snap).match(PLACEHOLDER_WHY) || []).length;
+    if (hits) v.push({ rule: 'placeholderWhy', occurrences: hits });
+    return gateResult(v);
+  },
 };
+const PLACEHOLDER_WHY = /No engine analysis for this game[^"]*|showing the live market only/gi;
 export function runGates(snap, ctx = {}) {
   const now = ctx.now || new Date();
   const gen = Date.parse(snap?.generatedAt);

@@ -153,3 +153,17 @@ test('G6 accepts the same gap when the game carries MARKET_UNAVAILABLE', async (
   assert.deepEqual(g.marketStatus, { code: 'MARKET_UNAVAILABLE', missing: ['noVigHome'] });
   assert.equal(runGates(s, { now: NOW }).per_gate.G6.status, 'PASS');
 });
+
+test('G7 passes the real payload (analysis on all 3 games, no placeholder WHY)', () => {
+  assert.equal(runGates(load(), { now: NOW }).per_gate.G7.status, 'PASS');
+});
+test('G7 blocks fixture (d): one game with the placeholder WHY text', () => {
+  const s = load(); s.games[2].narrative.paras = ['No engine analysis for this game in the snapshot yet; showing the live market only.'];
+  const r = runGates(s, { now: NOW });
+  assert.deepEqual(r.per_gate.G7.examples, [{ rule: 'placeholderWhy', occurrences: 1 }]);
+  assert.equal(r.publish_blocked, true);
+});
+test('G7 fails a game with no engine analysis', () => {
+  const s = load(); s.games[0].analysis = null;
+  assert.equal(runGates(s, { now: NOW }).per_gate.G7.examples[0].rule, 'noAnalysis');
+});
