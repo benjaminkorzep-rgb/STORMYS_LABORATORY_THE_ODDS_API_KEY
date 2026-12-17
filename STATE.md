@@ -8,10 +8,10 @@
 5. Max 3 subagents per unit. No new modules, no new dependencies, $0. No invented numbers.
 
 ## HEADER
-- head_commit: (the commit that contains this file; measurement SHA for Step 0 = c336145305ebe8eae4bc4ffa5efd0b2aff743e1a)
+- head_commit: the commit containing this revision; measurement SHA = a449cd7c77ff596d6d20dac78d66389aeb6829c2 (merge of local Step 0 aa3a8a5 with 27 remote commits)
 - branch: claude/nba-pregame-matchup-report-fvu96u
 - directive_sha256: cfc757707d4e735a89de3e0f1b01c8411d6693a5309be00c9502d33730bc3223 (DIRECTIVE.md = v5 verbatim + 1/1 follow-up appended verbatim)
-- last_updated_et: 2026-12-17 05:10 EST
+- last_updated_et: 2026-12-17 05:14 EST
 - session_resume_count: 0
 - node: v22.23.5
 - expected dirty files after this commit: `?? .clawness/` (harness folder, not project code; intentionally untracked)
@@ -23,13 +23,15 @@
 | served payload (KV key `latest`, the Worker's backing store) | generatedAt 2026-12-17T10:00:47.042Z, 3 games, sha256[:12] f1c75a4e59ed, 346242 bytes | Cloudflare API `GET /accounts/cd78dbf0…/storage/kv/namespaces/f816dbba…/values/latest` → 200 |
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
-| modules live | **0 of 18** (no file in worker/src, core/*.js, core/engine/*.js imports core/engine/v2/*; only grep hit is an ESPN URL `site/v2`) | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **235 / 235 pass, 0 fail, exit 0, 13.89 s** on clean tree at c336145 | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 1ca00bc5e56d) |
+| modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
+| test count | **279 / 279 pass, 0 fail, exit 0, 15.20 s** at a449cd7 (2026-12-17 05:11:01 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] b54a8bace9dc) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
 - Untracked in-flight agent files quarantined (moved out of tree, preserved at session scratchpad `quarantine/`; not committed because "no new modules"): availability.js e0138e925446, fantasy.js b20a9364252d, player-dist.js 2296b637a40c, variance.js c17c9ee50ad8, docs/research/elo-v2.md 6c69b6a974d8, tests/v2-fantasy.test.mjs 7aaf3565d852. Status: UNVERIFIED / NOT ADOPTED.
-- Run 2 (clean pinned tree c336145): **exit 0, 13.89 s, 235 / 235 / 0**, no failing tests. THIS IS THE ONLY TEST COUNT.
+- Run 2 (clean tree c336145): exit 0, 13.89 s, 235 / 235 / 0 (sha12 1ca00bc5e56d). SUPERSEDED by Run 3 after reconciliation.
+- Run 3 (merged tree a449cd7, 21 → more test files from remote): **exit 0, 15.20 s, 279 / 279 / 0**, out sha12 b54a8bace9dc. THIS IS THE ONLY TEST COUNT.
+- trends isolated ×3 on a449cd7: exit 0 / 12.44 s, 10.83 s, 10.30 s; 13/13 each.
 - tests/trends.test.mjs isolated ×3 (`timeout 60 node --test tests/trends.test.mjs`): exit 0 / 12.21 s, exit 0 / 13.29 s, exit 0 / 11.44 s; 13/13 each. Does not hang.
 - ~~235 tests / 227 pass / 8 fail (v5)~~ STRUCK: not reproduced on pinned clean tree.
 - ~~235/235 (outside re-run Dec 9)~~ STRUCK as an independent figure: superseded by the proof tuple above (same number, now proven here).
@@ -41,7 +43,9 @@
 | 9bab84fc… | NO (not returned by `GET /accounts`) | UNVERIFIED | UNVERIFIED | cannot inspect from here |
 | cd78dbf0… | YES | `nba-matchup`, `nba-probe` | `nba-matchup-SNAP` = f816dbba56a749bfb2c9d67158a29ee5 | holds production Worker + KV |
 
-- worker/wrangler.toml: `name = "nba-matchup"`, `account_id = "cd78dbf0…"`, KV binding `SNAP` id `f816dbba…`, binding `AI`. → points at the account that holds production. No owner action needed. Not edited, not deployed.
+- worker/wrangler.toml at c336145: account_id cd78dbf0…, KV f816dbba… (production).
+- worker/wrangler.toml at a449cd7 (remote commit d0cbb91 "Move the nba-matchup Worker deploy to Ben's own Cloudflare account"): NO account_id (taken from secret CLOUDFLARE_ACCOUNT_ID in deploy-worker job), KV `SNAP` id `42f54127…` (not visible to this session's token), PUBLIC_URL benkorzep13.workers.dev. → **wrangler no longer deploys to the account that serves the canonical URL nbalab.workers.dev.** The cd78dbf0 Worker is still running its own cron (KV `latest` generatedAt 2026-12-17T10:00:47Z, ~3 min old at read) on the code last deployed there. Not edited, not deployed. OWNER ACTION CANDIDATE (the one allowed): decide which URL is canonical; directive names nbalab. Until then, Job 1–4 changes reach nbalab only if the deploy target is pointed back at cd78dbf0.
+- Secret NAMES referenced by workflows at a449cd7: re-scan pending in J4b writer inventory.
 - Secret NAMES referenced by .github/workflows: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`.
 
 | surface | URL | HTTP | generatedAt | sha256[:12] |
@@ -59,7 +63,8 @@
 | S0b deploy truth table | DONE (2 accounts + 3 URLs UNVERIFIED, reasons above) | Cloudflare API accounts/workers/kv; curl ×3; git fetch snapshot-data | 0 | c336145 | table above |
 | S0c DIRECTIVE.md + STATE.md | DONE | this commit | 0 | this commit | DIRECTIVE.md sha256 cfc75770… |
 | S0d resume protocol | DONE | — | — | this commit | section above |
-| S0e test truth | DONE | `timeout 180 node --test tests/*.test.mjs` | 0 | c336145 (clean) | 235/235/0, 13.89 s, out 1ca00bc5e56d |
+| S0e test truth | DONE | `timeout 180 node --test tests/*.test.mjs` | 0 | a449cd7 | 279/279/0, 15.20 s, out b54a8bace9dc |
+| S0r reconcile remote | DONE | `git fetch origin <branch>; git merge FETCH_HEAD` (push rejected: remote 27 commits ahead) | 0 | a449cd7 | conflict only docs/agents/BRIEF.md → kept neutralized text |
 | J1-U0 audit/before-snapshot.json | TODO | | | | |
 | J1-G1 … G10 | TODO | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
@@ -84,6 +89,8 @@
 | D8 | OREB/DREB filled 0 not null (core/normalize.js:106) | prior session | OPEN |
 | D9 | 0 of 18 v2 modules in live chain | census above | OPEN (J3) |
 | D10 | untracked agent leftovers failed 2 tests | Step 0e run 1 | CLOSED: quarantined, not adopted |
+| D11 | all 18 v2 modules imported at once via core/engine/v2/slate.js (remote session, outside directive order; a wave) | slate.js:8-25, snapshot.js:9 | OPEN: treated as wired-local only (counts 0); J3 must re-prove each module in order or unwire |
+| D12 | deploy target moved off the canonical-URL account | wrangler.toml at a449cd7 | OPEN: owner decision (see DEPLOY TRUTH) |
 
 ## NEXT UNIT
 J1-U0: fetch live snapshot once → `audit/before-snapshot.json` (from KV `latest` via Cloudflare API, the reachable production truth), commit. Then J1-G1.
