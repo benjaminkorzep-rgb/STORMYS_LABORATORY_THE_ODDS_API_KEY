@@ -1,0 +1,56 @@
+J2.5a-U1 minutes reproduction (2026-12-17 05:41:59 EST, tree 74a3439)
+
+## solver: core/engine/minutes.js (numbered)
+10:export const OT_MIN_FACTOR = 0.104;                // 5 min × 5 players / 240
+71:// §5.3 redistribution + constraint solve for one team in one scenario.
+72:// players: [{id,name,pos,starter,base:{mean,p95,...}, withoutHistory?}] ; outIds: Set of players not playing.
+73:export function solveTeamMinutes(players, outIds, { pOT = 0.06, questionablePlaying = new Set(), returnCaps = {} } = {}) {
+74:  const avail = players.filter(p => !outIds.has(p.id));
+75:  const out = players.filter(p => outIds.has(p.id));
+76:  const m = {}; for (const p of avail) m[p.id] = p.base.mean + (questionablePlaying.has(p.id) ? PLAYED_Q_MINUTES_PENALTY : 0);
+77:  // Allocation weights π_jk: prior = position similarity × depth headroom, Dirichlet-updated with observed games when k sat.
+78:  for (const k of out) {
+79:    const V = k.base.mean; if (V <= 0) continue;
+80:    const w = avail.map(j => {
+81:      const headroom = Math.max(0, (j.base.p95 || 36) - m[j.id]);
+82:      const prior = posSim(j.pos, k.pos) * (headroom + 1) * (j.starter ? 1.2 : 1);
+83:      const obs = j.withoutHistory?.[k.id]; // {games, extraMin}
+84:      const dir = obs ? (DIRICHLET_GAMES * prior + obs.games * Math.max(0, obs.extraMin)) / (DIRICHLET_GAMES + obs.games) : prior;
+85:      return { j, w: dir };
+86:    });
+87:    const tot = w.reduce((s, x) => s + x.w, 0) || 1;
+88:    for (const { j, w: wj } of w) m[j.id] += V * wj / tot;
+89:  }
+90:  // Iterative proportional fitting to 240 × (1 + 0.104·P(OT)) with caps min(42, p95+4) and return-from-absence caps.
+91:  const target = 240 * (1 + OT_MIN_FACTOR * pOT);
+92:  const cap = p => Math.min(42, (p.base.p95 || 38) + 4, returnCaps[p.id] ?? 99);
+93:  for (let it = 0; it < 50; it++) {
+94:    const total = Object.values(m).reduce((s, x) => s + x, 0); if (Math.abs(total - target) < 0.05) break;
+95:    const free = avail.filter(p => (total < target ? m[p.id] < cap(p) - 1e-6 : m[p.id] > 0));
+96:    const freeSum = free.reduce((s, p) => s + m[p.id], 0) || 1;
+97:    for (const p of free) m[p.id] = clamp(m[p.id] * (1 + (target - total) / freeSum), 0, cap(p));
+98:  }
+99:  return m;
+100:}
+
+MARK minutes.js:91 target = 240*(1 + OT_MIN_FACTOR*pOT); OT_MIN_FACTOR=0.104 (minutes.js:10); pOT=0.06 passed at core/engine/index.js:37-38 → target = 240*1.00624 = 241.4976 (the '241.5')
+MARK minutes.js:97 clamp(…, 0, cap) is applied inside each IPF iteration (clamp holds within the solve)
+
+## post-solve adjustment: core/engine/index.js (numbered)
+130:      const playing = results.filter(r => (r[mk2][p.id] || 0) > 0); const pt = playing.reduce((t, r) => t + r.prob, 0);
+131:      const minGivenPlay = pt ? playing.reduce((t, r) => t + r.prob / pt * r[mk2][p.id], 0) : 0;
+136:      // blowoutLoss is symmetric in the margin sign; starters lose minutes, bench players gain 0.4× of that.
+137:      // A player who sits in every scenario (pt = 0, e.g. Doubtful/Out fixed at mode) gets no minutes and no band.
+138:      const lossFrac = !pt ? 0 : p.starter ? blowoutLoss(mk2 === 'mH' ? marginModel : -marginModel, margSd) : -0.4 * blowoutLoss(marginModel, margSd);
+139:      const minMean = pt ? Math.max(0, minGivenPlay - lossFrac) : 0;
+MARK index.js:131 minGivenPlay = scenario mixture of solved minutes conditional on playing (not sum-preserving); index.js:138-139 blowout loss subtracted from starters and 0.4x added to bench AFTER the solve — not sum-preserving, no re-clamp, no renormalisation
+
+## real payload audit/before-snapshot.json: per-team sums
+401910130 IND pre-adjust(mixture) sum 248.9 post-adjust published sum 242.9 starters 127.7 max 28.9
+401910130 POR pre-adjust(mixture) sum 241.3 post-adjust published sum 237.7 starters 106.7 max 31
+401910131 PHI pre-adjust(mixture) sum 241.7 post-adjust published sum 239.4 starters 112.5 max 30.1
+401910131 DAL pre-adjust(mixture) sum 241.7 post-adjust published sum 238.7 starters 112.3 max 33
+401910132 DEN pre-adjust(mixture) sum 241.5 post-adjust published sum 237.1 starters 130.6 max 29
+401910132 ATL pre-adjust(mixture) sum 241.4 post-adjust published sum 238.2 starters 107.4 max 28.3
+
+Brown case (109 pts / 170.6 PRA): UNVERIFIED — no committed artifact carries it; in audit/before-snapshot.json Jaylen Brown is PHI, status Out, min 0. Settles it: the payload or input that produced it.
