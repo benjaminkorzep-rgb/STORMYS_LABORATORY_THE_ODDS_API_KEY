@@ -9,6 +9,34 @@ import { gameParagraphs, slateParagraphs, reasoningEntry } from './narrative.js'
 import { applyV2 } from './engine/v2/slate.js';
 
 export const SCHEMA_VERSION = 2;
+// Module census from the payload (counting rule W-2 tier: named block present, non-null, not an "unavailable" stub,
+// varying across games/players, honesty label present). Calibration is slate-level, REPORTING-ONLY, never in the
+// numerator. W-1 (import chain) and W-3 (deployed + live after a cycle) are proven outside the gate, in STATE.md.
+export const V2_MODULES = [
+  ['pace-v2', 'game', 'pace'], ['four-factors', 'game', 'fourFactors'], ['situational', 'game', 'situational'],
+  ['blowout', 'game', 'blowout'], ['wowy', 'game', 'wowy'], ['dvp', 'player', 'dvp'], ['home-court', 'game', 'homeCourt'],
+  ['referees', 'game', 'referees'], ['fouls', 'game', 'fouls'], ['team-ratings-v2', 'game', 'teamRatings'],
+  ['elo-v2', 'game', 'elo'], ['minutes-v2', 'game', 'minutes'], ['player-rates-v2', 'player', 'rates'],
+  ['usage', 'game', 'usage'], ['shooting', 'game', 'shooting'], ['score-dist', 'game', 'scoreDist'],
+  ['market-v2', 'game', 'market'], ['calibration', 'slate', 'calibration'],
+];
+const isStub = b => b == null || (typeof b === 'object' && (b.ok === false || (Object.keys(b).length <= 2 && 'reason' in b)));
+export function moduleCensus(snap) {
+  const games = (snap?.games || []).filter(g => g.analysis);
+  const live = [];
+  for (const [name, level, key] of V2_MODULES) {
+    if (level === 'slate') continue;
+    let blocks;
+    if (level === 'game') blocks = games.map(g => (g.analysis.v2?.label ? g.analysis.v2?.[key] : null));
+    else blocks = games.flatMap(g => (g.analysis.v2?.label ? (g.analysis.players || []).map(p => p.v2?.[key]).filter(b => b != null) : [null]));
+    if (!blocks.length || blocks.some(isStub)) continue;
+    if (new Set(blocks.map(b => JSON.stringify(b))).size < 2) continue; // constant = placeholder
+    live.push(name);
+  }
+  const cal = snap?.method?.v2?.calibration;
+  return { count: live.length, of: V2_MODULES.length, modules: live, tier: 'payload (W-2)', calibration: isStub(cal) ? 'absent' : 'present (reporting-only, not counted)' };
+}
+
 // Market completeness: a game without a spread, a total and a no-vig price is explicitly excluded, never shown as "–".
 export function marketStatus(g) {
   const o = g.odds || {}; const missing = ['spreadHome', 'total', 'noVigHome'].filter(k => !Number.isFinite(o[k]));
@@ -118,6 +146,12 @@ const GATES = {
     const hits = (JSON.stringify(snap).match(PLACEHOLDER_WHY) || []).length;
     if (hits) v.push({ rule: 'placeholderWhy', occurrences: hits });
     return gateResult(v);
+  },
+  // G8 module wiring: count computed once from the payload (moduleCensus); a board claiming analysis is BLOCKED
+  // while fewer than 10 of the 18 modules are live.
+  G8(snap) {
+    const c = moduleCensus(snap); const claims = (snap.games || []).some(g => g.analysis);
+    return { ...gateResult(claims && c.count < 10 ? [{ rule: 'tooFewModules', count: c.count, of: c.of, min: 10 }] : []), census: c };
   },
 };
 const PLACEHOLDER_WHY = /No engine analysis for this game[^"]*|showing the live market only/gi;
@@ -245,6 +279,7 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
 }
 
 export function finalize(snap, prev, now = new Date()) {
+  snap.method = { ...(snap.method || {}), modulesLive: moduleCensus(snap) };
   snap.alerts = computeAlerts(snap.games, now);
   snap.changes = diffChanges(prev, snap, now).concat((prev?.changes || []).filter(c => (now - new Date(c.at)) < 24 * 3600e3)).slice(0, 300);
   const pg = new Map((prev?.games || []).map(g => [g.id, g]));

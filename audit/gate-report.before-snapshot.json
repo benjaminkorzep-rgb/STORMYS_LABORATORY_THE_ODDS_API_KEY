@@ -119,9 +119,23 @@
    "examples": []
   },
   "G8": {
-   "status": "NOT_BUILT",
-   "violation_count": null,
-   "examples": []
+   "status": "FAIL",
+   "violation_count": 1,
+   "examples": [
+    {
+     "rule": "tooFewModules",
+     "count": 0,
+     "of": 18,
+     "min": 10
+    }
+   ],
+   "census": {
+    "count": 0,
+    "of": 18,
+    "modules": [],
+    "tier": "payload (W-2)",
+    "calibration": "absent"
+   }
   },
   "G9": {
    "status": "NOT_BUILT",

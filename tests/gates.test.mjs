@@ -167,3 +167,32 @@ test('G7 fails a game with no engine analysis', () => {
   const s = load(); s.games[0].analysis = null;
   assert.equal(runGates(s, { now: NOW }).per_gate.G7.examples[0].rule, 'noAnalysis');
 });
+
+// G8: payload census. Positive path uses the committed live fixture with v2 blocks built locally (wired-local only).
+import { moduleCensus } from '../core/snapshot.js';
+import { applyV2 } from '../core/engine/v2/slate.js';
+const builtV2 = () => {
+  const s = JSON.parse(readFileSync(new URL('./fixtures/live/latest.json', import.meta.url), 'utf8'));
+  applyV2(s, JSON.parse(readFileSync(new URL('./fixtures/live/daily.json', import.meta.url), 'utf8')), { runCalibration: false });
+  return s;
+};
+test('G8 blocks the real payload: analysis claimed with 0 of 18 modules live', () => {
+  const r = runGates(load(), { now: NOW }).per_gate.G8;
+  assert.equal(r.status, 'FAIL');
+  assert.deepEqual(r.examples[0], { rule: 'tooFewModules', count: 0, of: 18, min: 10 });
+});
+test('G8 census on a locally built v2 snapshot: 16 blocks present; constant minutes stub and slate calibration not counted', () => {
+  const c = moduleCensus(builtV2());
+  assert.equal(c.of, 18);
+  assert.ok(!c.modules.includes('minutes-v2') && !c.modules.includes('calibration'));
+  assert.equal(c.count, 16);
+  assert.equal(runGates(builtV2(), { now: NOW }).per_gate.G8.status, 'PASS');
+});
+test('G8 census drops a module whose block is an unavailable stub, constant, or unlabelled', () => {
+  const s = builtV2(); s.games[0].analysis.v2.pace = { ok: false, reason: 'no data' };
+  assert.ok(!moduleCensus(s).modules.includes('pace-v2'));
+  const t = builtV2(); for (const g of t.games) g.analysis.v2.elo = { pHome: 0.5 };
+  assert.ok(!moduleCensus(t).modules.includes('elo-v2'));
+  const u = builtV2(); for (const g of u.games) delete g.analysis.v2.label;
+  assert.equal(moduleCensus(u).count, 0);
+});
