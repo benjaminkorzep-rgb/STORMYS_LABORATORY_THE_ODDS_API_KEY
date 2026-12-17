@@ -50,12 +50,12 @@
   "status": "does not beat the market yet"
  },
  "lastRun": {
-  "at": "2026-12-17T07:03:20.051Z",
+  "at": "2026-12-17T10:23:48.034Z",
   "propFetches": [],
   "locked": 0,
   "skipped": {},
   "closes": 0,
-  "graded": 204,
+  "graded": 0,
   "linesByGame": {},
   "lockedByGame": {},
   "heldBack": []
