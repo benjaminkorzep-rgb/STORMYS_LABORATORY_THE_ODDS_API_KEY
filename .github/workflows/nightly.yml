@@ -19,17 +19,25 @@ jobs:
       - name: Backfill ESPN history (resumable, stops after BACKFILL_MINUTES)
         run: node engine/backfill.mjs
         env: { BACKFILL_MINUTES: "${{ inputs.minutes || '40' }}" }
-      - name: Walk-forward backtest (needs engine/params.prior.json)
-        continue-on-error: true
+      # Fail closed (Job 2 Unit 5): missing / invalid / unfitted params or a non-zero backtest exit fails this job and
+      # writes engine/backtest-status.json {status: BLOCKED}. G9 in the snapshot gate reads that file, so no
+      # analysis-bearing snapshot publishes. No default priors, no default confidence.
+      - name: Walk-forward backtest (needs fitted engine/params.prior.json)
+        id: backtest
         run: |
-          if [ -f engine/params.prior.json ]; then node engine/backtest.mjs
-          else echo "::warning::engine/params.prior.json is not in the repo, so the backtest was skipped. Backfill still ran."; fi
+          status() { printf '{"status":"%s","exit":%s,"reason":"%s","at":"%s","sha":"%s"}\n' "$1" "$2" "$3" "$(date -u +%FT%TZ)" "$GITHUB_SHA" > engine/backtest-status.json; }
+          if [ ! -f engine/params.prior.json ]; then status BLOCKED 1 "engine/params.prior.json missing"; exit 1; fi
+          if ! node -e 'const p=JSON.parse(require("fs").readFileSync("engine/params.prior.json","utf8")); if(!p||typeof p.params!=="object"||!p.provenance||p.provenance.fitted!==true) process.exit(3)'; then
+            status BLOCKED 1 "engine/params.prior.json invalid or unfitted (needs params object and provenance.fitted=true)"; exit 1; fi
+          set +e; node engine/backtest.mjs; code=$?; set -e
+          if [ "$code" -ne 0 ]; then status BLOCKED "$code" "engine/backtest.mjs exited $code"; exit "$code"; fi
+          status PASS 0 "backtest exit 0"
       - name: Commit results
         if: always()
         run: |
           git config user.name "nightly-bot" && git config user.email "nightly@users.noreply.github.com"
           # Add only paths that exist: one missing pathspec makes `git add` add nothing at all.
-          for p in data-cache site/method engine/backtest-results.json engine/backtest-residuals.json; do [ -e "$p" ] && git add "$p"; done
+          for p in data-cache site/method engine/backtest-results.json engine/backtest-residuals.json engine/backtest-status.json; do [ -e "$p" ] && git add "$p"; done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -qm "nightly: backfill + refit $(date -u +%F)"
           # Other jobs and sessions push to this branch while the backfill runs: rebase onto them, never force.

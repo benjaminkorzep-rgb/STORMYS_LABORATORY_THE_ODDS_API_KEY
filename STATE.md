@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **314 / 314 pass, 0 fail, exit 0, 16.10 s** (2026-12-17 05:35:59 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 8b81008dfa04) |
+| test count | **314 / 314 pass, 0 fail, exit 0, 18.64 s** (2026-12-17 05:40:08 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] b51a8b609039) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -84,7 +84,9 @@
 | J2-U2 schema from consumers | DONE | `grep -rn "params.prior\|params\.frozen" engine core worker scripts`; `grep -noE "\bP0?\.<field>\b" engine/backtest.mjs` per field | 0 | this commit | sole consumer engine/backtest.mjs:69 `loadPriorParams()` → `JSON.parse(...).params`; core/ and worker/ read it nowhere. 18 fields (table PARAMS SCHEMA below). Denominator note: 18 listed modules; calibration reported on its own line, never in threshold arithmetic. |
 | J2-U3 source | DONE — SOURCE FOUND | `git ls-files data-cache/espn` + per-file sha256 manifest hash + count of completed seasonType 2 events | 0 | this commit | path data-cache/espn/YYYY/MM/DD.json (ESPN site/v2 scoreboard+summary, written by engine/backfill.mjs), 1,858 day files, dataset_sha256 f4b9de21753fc0c8d28eb709d60b8f92a4dc932efb9b38157a2fedd5681e920d (sha256 over sorted `path:sha256` lines), date range 2019-10-22 → 2026-12-15; final regular-season games: 2019-20 1061, 2020-21 1081, 2021-22 1231, 2022-23 1231, 2023-24 1232 (tune, n=5,836), 2024-25 1234 (freeze), 2025-26 1235 (score), 2026-27 383 (live); data-cache/espn/progress.json: 7 seasons complete |
 | J2-U4 generate params.prior.json | **BLOCKED** (file not produced; fitted:false) | field-by-field source audit against the U2 schema | — | this commit | 16 of 18 fields have a legal source: in repo code — priorSd 4.0, kalmanTau 0.8, obsSd 13.5, poss 99 (core/engine/ratings.js:33 kalmanTeam defaults), eloK 20, eloHome 62 (core/engine/ratings.js:62), lambda 0.10 (core/engine/market.js:4 LAMBDA_PRIOR), ptsHalfLife 31 (core/engine/ratings.js:5 HALF_LIFE.pts), flaggedHcaWeight 0.5 (engine/backfill.mjs:28, protocol comment); derivable deterministically from the tune seasons of the U3 dataset — hca, marginSd, totalSd, leaguePtsPrior, homeRatePrior, b2b, carryover. **No source for `ptsPadGames` (engine/backtest.mjs:88) or `homeRatePseudo` (:131)**: no value anywhere in repo code and no deterministic data estimator (they are shrinkage hyperparameters). Validation 'every U2 field present' would fail → per directive no file is written. Settles it: a repo-cited or sourced value for those two fields, or an approved deterministic tuning rule for them added to DIRECTIVE.md. |
-| J2-U5 … U7 | TODO | | | | |
+| J2-U5 fail-closed nightly | DONE | nightly 'backtest' step run block extracted verbatim, run on 4 cases in a scratch copy; full suite | 1 on all 4 cases (by design); suite 0 | this commit | audit/job2/u5-failclosed.txt sha12 e22399b18c90: missing / unfitted / invalid JSON / fitted-but-empty → exit 1 + engine/backtest-status.json {status:BLOCKED}. Real entry point is .github/workflows/nightly.yml (engine/nightly.mjs never existed); `continue-on-error` removed; status file committed by the always() step; G9 in build-snapshot.mjs reads its `exit`. Found and fixed a fail-open in engine/backtest.mjs:68 loadPriorParams (accepted {} and ran to exit 0) — now validates the 18 U2 fields, ranges, provenance.fitted. Suite 314/314/0, 18.64 s, out sha12 b51a8b609039 |
+| J2-U6 run once | **BLOCKED — not run** (U4 produced no params) | — | — | — | backtest cannot run without fitted params; nothing to report, no metric quoted |
+| J2-U7 factor ledger | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
@@ -124,7 +126,8 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 | D4 | flat 70% injury factor | to grep in J2.5c | OPEN |
 | D5 | Odds API 401 | to diagnose with one request in J2.5c | OPEN |
 | D6 | engine/params.prior.json missing → backtest crash | J2-U1 proof (MISSING, exit 1) | BLOCKED (J2-U4: 2 unsourced fields) |
-| D7 | engine/nightly.mjs, engine/weekly-trends.mjs absent | same ls | OPEN (J2-U5: confirm real nightly entry point) |
+| D7 | engine/nightly.mjs, engine/weekly-trends.mjs absent | same ls | nightly: CLOSED (real entry = .github/workflows/nightly.yml, patched J2-U5); weekly-trends.mjs: OPEN (J4e) |
+| D13 | engine/backtest.mjs ran to exit 0 on empty params (NaN walk) | J2-U5 case 4 | CLOSED (loadPriorParams validation) |
 | D8 | OREB/DREB filled 0 not null (core/normalize.js:106) | prior session | OPEN |
 | D9 | 0 of 18 v2 modules in live chain | census above | OPEN (J3) |
 | D10 | untracked agent leftovers failed 2 tests | Step 0e run 1 | CLOSED: quarantined, not adopted |
@@ -137,4 +140,4 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2-U5 fail-closed nightly: patch .github/workflows/nightly.yml (the real entry point; engine/nightly.mjs never existed) so missing/invalid/unfitted params or non-zero backtest exit → exit != 0, BLOCKED status object (engine/backtest-status.json), no snapshot published.
+J2-U7 factor ledger: canonical factor file imported by production chain; FACTOR_LEDGER.csv with A/B/C/D classification and A+B+C+D = rows.

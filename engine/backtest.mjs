@@ -65,8 +65,20 @@ export async function readDateFile(dateKey, { dir = CACHE_DIR, engineDir = ENGIN
 }
 
 // ================================================================ params
+// Required fields = every field engine/backtest.mjs reads (Job 2 Unit 2 schema, STATE.md). Fail closed: a missing,
+// non-finite or unfitted prior throws instead of letting the walk run on undefined (NaN) parameters.
+export const PRIOR_FIELDS = Object.freeze(['priorSd', 'kalmanTau', 'obsSd', 'poss', 'ptsHalfLife', 'ptsPadGames', 'carryover',
+  'flaggedHcaWeight', 'hca', 'b2b', 'marginSd', 'leaguePtsPrior', 'eloHome', 'homeRatePrior', 'homeRatePseudo', 'eloK', 'lambda', 'totalSd']);
 export function loadPriorParams(engineDir = ENGINE_DIR) {
-  return JSON.parse(readFileSync(join(engineDir, 'params.prior.json'), 'utf8')).params;
+  const rec = JSON.parse(readFileSync(join(engineDir, 'params.prior.json'), 'utf8'));
+  const P = rec?.params;
+  if (!P || typeof P !== 'object') throw new Error('params.prior.json has no params object');
+  if (rec.provenance?.fitted !== true) throw new Error('params.prior.json is not fitted (provenance.fitted !== true)');
+  const bad = PRIOR_FIELDS.filter(k => !Number.isFinite(P[k]));
+  if (bad.length) throw new Error(`params.prior.json missing or non-finite fields: ${bad.join(', ')}`);
+  for (const k of ['marginSd', 'totalSd', 'homeRatePseudo', 'eloK', 'ptsHalfLife']) if (!(P[k] > 0)) throw new Error(`params.prior.json ${k} must be > 0`);
+  for (const k of ['homeRatePrior', 'lambda']) if (!(P[k] >= 0 && P[k] <= 1)) throw new Error(`params.prior.json ${k} must be in [0,1]`);
+  return P;
 }
 
 // ================================================================ walk-forward model ("analyzeGame-lite": team ratings + market blend)

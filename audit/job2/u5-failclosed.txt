@@ -1,0 +1,16 @@
+J2-U5 fail-closed proof. Script: the run block of the 'backtest' step in .github/workflows/nightly.yml, extracted verbatim; run in a scratch copy of engine/, core/, data-cache/.
+== case 1: params missing
+exit=1
+status={"status":"BLOCKED","exit":1,"reason":"engine/params.prior.json missing","at":"2026-12-17T10:40:16Z","sha":"test"}
+== case 2: params present, unfitted
+exit=1
+status={"status":"BLOCKED","exit":1,"reason":"engine/params.prior.json invalid or unfitted (needs params object and provenance.fitted=true)","at":"2026-12-17T10:40:16Z","sha":"test"}
+== case 3: invalid JSON
+
+Node.js v22.23.5
+exit=1
+status={"status":"BLOCKED","exit":1,"reason":"engine/params.prior.json invalid or unfitted (needs params object and provenance.fitted=true)","at":"2026-12-17T10:40:16Z","sha":"test"}
+== case 4: fitted:true, all 18 fields missing (before the engine/backtest.mjs loadPriorParams fix this exited 0 and wrote backtest-results.json for 7597 games — fail-open)
+[backtest] Error: params.prior.json missing or non-finite fields: priorSd, kalmanTau, obsSd, poss, ptsHalfLife, ptsPadGames, carryover, flaggedHcaWeight, hca, b2b, marginSd, leaguePtsPrior, eloHome, homeRatePrior, homeRatePseudo, eloK, lambda, totalSd
+exit=1
+status={"status":"BLOCKED","exit":1,"reason":"engine/backtest.mjs exited 1","at":"2026-12-17T10:40:16Z","sha":"test"}
