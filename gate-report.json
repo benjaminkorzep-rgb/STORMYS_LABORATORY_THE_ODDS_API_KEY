@@ -1,0 +1,57 @@
+{
+ "timestamp": "2026-12-17T10:27:36.671Z",
+ "snapshot_age_sec": 2,
+ "per_gate": {
+  "G1": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G2": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G3": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G4": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G5": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  },
+  "G6": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  },
+  "G7": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  },
+  "G8": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  },
+  "G9": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  },
+  "G10": {
+   "status": "NOT_BUILT",
+   "violation_count": null,
+   "examples": []
+  }
+ },
+ "publish_blocked": false
+}

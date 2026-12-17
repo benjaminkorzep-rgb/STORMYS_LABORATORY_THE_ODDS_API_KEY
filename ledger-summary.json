@@ -1,0 +1,63 @@
+{
+ "locked": 458,
+ "graded": 458,
+ "decided": 452,
+ "pushes": 0,
+ "voids": 6,
+ "bySide": {
+  "over": 336,
+  "under": 116
+ },
+ "unlabelledMarket": 452,
+ "hitRate": 0.5066,
+ "flatRoi": -0.1031,
+ "model": {
+  "logLoss": 0.74189,
+  "brier": 0.27121
+ },
+ "marketOnSamePicks": {
+  "logLoss": 0.69485,
+  "brier": 0.25077
+ },
+ "clv": {
+  "price": 0.0002,
+  "prob": 0.0001,
+  "n": 458
+ },
+ "baseline": {
+  "n": 2278,
+  "hitRate": 0.475,
+  "flatRoi": -0.0814,
+  "brier": 0.24679,
+  "logLoss": 0.68672,
+  "ece": 0.0129,
+  "clv": -0.0783,
+  "promotion": {
+   "minGraded": 300,
+   "beat": [
+    "logLoss",
+    "clv"
+   ]
+  }
+ },
+ "promotion": {
+  "gradedNeeded": 300,
+  "gradedSoFar": 452,
+  "ready": true,
+  "beatsMarketLogLoss": false,
+  "beatsCloseOnClv": true,
+  "passes": false,
+  "status": "does not beat the market yet"
+ },
+ "lastRun": {
+  "at": "2026-12-17T10:27:37.072Z",
+  "propFetches": [],
+  "locked": 0,
+  "skipped": {},
+  "closes": 0,
+  "graded": 0,
+  "linesByGame": {},
+  "lockedByGame": {},
+  "heldBack": []
+ }
+}
