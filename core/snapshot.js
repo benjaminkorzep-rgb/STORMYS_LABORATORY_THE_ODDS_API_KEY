@@ -40,6 +40,23 @@ const GATES = {
     if (!Number.isInteger(want) || want !== n) v.push({ rule: 'gameCount', games: n, espnSlateCount: want ?? null });
     return gateResult(v);
   },
+  // G3 team affiliation: every analysed player's team equals his team in the roster source of truth (daily.teams,
+  // built per team from ESPN's roster endpoint by scripts/build-daily.mjs), keyed by athleteId; and the team is one of
+  // the two teams in the game. No roster source = cannot verify = FAIL.
+  G3(snap, { daily }) {
+    const v = []; const truth = new Map();
+    for (const [abbr, t] of Object.entries(daily?.teams || {})) for (const p of t.players || []) truth.set(String(p.id), abbr);
+    if (!truth.size) return gateResult([{ rule: 'noRosterSource' }]);
+    for (const g of snap.games || []) {
+      const sides = [g.home?.abbr, g.away?.abbr];
+      for (const p of g.analysis?.players || []) {
+        const want = truth.get(String(p.id));
+        if (!sides.includes(p.team)) v.push({ rule: 'teamNotInGame', game: g.id, id: p.id, name: p.name, team: p.team, starter: !!p.starter });
+        else if (want !== p.team) v.push({ rule: 'rosterMismatch', game: g.id, id: p.id, name: p.name, team: p.team, rosterTeam: want ?? null, starter: !!p.starter });
+      }
+    }
+    return gateResult(v);
+  },
 };
 export function runGates(snap, ctx = {}) {
   const now = ctx.now || new Date();

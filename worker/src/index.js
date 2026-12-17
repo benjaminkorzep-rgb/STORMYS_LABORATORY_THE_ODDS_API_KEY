@@ -62,7 +62,8 @@ export async function refresh(env, { trigger = 'cron' } = {}) {
   snap.narrative.source = 'rules';
   const hhmm = now.toISOString().slice(11, 16).replace(':', '');
   // Job 1 integrity gate: a FAIL blocks the publish; the prior good `latest` stays live with its true age.
-  const gate = runGates(snap, { now });
+  const daily = await getJSON(RAW.replace('latest.json', 'daily.json'));  // roster source of truth for G3
+  const gate = runGates(snap, { now, daily });
   await env.SNAP.put('gate-report', JSON.stringify(gate));
   if (gate.publish_blocked) return { blocked: true, gate };
   const body = JSON.stringify(snap);

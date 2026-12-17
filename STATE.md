@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **288 / 288 pass, 0 fail, exit 0, 15.65 s** (2026-12-17 05:24:20 EST, J1-G2 commit) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] a6743afec29e) |
+| test count | **292 / 292 pass, 0 fail, exit 0, 14.93 s** (2026-12-17 05:26:11 EST, J1-G3 commit) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] c31ad5e42480) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -68,7 +68,8 @@
 | J1-U0 audit/before-snapshot.json | DONE | Cloudflare API GET KV `latest` (cd78dbf0 / f816dbba) → `audit/before-snapshot.json` | 0 (HTTP 200) | 48574e0 | sha256 f1c75a4e59ed3f73…, generatedAt 2026-12-17T10:00:47.042Z, 3 games |
 | J1-G1 slate identity | DONE | `node --test tests/gates.test.mjs` (5/5; each G1 rule sabotaged → its test red) + `timeout 180 node --test tests/*.test.mjs` | 0 | this commit (on 48574e0 + diff) | suite 284/284/0, 14.84 s, out sha12 fa4f8973a5a7; audit/gate-report.before-snapshot.json sha12 ae87cb3b82bc → G1 PASS on real payload; runGates() in core/snapshot.js, called before publish in worker/src/index.js refresh() (blocked → KV `latest` untouched, `gate-report` written) and scripts/build-snapshot.mjs (blocked → latest.json untouched, exit 2) |
 | J1-G2 freshness | DONE | `node --test tests/gates.test.mjs` (9/9; each G2 rule sabotaged → its test red; fixture b, 360 s, BLOCKED by G2) + full suite | 0 | this commit | suite out sha12 a6743afec29e; gate report sha12 6724582f0c90: real payload G2 FAIL (gameCount: payload predates `source.espnSlateCount`, now recorded by fetchSlate in buildSnapshot + lightRefresh) — correct fail-closed |
-| J1-G3 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
+| J1-G3 team affiliation | DONE | `node --test tests/gates.test.mjs` (13/13; each G3 rule sabotaged → its test red; fixture a BLOCKED by G3) + full suite | 0 | this commit | suite 292/292/0, 14.93 s, out sha12 c31ad5e42480; gate report sha12 e9ae2df295fb: real payload G3 PASS (78 players, 3 games) vs audit/rosters.2026-12-16.json (sha12 of source daily.json 5e3b258a4bb1); roster truth passed to gate in worker refresh (RAW daily.json) and build-snapshot.mjs |
+| J1-G4 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -82,7 +83,7 @@
 | id | defect | evidence | status |
 |---|---|---|---|
 | D1 | minutes solver distributes 241.5, rescales after 42-min clamp | prior audit; to be reproduced in J2.5a-U1 | OPEN |
-| D2 | contaminated starters (Naz Reid, Grayson Allen on CHA) | Dec 16 external audit | OPEN (J1 G3) |
+| D2 | contaminated starters (Naz Reid, Grayson Allen on CHA) | Dec 16 external audit. COUNTER-EVIDENCE in repo data: snapshot-data daily.json (2026-12-16, sha12 5e3b258a4bb1) — ESPN roster for CHA (team id 30, roster call HTTP 200) lists Reid 4396971 and Allen 3135045; their gamelogs (24 and 20 games) match CHA's schedule opponent-by-date 24/24 and 20/20, MIN 0, PHX 0. | DISPUTED: by the repo's roster source of truth they are Charlotte players this season. G3 enforces roster truth by athleteId (fixture a proves a real mismatch blocks); no name is hard-coded and no roster is hand-edited. Settles it: one look at ESPN/NBA.com CHA roster. |
 | D3 | confidence 7.5/100 on unanalysed games | Dec 16 external audit | OPEN (J2.5b) |
 | D4 | flat 70% injury factor | to grep in J2.5c | OPEN |
 | D5 | Odds API 401 | to diagnose with one request in J2.5c | OPEN |
@@ -100,4 +101,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J1-G3 team affiliation (+ join proof, Reid/Allen regression).
+J1-G4 cardinality (5 starters/team, no duplicate, no player on both teams). Join proof (i) follows the gates.
