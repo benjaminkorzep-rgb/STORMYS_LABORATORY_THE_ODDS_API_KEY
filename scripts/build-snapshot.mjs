@@ -2,7 +2,7 @@
 // Carries state forward from the newest published snapshot (Pages, Worker, Supabase) so line history survives
 // artifact-only Pages deploys. Run: node scripts/build-snapshot.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { buildSnapshot } from '../core/snapshot.js';
+import { buildSnapshot, runGates } from '../core/snapshot.js';
 
 const WORKER = (JSON.parse(await readFile('site/config.json', 'utf8').catch(() => '{}')).workerUrl || '').replace(/\/+$/, '');
 const PAGES_URL = 'https://benjaminkorzep-rgb.github.io/STORMYS_LABORATORY_THE_ODDS_API_KEY/data/latest.json';
@@ -24,6 +24,10 @@ const t0 = Date.now();
 const snap = await buildSnapshot({ writer: 'actions', prev, daily, trends: trends?.validated ? trends : null, maxSummaries: 10 });
 snap.source.buildMs = Date.now() - t0;
 await mkdir('site/data/history', { recursive: true });
+// Job 1 integrity gate: a FAIL blocks the publish (latest.json untouched, prior good snapshot stays live) and exits 2.
+const gate = runGates(snap, { now: new Date() });
+await writeFile('site/data/gate-report.json', JSON.stringify(gate, null, 1));
+if (gate.publish_blocked) { console.log(JSON.stringify({ publish_blocked: true, failed: Object.entries(gate.per_gate).filter(([, r]) => r.status === 'FAIL').map(([k]) => k) })); process.exit(2); }
 await writeFile('site/data/latest.json', JSON.stringify(snap));
 await writeFile(`site/data/${snap.slateDate}.json`, JSON.stringify(snap));
 // rolling run log (generatedAt of this and recent writer runs, used for the D2 cadence proof on the Health tab)

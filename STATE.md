@@ -11,7 +11,7 @@
 - head_commit: the commit containing this revision; measurement SHA = a449cd7c77ff596d6d20dac78d66389aeb6829c2 (merge of local Step 0 aa3a8a5 with 27 remote commits)
 - branch: claude/nba-pregame-matchup-report-fvu96u
 - directive_sha256: cfc757707d4e735a89de3e0f1b01c8411d6693a5309be00c9502d33730bc3223 (DIRECTIVE.md = v5 verbatim + 1/1 follow-up appended verbatim)
-- last_updated_et: 2026-12-17 05:14 EST
+- last_updated_et: 2026-12-17 05:24 EST
 - session_resume_count: 0
 - node: v22.23.5
 - expected dirty files after this commit: `?? .clawness/` (harness folder, not project code; intentionally untracked)
@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **279 / 279 pass, 0 fail, exit 0, 15.20 s** at a449cd7 (2026-12-17 05:11:01 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] b54a8bace9dc) |
+| test count | **284 / 284 pass, 0 fail, exit 0, 14.84 s** (2026-12-17 05:23:17 EST, J1-G1 commit) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] fa4f8973a5a7) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -65,8 +65,9 @@
 | S0d resume protocol | DONE | — | — | this commit | section above |
 | S0e test truth | DONE | `timeout 180 node --test tests/*.test.mjs` | 0 | a449cd7 | 279/279/0, 15.20 s, out b54a8bace9dc |
 | S0r reconcile remote | DONE | `git fetch origin <branch>; git merge FETCH_HEAD` (push rejected: remote 27 commits ahead) | 0 | a449cd7 | conflict only docs/agents/BRIEF.md → kept neutralized text |
-| J1-U0 audit/before-snapshot.json | TODO | | | | |
-| J1-G1 … G10 | TODO | | | | |
+| J1-U0 audit/before-snapshot.json | DONE | Cloudflare API GET KV `latest` (cd78dbf0 / f816dbba) → `audit/before-snapshot.json` | 0 (HTTP 200) | 48574e0 | sha256 f1c75a4e59ed3f73…, generatedAt 2026-12-17T10:00:47.042Z, 3 games |
+| J1-G1 slate identity | DONE | `node --test tests/gates.test.mjs` (5/5; each G1 rule sabotaged → its test red) + `timeout 180 node --test tests/*.test.mjs` | 0 | this commit (on 48574e0 + diff) | suite 284/284/0, 14.84 s, out sha12 fa4f8973a5a7; audit/gate-report.before-snapshot.json sha12 ae87cb3b82bc → G1 PASS on real payload; runGates() in core/snapshot.js, called before publish in worker/src/index.js refresh() (blocked → KV `latest` untouched, `gate-report` written) and scripts/build-snapshot.mjs (blocked → latest.json untouched, exit 2) |
+| J1-G2 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -92,5 +93,10 @@
 | D11 | all 18 v2 modules imported at once via core/engine/v2/slate.js (remote session, outside directive order; a wave) | slate.js:8-25, snapshot.js:9 | OPEN: treated as wired-local only (counts 0); J3 must re-prove each module in order or unwire |
 | D12 | deploy target moved off the canonical-URL account | wrangler.toml at a449cd7 | OPEN: owner decision (see DEPLOY TRUTH) |
 
+## DECISIONS (one line each)
+- G1 'today' = America/New_York calendar day of now (directive text), not core/normalize.js:9 slateDateET's 06:00 rollover.
+- Gate tests live in a new test file tests/gates.test.mjs (a test file, not an engine module).
+- Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
+
 ## NEXT UNIT
-J1-U0: fetch live snapshot once → `audit/before-snapshot.json` (from KV `latest` via Cloudflare API, the reachable production truth), commit. Then J1-G1.
+J1-G2 freshness (age ≤300 s, ESPN status 200, game count == ESPN slate count).

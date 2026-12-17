@@ -9,6 +9,33 @@ import { gameParagraphs, slateParagraphs, reasoningEntry } from './narrative.js'
 import { applyV2 } from './engine/v2/slate.js';
 
 export const SCHEMA_VERSION = 2;
+
+// ── Job 1 data-integrity gate (G1–G10). Runs on every built snapshot before publish; any FAIL blocks the publish and
+// the caller keeps the prior good snapshot live. Gates not yet built report NOT_BUILT (they never pass silently).
+export const GATE_IDS = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10'];
+const ET_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+const gateResult = (violations) => ({ status: violations.length ? 'FAIL' : 'PASS', violation_count: violations.length, examples: violations.slice(0, 5) });
+const GATES = {
+  // G1 slate identity: every game's tip date (America/New_York calendar day) equals today's slate date, ids unique.
+  G1(snap, { now }) {
+    const today = ET_DAY.format(now); const v = []; const seen = new Set(); // America/New_York calendar day (directive G1), not the 06:00 rollover
+    if (snap.slateDate !== today) v.push({ rule: 'slateDate', slateDate: snap.slateDate, today });
+    for (const g of snap.games || []) {
+      const t = g.date ? new Date(g.date) : null;
+      const d = t && !Number.isNaN(t.getTime()) ? ET_DAY.format(t) : null;
+      if (d !== today) v.push({ rule: 'gameDate', id: g.id, date: g.date || null, etDate: d, today });
+      if (seen.has(g.id)) v.push({ rule: 'duplicateId', id: g.id }); seen.add(g.id);
+    }
+    return gateResult(v);
+  },
+};
+export function runGates(snap, ctx = {}) {
+  const now = ctx.now || new Date();
+  const gen = Date.parse(snap?.generatedAt);
+  const per_gate = {};
+  for (const id of GATE_IDS) per_gate[id] = GATES[id] ? GATES[id](snap, { ...ctx, now }) : { status: 'NOT_BUILT', violation_count: null, examples: [] };
+  return { timestamp: now.toISOString(), snapshot_age_sec: Number.isNaN(gen) ? null : Math.round((now - gen) / 1000), per_gate, publish_blocked: Object.values(per_gate).some(r => r.status === 'FAIL') };
+}
 const callRow = (name, r) => ({ name, url: r.url, host: r.host, status: r.status, bytes: r.bytes, ms: r.ms, ok: r.ok, error: r.error || null, attempts: r.attempts || null });
 
 export async function fetchSlate(f, { now = new Date(), calls = [] } = {}) {

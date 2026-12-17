@@ -2,7 +2,7 @@
 // Serves /api/snapshot.json from KV and the PWA from static assets. Heavy math stays in Writer B and the browser:
 // this Worker re-fetches live ESPN state (2–3 calls) and merges it onto the newest full snapshot (lightRefresh),
 // falling back to a team-level full build only when no full snapshot exists anywhere.
-import { lightRefresh, buildSnapshot } from '../../core/snapshot.js';
+import { lightRefresh, buildSnapshot, runGates } from '../../core/snapshot.js';
 import { slateDateET } from '../../core/normalize.js';
 import { sendPush } from './push.js';
 import { FILES } from './static.js';
@@ -61,6 +61,10 @@ export async function refresh(env, { trigger = 'cron' } = {}) {
   // Workers-AI polish removed 2026-11-22: in production it invented figures (e.g. a game not on the slate). Rules text only.
   snap.narrative.source = 'rules';
   const hhmm = now.toISOString().slice(11, 16).replace(':', '');
+  // Job 1 integrity gate: a FAIL blocks the publish; the prior good `latest` stays live with its true age.
+  const gate = runGates(snap, { now });
+  await env.SNAP.put('gate-report', JSON.stringify(gate));
+  if (gate.publish_blocked) return { blocked: true, gate };
   const body = JSON.stringify(snap);
   await env.SNAP.put('latest', body);                                   // 3 KV writes per run → 216/day (limit 1,000)
   await env.SNAP.put('latest:' + snap.slateDate, body, { expirationTtl: 60 * 86400 });
@@ -86,7 +90,7 @@ export default {
     if (url.pathname === '/api/health') { const s = await env.SNAP.get('latest', 'json'); return json({ ok: !!s, generatedAt: s?.generatedAt, ageMin: s ? Math.round((Date.now() - new Date(s.generatedAt)) / 60000) : null, stale: !s || (Date.now() - new Date(s.generatedAt)) > 60 * 60000, calls: s?.source?.calls?.map(c => ({ name: c.name, status: c.status, ms: c.ms })) }); }
     if (url.pathname === '/refresh') {
       if (!env.REFRESH_KEY || url.searchParams.get('key') !== env.REFRESH_KEY) return json({ error: 'bad key' }, { status: 403 });
-      const s = await refresh(env, { trigger: 'external' }); return json({ ok: true, generatedAt: s.generatedAt, games: s.games.length, status: s.source.status });
+      const s = await refresh(env, { trigger: 'external' }); if (s.blocked) return json({ ok: false, publish_blocked: true, gate: s.gate }); return json({ ok: true, generatedAt: s.generatedAt, games: s.games.length, status: s.source.status });
     }
     if (url.pathname === '/push/vapid') return json({ publicKey: env.VAPID_PUBLIC || null });
     if (url.pathname === '/push/subscribe' && req.method === 'POST') {
