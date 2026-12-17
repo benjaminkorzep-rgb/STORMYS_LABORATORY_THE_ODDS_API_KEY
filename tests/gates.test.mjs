@@ -206,3 +206,20 @@ test('G9 passes only with parsed params and backtest smoke exit 0', () => {
   assert.equal(runGates(load(), { now: NOW, reference: { paramsParsed: true, backtestSmokeExit: 0 } }).per_gate.G9.status, 'PASS');
   assert.equal(runGates(load(), { now: NOW, reference: { paramsParsed: true, backtestSmokeExit: 1 } }).per_gate.G9.status, 'FAIL');
 });
+
+test('G10 passes the real payload: ESPN roster, internal roster and market slate agree', () => {
+  assert.equal(runGates(load(), { now: NOW, daily: rosters() }).per_gate.G10.status, 'PASS');
+});
+test('G10 fails an internal player absent from the ESPN roster, a team with no roster, and a market for another team', () => {
+  const s = load(); const d = rosters(); const g = s.games[0];
+  d.teams[g.home.abbr].players = d.teams[g.home.abbr].players.filter(p => p.id !== g.analysis.players.find(x => x.team === g.home.abbr).id);
+  delete d.teams[s.games[1].home.abbr];
+  s.games[2].odds.details = 'BOS -4.5';
+  const rules = runGates(s, { now: NOW, daily: d }).per_gate.G10.examples.map(e => e.rule);
+  assert.deepEqual(rules, ['internalNotInEspn', 'teamMissingFromRoster', 'marketTeam']);
+});
+test('gate report totals reconcile (pass + fail + not_built = 10) and every gate is built', () => {
+  const r = runGates(load(), { now: NOW, daily: rosters() });
+  assert.equal(r.totals.pass + r.totals.fail + r.totals.not_built, 10);
+  assert.equal(r.totals.not_built, 0);
+});

@@ -162,6 +162,24 @@ const GATES = {
     if (reference?.backtestSmokeExit !== 0) v.push({ rule: 'backtestSmoke', exit: reference?.backtestSmokeExit ?? null });
     return gateResult(v);
   },
+  // G10 reconciliation: the ESPN roster source (daily.teams), the internal roster (analysis.players) and the market
+  // slate (odds.details team token) agree on team and player sets for every game.
+  G10(snap, { daily }) {
+    const v = []; const teams = daily?.teams || {};
+    if (!Object.keys(teams).length) return gateResult([{ rule: 'noRosterSource' }]);
+    for (const g of snap.games || []) {
+      const sides = [g.home?.abbr, g.away?.abbr];
+      for (const abbr of sides) {
+        const espn = new Set((teams[abbr]?.players || []).map(p => String(p.id)));
+        if (!espn.size) { v.push({ rule: 'teamMissingFromRoster', game: g.id, team: abbr }); continue; }
+        const extra = (g.analysis?.players || []).filter(p => p.team === abbr && !espn.has(String(p.id)));
+        if (extra.length) v.push({ rule: 'internalNotInEspn', game: g.id, team: abbr, ids: extra.map(p => p.id) });
+      }
+      const tok = String(g.odds?.details || '').match(/^([A-Z]{2,4})\s/)?.[1];
+      if (tok && !sides.includes(tok)) v.push({ rule: 'marketTeam', game: g.id, details: g.odds.details, teams: sides });
+    }
+    return gateResult(v);
+  },
 };
 const PLACEHOLDER_WHY = /No engine analysis for this game[^"]*|showing the live market only/gi;
 export function runGates(snap, ctx = {}) {
@@ -169,7 +187,10 @@ export function runGates(snap, ctx = {}) {
   const gen = Date.parse(snap?.generatedAt);
   const per_gate = {};
   for (const id of GATE_IDS) per_gate[id] = GATES[id] ? GATES[id](snap, { ...ctx, now }) : { status: 'NOT_BUILT', violation_count: null, examples: [] };
-  return { timestamp: now.toISOString(), snapshot_age_sec: Number.isNaN(gen) ? null : Math.round((now - gen) / 1000), per_gate, publish_blocked: Object.values(per_gate).some(r => r.status === 'FAIL') };
+  const st = Object.values(per_gate).map(r => r.status);
+  const totals = { pass: st.filter(x => x === 'PASS').length, fail: st.filter(x => x === 'FAIL').length, not_built: st.filter(x => x === 'NOT_BUILT').length, total: st.length };
+  if (totals.pass + totals.fail + totals.not_built !== totals.total) throw new Error('gate report totals do not reconcile');
+  return { timestamp: now.toISOString(), snapshot_age_sec: Number.isNaN(gen) ? null : Math.round((now - gen) / 1000), per_gate, totals, publish_blocked: totals.fail > 0 || totals.not_built > 0 };
 }
 const callRow = (name, r) => ({ name, url: r.url, host: r.host, status: r.status, bytes: r.bytes, ms: r.ms, ok: r.ok, error: r.error || null, attempts: r.attempts || null });
 
