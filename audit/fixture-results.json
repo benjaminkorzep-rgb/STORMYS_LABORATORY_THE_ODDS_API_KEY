@@ -1,0 +1,113 @@
+{
+ "generatedAt": "2026-12-17T10:01:00.000Z",
+ "source": "audit/before-snapshot.json sha256 f1c75a4e59ed",
+ "base_failed_gates": [
+  "G8"
+ ],
+ "base_note": "G8 fails on every payload until >=10 modules are live (by design); fixtures are judged on the gate each one adds",
+ "fixtures": {
+  "a_CHA_starters_Reid_Allen": {
+   "expected_gate": "G3",
+   "publish_blocked": true,
+   "failed_gates": [
+    "G3",
+    "G4",
+    "G5",
+    "G8",
+    "G10"
+   ],
+   "added_by_fixture": [
+    "G3",
+    "G4",
+    "G5",
+    "G10"
+   ],
+   "blocked_by_expected": true,
+   "examples": [
+    {
+     "rule": "rosterMismatch",
+     "game": "401910130",
+     "id": "4396971",
+     "name": "Naz Reid",
+     "team": "CHA",
+     "rosterTeam": "MIN",
+     "starter": true
+    },
+    {
+     "rule": "rosterMismatch",
+     "game": "401910130",
+     "id": "3135045",
+     "name": "Grayson Allen",
+     "team": "CHA",
+     "rosterTeam": "PHX",
+     "starter": true
+    }
+   ],
+   "fixture_sha256": "015d959c9d64"
+  },
+  "b_aged_360s": {
+   "expected_gate": "G2",
+   "publish_blocked": true,
+   "failed_gates": [
+    "G2",
+    "G8"
+   ],
+   "added_by_fixture": [
+    "G2"
+   ],
+   "blocked_by_expected": true,
+   "examples": [
+    {
+     "rule": "age",
+     "snapshot_age_sec": 360,
+     "max": 300
+    }
+   ],
+   "fixture_sha256": "5d183388e702"
+  },
+  "c_market_dash_dash_dash": {
+   "expected_gate": "G6",
+   "publish_blocked": true,
+   "failed_gates": [
+    "G6",
+    "G8"
+   ],
+   "added_by_fixture": [
+    "G6"
+   ],
+   "blocked_by_expected": true,
+   "examples": [
+    {
+     "rule": "unexplainedGap",
+     "game": "401910131",
+     "missing": [
+      "spreadHome",
+      "total",
+      "noVigHome"
+     ]
+    }
+   ],
+   "fixture_sha256": "bff24a84fba4"
+  },
+  "d_placeholder_WHY": {
+   "expected_gate": "G7",
+   "publish_blocked": true,
+   "failed_gates": [
+    "G7",
+    "G8"
+   ],
+   "added_by_fixture": [
+    "G7"
+   ],
+   "blocked_by_expected": true,
+   "examples": [
+    {
+     "rule": "placeholderWhy",
+     "occurrences": 1
+    }
+   ],
+   "fixture_sha256": "790908ba56f5"
+  }
+ },
+ "all_blocked_by_expected": true
+}
