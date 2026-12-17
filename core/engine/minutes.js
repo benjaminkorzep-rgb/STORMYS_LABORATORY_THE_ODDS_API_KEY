@@ -87,14 +87,35 @@ export function solveTeamMinutes(players, outIds, { pOT = 0.06, questionablePlay
     const tot = w.reduce((s, x) => s + x.w, 0) || 1;
     for (const { j, w: wj } of w) m[j.id] += V * wj / tot;
   }
-  // Iterative proportional fitting to 240 × (1 + 0.104·P(OT)) with caps min(42, p95+4) and return-from-absence caps.
-  const target = 240 * (1 + OT_MIN_FACTOR * pOT);
-  const cap = p => Math.min(42, (p.base.p95 || 38) + 4, returnCaps[p.id] ?? 99);
-  for (let it = 0; it < 50; it++) {
-    const total = Object.values(m).reduce((s, x) => s + x, 0); if (Math.abs(total - target) < 0.05) break;
-    const free = avail.filter(p => (total < target ? m[p.id] < cap(p) - 1e-6 : m[p.id] > 0));
-    const freeSum = free.reduce((s, p) => s + m[p.id], 0) || 1;
-    for (const p of free) m[p.id] = clamp(m[p.id] * (1 + (target - total) / freeSum), 0, cap(p));
+  // Capped water-filling to exactly REGULATION_MINUTES (Job 2.5a): scale the unfrozen pool to the remaining minutes,
+  // freeze anyone at or above their cap (min(42, p95+4, return cap)), redistribute the remainder only among the
+  // unfrozen, repeat until no unfrozen player exceeds his cap. Rounding to 0.1 touches unfrozen players only.
+  // No global rescale after a clamp. Regulation only: OT minutes are not distributed (pOT kept for callers).
+  void pOT;
+  return waterFill(avail, m, p => Math.min(MAX_PLAYER_MINUTES, (p.base.p95 || 38) + 4, returnCaps[p.id] ?? 99));
+}
+
+export const REGULATION_MINUTES = 240.0;
+export const MAX_PLAYER_MINUTES = 42.0;
+export function waterFill(players, raw, cap, total = REGULATION_MINUTES) {
+  const m = {}; const frozen = new Set();
+  for (const p of players) m[p.id] = Math.max(0, raw[p.id] || 0);
+  for (let it = 0; it <= players.length; it++) {
+    const pool = players.filter(p => !frozen.has(p.id));
+    const remaining = total - [...frozen].reduce((s, id) => s + m[id], 0);
+    const poolSum = pool.reduce((s, p) => s + m[p.id], 0);
+    if (!pool.length) break;
+    for (const p of pool) m[p.id] = poolSum > 0 ? m[p.id] * remaining / poolSum : remaining / pool.length;
+    const over = pool.filter(p => m[p.id] > cap(p) + 1e-9);
+    if (!over.length) break;
+    for (const p of over) { m[p.id] = cap(p); frozen.add(p.id); }
+  }
+  // round to 0.1; the rounding residual goes to the largest unfrozen player still under his cap
+  for (const id of Object.keys(m)) m[id] = Math.round(m[id] * 10) / 10;
+  const resid = Math.round((total - Object.values(m).reduce((s, x) => s + x, 0)) * 10) / 10;
+  if (resid) {
+    const pick = players.filter(p => !frozen.has(p.id) && m[p.id] + resid <= cap(p) + 1e-9 && m[p.id] + resid >= 0).sort((a, b) => m[b.id] - m[a.id])[0];
+    if (pick) m[pick.id] = Math.round((m[pick.id] + resid) * 10) / 10;
   }
   return m;
 }

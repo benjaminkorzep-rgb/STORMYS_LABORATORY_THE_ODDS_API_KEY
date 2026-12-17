@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **314 / 314 pass, 0 fail, exit 0, 18.64 s** (2026-12-17 05:40:08 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] b51a8b609039) |
+| test count | **314 / 314 pass, 0 fail, exit 0, 18.15 s** (2026-12-17 05:43:28 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 55d23783ac98) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -88,7 +88,8 @@
 | J2-U6 run once | **BLOCKED — not run** (U4 produced no params) | — | — | — | backtest cannot run without fitted params; nothing to report, no metric quoted |
 | J2-U7 factor ledger | DONE | inline node: analyzeGame(tests/fixtures/engine-input.json, sha12 eb272475fc35) → out.factors (145 rows) classified; evaluator lines from `^\s{4}N: ()` in core/engine/factors.js | 0 | this commit | FACTOR_LEDGER.csv sha12 8676a4e00d85 (145 rows + header). Canonical file core/engine/factors.js @ 3f48f210fa13 (imported core/engine/index.js:12, called :178); site/core/engine/factors.js is a byte-identical NON-CANONICAL browser copy. **A 38 (inProjection) + B 61 (value shown, not in projection) + C 44 (never produces a value on this input; row 47 has no evaluator at all) + D 2 (duplicate priorKey: 42 restDiff dup of 41, 58 eastJetLagHome dup of 57) = 145.** Only the 38 A rows may be called "factors the engine uses". B/C split is input-dependent (feeds present in the fixture). |
 | J2.5a-U1 minutes reproduce | DONE (Brown case UNVERIFIED) | numbered print of core/engine/minutes.js:10,71-100 and core/engine/index.js:130-139 + per-team sums from audit/before-snapshot.json | 0 | this commit | audit/job25/u1-minutes-repro.txt sha12 7b8f08b6a6e7. 241.5 = minutes.js:91 `240 * (1 + OT_MIN_FACTOR * pOT)` with OT_MIN_FACTOR 0.104 (:10) and pOT 0.06 (index.js:37-38) = 241.4976. Clamp is inside each IPF iteration (:97) so it holds within the solve; the sum is broken AFTER the solve: index.js:131 publishes minutes conditional on playing (scenario mixture, not sum-preserving) and index.js:138-139 subtracts blowout loss from starters and adds 0.4x to bench (not sum-preserving, no re-clamp). Real sums pre-adjust 241.3–248.9, published 237.1–242.9. Brown 109 pts / 170.6 PRA: no committed artifact; in the payload he is PHI/Out/0 min. |
-| J2.5a-U2 … U6 minutes | TODO | | | | |
+| J2.5a-U2 capped water-filling | DONE | synthetic 9-man team through solveTeamMinutes (3 cases) + full suite | 0 | this commit | audit/job25/u2-waterfill.txt: no outs → sum 240.0, max 41.6; one out → 240.0; two starters out → 209.0 (every player at cap — infeasible, U3 must throw). core/engine/minutes.js: target 240.0 (REGULATION_MINUTES), waterFill() freezes at cap (MAX_PLAYER_MINUTES 42, p95+4, return cap), redistributes only among unfrozen, rounding residual to one unfrozen player; old IPF to 241.5 removed. Suite 314/314/0, 18.15 s, out sha12 55d23783ac98 |
+| J2.5a-U3 … U6 minutes | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
 | J3 wiring (18, strict order) | LOCKED until J1, J2, J2.5 DONE | | | | |
@@ -141,4 +142,4 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2.5a-U2 capped water-filling in core/engine/minutes.js solveTeamMinutes (target 240.0; freeze at cap; redistribute remainder among unfrozen; rounding on unfrozen only; no global rescale after clamp).
+J2.5a-U3 hard invariants that THROW: team sum != 240.0 ±0.1; player >42.0; >48.0; inactive/out >0; non-roster >0 — and make the post-solve path (index.js:131,138-139) sum-preserving.
