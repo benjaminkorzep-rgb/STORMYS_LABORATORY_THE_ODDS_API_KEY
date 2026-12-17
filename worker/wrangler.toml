@@ -1,7 +1,8 @@
 name = "nba-matchup"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
-account_id = "cd78dbf0d48382543d6b861b3f47aa19"
+# Account comes from the CLOUDFLARE_ACCOUNT_ID secret in the deploy-worker job (Ben's own account).
+# The original Worker still runs in account cd78dbf0 (nba-matchup.nbalab.workers.dev); this config no longer deploys there.
 workers_dev = true
 
 [triggers]
@@ -9,7 +10,7 @@ crons = ["*/20 * * * *", "5-59/20 * * * *"]
 
 [[kv_namespaces]]
 binding = "SNAP"
-id = "f816dbba56a749bfb2c9d67158a29ee5"
+id = "42f5412703e14e4893093293a918587a"   # nba-matchup-SNAP in Ben's account
 
 [ai]
 binding = "AI"
@@ -18,7 +19,10 @@ binding = "AI"
 # GitHub Pages (Writer B); this Worker serves the API and redirects other paths to Pages.
 
 [vars]
-VAPID_PUBLIC = "BM7VMXDQ-K1BV0WsI_JT8qWtiTsvpcAsz3eP_WkdGEH0DfW9zcn-Gf6w0dSSQW7saWg6o8ynUrVAHf45bycZqNY"
+# Public address of this Worker; used as the VAPID contact and by the refresh-worker job.
+PUBLIC_URL = "https://nba-matchup.benkorzep13.workers.dev"
+# VAPID_PUBLIC, VAPID_PRIVATE_JWK and REFRESH_KEY are Worker secrets set by the setup-worker-keys job.
+# Never add VAPID_PUBLIC here: a var and a secret with one name collide and the secret upload fails.
 
 # R2 HIST binding is specified by the build plan but R2 is not enabled on this account
 # ("Please enable R2 through the Cloudflare Dashboard", code 10042). History is kept in KV

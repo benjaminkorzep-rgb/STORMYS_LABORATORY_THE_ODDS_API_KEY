@@ -1,0 +1,38 @@
+# Gives the nba-matchup Worker its push key pair and /refresh key, as Worker secrets (never in this public repo).
+# Rerunning makes a NEW push key: every phone has to turn alerts on again. Needs CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
+name: setup-worker-keys
+on:
+  workflow_dispatch:
+    inputs:
+      confirm: { description: "Type NEW-KEYS (makes a new push key; phones must turn alerts on again)", required: true }
+permissions: { contents: read }
+jobs:
+  keys:
+    if: inputs.confirm == 'NEW-KEYS'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+      CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+      WORKER: https://nba-matchup.benkorzep13.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Deploy first: the live version may still carry VAPID_PUBLIC as a var, which blocks a secret of that name.
+      - run: rm -rf site/core && cp -r core site/core
+      - run: node scripts/gen-static.mjs
+      - run: npx --yes wrangler@4 deploy --config worker/wrangler.toml
+      - name: Upload the push and refresh keys as Worker secrets
+        run: |
+          umask 077
+          echo "::add-mask::$(node scripts/worker-keys.mjs refresh-key)"
+          f="$RUNNER_TEMP/worker-secrets.json"
+          node scripts/worker-keys.mjs secrets "$f"
+          npx --yes wrangler@4 secret bulk "$f" --config worker/wrangler.toml
+          rm -f "$f"
+      - name: Check the Worker answers with the new key and accepts the refresh key
+        run: |
+          sleep 20
+          curl -fsS "$WORKER/push/vapid"; echo
+          K="$(node scripts/worker-keys.mjs refresh-key)"; echo "::add-mask::$K"
+          curl -fsS "$WORKER/refresh?key=$K"; echo

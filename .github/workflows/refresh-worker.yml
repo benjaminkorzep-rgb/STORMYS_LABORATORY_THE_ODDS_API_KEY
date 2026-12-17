@@ -1,0 +1,16 @@
+# Makes the nba-matchup Worker rebuild its snapshot now instead of at its next 20-minute run.
+# The key is derived from CLOUDFLARE_API_TOKEN (scripts/worker-keys.mjs), the same way setup-worker-keys set it.
+name: refresh-worker
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          K="$(node scripts/worker-keys.mjs refresh-key)"; echo "::add-mask::$K"
+          curl -fsS "https://nba-matchup.benkorzep13.workers.dev/refresh?key=$K"; echo
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }

@@ -5,7 +5,7 @@ const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/
 
 async function vapidJWT(aud, env) {
   const header = b64u(new TextEncoder().encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const payload = b64u(new TextEncoder().encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://nba-matchup.nbalab.workers.dev' })));
+  const payload = b64u(new TextEncoder().encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.PUBLIC_URL || 'https://github.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY' })));
   const key = await crypto.subtle.importKey('jwk', JSON.parse(env.VAPID_PRIVATE_JWK), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(`${header}.${payload}`));
   return `${header}.${payload}.${b64u(sig)}`;

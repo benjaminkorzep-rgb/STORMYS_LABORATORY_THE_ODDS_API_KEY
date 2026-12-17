@@ -4,9 +4,11 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { buildSnapshot } from '../core/snapshot.js';
 
+const WORKER = (JSON.parse(await readFile('site/config.json', 'utf8').catch(() => '{}')).workerUrl || '').replace(/\/+$/, '');
+const PAGES_URL = 'https://benjaminkorzep-rgb.github.io/STORMYS_LABORATORY_THE_ODDS_API_KEY/data/latest.json';
 const SOURCES = (process.env.SNAPSHOT_SOURCES || [
-  'https://nba-matchup.nbalab.workers.dev/api/snapshot.json',
-  'https://benjaminkorzep-rgb.github.io/STORMYS_LABORATORY_THE_ODDS_API_KEY/data/latest.json',
+  ...(WORKER ? [`${WORKER}/api/snapshot.json`] : []),
+  PAGES_URL,
   'https://raw.githubusercontent.com/benjaminkorzep-rgb/STORMYS_LABORATORY_THE_ODDS_API_KEY/snapshot-data/latest.json',
   'https://doojcjhztpxacnuyqitm.supabase.co/storage/v1/object/public/snapshots/latest.json',
 ].join(',')).split(',');
@@ -15,8 +17,8 @@ const readLocal = async p => { try { return JSON.parse(await readFile(p, 'utf8')
 
 const prevs = (await Promise.all(SOURCES.map(getJSON))).filter(s => s && s.schemaVersion === 2);
 const prev = prevs.sort((a, b) => String(b.generatedAt).localeCompare(String(a.generatedAt)))[0] || null;
-const daily = (await readLocal('site/data/daily.json')) || (await getJSON(SOURCES[1].replace('latest.json', 'daily.json')));
-const trends = (await readLocal('site/data/trends.json')) || (await getJSON(SOURCES[1].replace('latest.json', 'trends.json')));
+const daily = (await readLocal('site/data/daily.json')) || (await getJSON(PAGES_URL.replace('latest.json', 'daily.json')));
+const trends = (await readLocal('site/data/trends.json')) || (await getJSON(PAGES_URL.replace('latest.json', 'trends.json')));
 
 const t0 = Date.now();
 const snap = await buildSnapshot({ writer: 'actions', prev, daily, trends: trends?.validated ? trends : null, maxSummaries: 10 });
@@ -25,6 +27,6 @@ await mkdir('site/data/history', { recursive: true });
 await writeFile('site/data/latest.json', JSON.stringify(snap));
 await writeFile(`site/data/${snap.slateDate}.json`, JSON.stringify(snap));
 // rolling run log (generatedAt of this and recent writer runs, used for the D2 cadence proof on the Health tab)
-const runs = ((await readLocal('site/data/runs.json')) || (await getJSON(SOURCES[1].replace('latest.json', 'runs.json'))) || []).concat([{ writer: 'actions', generatedAt: snap.generatedAt, status: snap.source.status, games: snap.games.length, buildMs: snap.source.buildMs }]).slice(-500);
+const runs = ((await readLocal('site/data/runs.json')) || (await getJSON(PAGES_URL.replace('latest.json', 'runs.json'))) || []).concat([{ writer: 'actions', generatedAt: snap.generatedAt, status: snap.source.status, games: snap.games.length, buildMs: snap.source.buildMs }]).slice(-500);
 await writeFile('site/data/runs.json', JSON.stringify(runs));
 console.log(JSON.stringify({ generatedAt: snap.generatedAt, slate: snap.slateDate, games: snap.games.length, status: snap.source.status, calls: snap.source.calls.map(c => `${c.name}:${c.status}`), buildMs: snap.source.buildMs, engineErrors: snap.games.filter(g => g.engineError).map(g => g.engineError) }, null, 1));

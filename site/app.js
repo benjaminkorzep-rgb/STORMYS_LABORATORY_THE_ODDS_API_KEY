@@ -3,6 +3,7 @@
 //             3) IndexedDB last-good copy  4) service-worker cache when fully offline.
 // Never calls window.claude, Firecrawl, or any LLM API.
 import { resolveSources, labelFor } from './sources.js';
+import { renderV2 } from './v2.js';
 
 const STATUS_LINE = 'This engine has not yet been run or backtested. Every number in the spec is a starting prior to be re-estimated by the walk-forward backtest.';
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
@@ -509,6 +510,7 @@ function deepDive(g) {
   // 11 reasoning
   const rs = g.reasoning || [];
   parts.push(sec(11, 'Reasoning log', rs.length ? `<ul class="list">${rs.map(r => `<li><span class="mono muted">${esc(r.at ? etClock(new Date(r.at).getTime()) : '')}</span> ${esc(r.text)}</li>`).join('')}</ul>` : '<p class="note">No changes logged since the first snapshot.</p>'));
+  parts.push(sec(12, 'Engine v2 research modules (unbacktested)', renderV2(g, S.snapshot?.method)));
   return parts.join('');
 }
 function factorTable(g) {
@@ -606,7 +608,7 @@ function viewAlerts(games) {
     <section class="panel"><h2>Push alerts</h2>
       <p>Get a notification when a Questionable starter's status changes, a line moves past the thresholds below, or lineup lock is an hour away.</p>
       <p class="note">On iPhone, web push only works from the Home Screen app on iOS 16.4 or later: tap Share → Add to Home Screen, open Matchup Lab from that icon, then tap the button. ${standalone ? 'You are in the Home Screen app.' : 'You are in the browser right now, so iOS will not offer push here.'}</p>
-      ${vapid ? '' : '<p class="banner">Push isn\'t configured yet: config.json has no VAPID public key. The button stays off until the Worker\'s push key is added.</p>'}
+      ${vapid ? '' : '<p class="banner">Push isn\'t configured yet: the Worker has no push key. The button stays off until it does.</p>'}
       <div class="row"><button data-act="push" ${vapid && 'PushManager' in window ? '' : 'disabled'}>Enable alerts on this iPhone</button><span class="note" id="pushStatus">${esc(S.push.status)}</span></div></section>
     <section class="panel"><h2>Active alerts <span class="mono muted" style="font-size:14px">(${al.length})</span></h2>
     ${al.length ? `<ul class="list">${al.map(x => `<li><span class="pill ${x.severity}">${esc(x.severity)}</span> ${esc(x.text)} <span class="muted mono" style="font-size:11px">${esc(x.src)}</span></li>`).join('')}</ul>` : '<p class="note">No alerts right now.</p>'}
@@ -701,6 +703,14 @@ window.addEventListener('hashchange', route);
 
 // ---------------------------------------------------------------- push (Home Screen app, iOS 16.4+)
 function b64uToBytes(s) { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+function sameBytes(a, b) { if (!a) return false; const x = new Uint8Array(a); return x.length === b.length && x.every((v, i) => v === b[i]); }
+async function loadVapidKey() {
+  const w = (S.config.workerUrl || '').replace(/\/+$/, '');
+  const r = await fetchT(`${w}/push/vapid`, 4000);
+  if (!r.ok) return false;
+  try { const k = JSON.parse(r.text).publicKey; if (k) { S.config.vapidPublicKey = k; return true; } } catch {}
+  return false;
+}
 async function enablePush() {
   const set = t => { S.push.status = t; const el = $('pushStatus'); if (el) el.textContent = t; };
   try {
@@ -708,7 +718,11 @@ async function enablePush() {
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return set('This browser has no web push. On iPhone, open the app from the Home Screen (iOS 16.4+).');
     const perm = await Notification.requestPermission(); if (perm !== 'granted') return set('Notifications were not allowed. Change it in iPhone Settings → Notifications → Matchup Lab.');
     const reg = await navigator.serviceWorker.ready;
-    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(S.config.vapidPublicKey) });
+    const key = b64uToBytes(S.config.vapidPublicKey);
+    let sub = await reg.pushManager.getSubscription();
+    // A subscription made under an older push key can't receive from this Worker: drop it and subscribe again.
+    if (sub && !sameBytes(sub.options && sub.options.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
+    sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     const w = (S.config.workerUrl || '').replace(/\/+$/, '');
     const res = await fetch(`${w}/push/subscribe`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscription: sub.toJSON(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, at: new Date().toISOString() }) });
     set(res.ok ? 'Alerts are on for this iPhone.' : `Subscribed, but the server answered ${res.status}. Try again later.`);
@@ -772,6 +786,8 @@ async function boot() {
   registerSW();
   const c = await fetchT('./config.json', 4000);
   if (c.ok) { try { Object.assign(S.config, JSON.parse(c.text)); } catch {} }
+  // The push public key lives on the Worker (a secret there), not in config.json: ask it once.
+  if (!S.config.vapidPublicKey) loadVapidKey().then(ok => { if (ok) render(); });
   await refreshAll(true);
   if (!FIXTURE) { loadInjuries().then(ok => { if (ok) render(); }); }
 }
