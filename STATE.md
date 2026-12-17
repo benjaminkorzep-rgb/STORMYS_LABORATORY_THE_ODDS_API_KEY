@@ -82,7 +82,9 @@
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 reproduce | DONE — declared **MISSING** | `ls -la engine/; cat engine/params.prior.json; timeout 120 node engine/backtest.mjs` | ls 0 / cat 1 / backtest 1 | this commit (tree 9b0180b) | audit/job2/u1-reproduce.txt sha12 a61e1f1257a9: engine/ holds backfill.mjs, backtest.mjs, metrics.js only; `cat: engine/params.prior.json: No such file or directory`; backtest stderr `[backtest] Error: ENOENT: no such file or directory, open '…/engine/params.prior.json'`, exit 1 |
 | J2-U2 schema from consumers | DONE | `grep -rn "params.prior\|params\.frozen" engine core worker scripts`; `grep -noE "\bP0?\.<field>\b" engine/backtest.mjs` per field | 0 | this commit | sole consumer engine/backtest.mjs:69 `loadPriorParams()` → `JSON.parse(...).params`; core/ and worker/ read it nowhere. 18 fields (table PARAMS SCHEMA below). Denominator note: 18 listed modules; calibration reported on its own line, never in threshold arithmetic. |
-| J2-U3 … U7 | TODO | | | | |
+| J2-U3 source | DONE — SOURCE FOUND | `git ls-files data-cache/espn` + per-file sha256 manifest hash + count of completed seasonType 2 events | 0 | this commit | path data-cache/espn/YYYY/MM/DD.json (ESPN site/v2 scoreboard+summary, written by engine/backfill.mjs), 1,858 day files, dataset_sha256 f4b9de21753fc0c8d28eb709d60b8f92a4dc932efb9b38157a2fedd5681e920d (sha256 over sorted `path:sha256` lines), date range 2019-10-22 → 2026-12-15; final regular-season games: 2019-20 1061, 2020-21 1081, 2021-22 1231, 2022-23 1231, 2023-24 1232 (tune, n=5,836), 2024-25 1234 (freeze), 2025-26 1235 (score), 2026-27 383 (live); data-cache/espn/progress.json: 7 seasons complete |
+| J2-U4 generate params.prior.json | **BLOCKED** (file not produced; fitted:false) | field-by-field source audit against the U2 schema | — | this commit | 16 of 18 fields have a legal source: in repo code — priorSd 4.0, kalmanTau 0.8, obsSd 13.5, poss 99 (core/engine/ratings.js:33 kalmanTeam defaults), eloK 20, eloHome 62 (core/engine/ratings.js:62), lambda 0.10 (core/engine/market.js:4 LAMBDA_PRIOR), ptsHalfLife 31 (core/engine/ratings.js:5 HALF_LIFE.pts), flaggedHcaWeight 0.5 (engine/backfill.mjs:28, protocol comment); derivable deterministically from the tune seasons of the U3 dataset — hca, marginSd, totalSd, leaguePtsPrior, homeRatePrior, b2b, carryover. **No source for `ptsPadGames` (engine/backtest.mjs:88) or `homeRatePseudo` (:131)**: no value anywhere in repo code and no deterministic data estimator (they are shrinkage hyperparameters). Validation 'every U2 field present' would fail → per directive no file is written. Settles it: a repo-cited or sourced value for those two fields, or an approved deterministic tuning rule for them added to DIRECTIVE.md. |
+| J2-U5 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
@@ -121,7 +123,7 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 | D3 | confidence 7.5/100 on unanalysed games | Dec 16 external audit | OPEN (J2.5b) |
 | D4 | flat 70% injury factor | to grep in J2.5c | OPEN |
 | D5 | Odds API 401 | to diagnose with one request in J2.5c | OPEN |
-| D6 | engine/params.prior.json missing → backtest crash | J2-U1 proof (MISSING, exit 1) | OPEN (J2-U3/U4) |
+| D6 | engine/params.prior.json missing → backtest crash | J2-U1 proof (MISSING, exit 1) | BLOCKED (J2-U4: 2 unsourced fields) |
 | D7 | engine/nightly.mjs, engine/weekly-trends.mjs absent | same ls | OPEN (J2-U5: confirm real nightly entry point) |
 | D8 | OREB/DREB filled 0 not null (core/normalize.js:106) | prior session | OPEN |
 | D9 | 0 of 18 v2 modules in live chain | census above | OPEN (J3) |
@@ -135,4 +137,4 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2-U3 source or declare none: search repo (data/, engine/, snapshots, committed history) for a dataset large enough to fit priors.
+J2-U5 fail-closed nightly: patch .github/workflows/nightly.yml (the real entry point; engine/nightly.mjs never existed) so missing/invalid/unfitted params or non-zero backtest exit → exit != 0, BLOCKED status object (engine/backtest-status.json), no snapshot published.
