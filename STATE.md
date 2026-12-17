@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **299 / 299 pass, 0 fail, exit 0, 13.64 s** (2026-12-17 05:28:18 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 218d5ef90b3a) |
+| test count | **302 / 302 pass, 0 fail, exit 0, 13.04 s** (2026-12-17 05:29:02 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 18239483fa84) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -71,7 +71,8 @@
 | J1-G3 team affiliation | DONE | `node --test tests/gates.test.mjs` (13/13; each G3 rule sabotaged → its test red; fixture a BLOCKED by G3) + full suite | 0 | this commit | suite 292/292/0, 14.93 s, out sha12 c31ad5e42480; gate report sha12 e9ae2df295fb: real payload G3 PASS (78 players, 3 games) vs audit/rosters.2026-12-16.json (sha12 of source daily.json 5e3b258a4bb1); roster truth passed to gate in worker refresh (RAW daily.json) and build-snapshot.mjs |
 | J1-G4 cardinality | DONE | `node --test tests/gates.test.mjs` (16/16; each G4 rule sabotaged → its test red) + full suite | 0 | this commit | suite 295/295/0, 15.96 s, out sha12 564a21872c89; gate report sha12 e4fac02d5c14: real payload G4 PASS |
 | J1-G5 minutes coherence | DONE | `node --test tests/gates.test.mjs` (20/20; each G5 rule sabotaged → its test red) + full suite | 0 | this commit | suite 299/299/0, 13.64 s, out sha12 218d5ef90b3a; gate report sha12 6f28f7231331: real payload G5 **FAIL** — team sums IND 242.9, POR 237.7, DAL 238.7, DEN 237.1, ATL 238.2 (PHI 239.4 ok); per-team sums emitted as per_gate.G5.team_sums |
-| J1-G6 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
+| J1-G6 market completeness | DONE | `node --test tests/gates.test.mjs` (23/23; each G6 rule sabotaged → its test red; fixture c BLOCKED by G6) + full suite | 0 | this commit | suite 302/302/0, 13.04 s, out sha12 18239483fa84; gate report sha12 f2d680814589: real payload G6 PASS; marketStatus() sets {code:'MARKET_UNAVAILABLE', missing[]} on every game in buildSnapshot + lightRefresh |
+| J1-G7 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -103,4 +104,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J1-G6 market completeness (spread, total, no-vig per game OR explicit MARKET_UNAVAILABLE).
+J1-G7 engine coverage (analysis object per game; placeholder WHY text = FAIL).

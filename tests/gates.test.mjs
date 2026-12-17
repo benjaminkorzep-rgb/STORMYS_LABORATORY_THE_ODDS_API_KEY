@@ -137,3 +137,19 @@ test('G5 fails a player outside 0..48', () => {
   const ex = runGates(s, { now: NOW }).per_gate.G5.examples;
   assert.ok(ex.some(e => e.rule === 'range'), JSON.stringify(ex));
 });
+
+test('G6 passes the real payload (spread, total, no-vig on every game)', () => {
+  assert.equal(runGates(load(), { now: NOW }).per_gate.G6.status, 'PASS');
+});
+test('G6 blocks fixture (c): a game showing –/–/– without an exclusion code', () => {
+  const s = load(); s.games[1].odds = { ...s.games[1].odds, spreadHome: null, total: null, noVigHome: null };
+  const r = runGates(s, { now: NOW });
+  assert.deepEqual(r.per_gate.G6.examples[0], { rule: 'unexplainedGap', game: s.games[1].id, missing: ['spreadHome', 'total', 'noVigHome'] });
+  assert.equal(r.publish_blocked, true);
+});
+test('G6 accepts the same gap when the game carries MARKET_UNAVAILABLE', async () => {
+  const { marketStatus } = await import('../core/snapshot.js');
+  const s = load(); const g = s.games[1]; g.odds = { ...g.odds, noVigHome: null }; g.marketStatus = marketStatus(g);
+  assert.deepEqual(g.marketStatus, { code: 'MARKET_UNAVAILABLE', missing: ['noVigHome'] });
+  assert.equal(runGates(s, { now: NOW }).per_gate.G6.status, 'PASS');
+});

@@ -9,6 +9,12 @@ import { gameParagraphs, slateParagraphs, reasoningEntry } from './narrative.js'
 import { applyV2 } from './engine/v2/slate.js';
 
 export const SCHEMA_VERSION = 2;
+// Market completeness: a game without a spread, a total and a no-vig price is explicitly excluded, never shown as "–".
+export function marketStatus(g) {
+  const o = g.odds || {}; const missing = ['spreadHome', 'total', 'noVigHome'].filter(k => !Number.isFinite(o[k]));
+  return missing.length ? { code: 'MARKET_UNAVAILABLE', missing } : { code: 'OK' };
+}
+
 
 // ── Job 1 data-integrity gate (G1–G10). Runs on every built snapshot before publish; any FAIL blocks the publish and
 // the caller keeps the prior good snapshot live. Gates not yet built report NOT_BUILT (they never pass silently).
@@ -92,6 +98,17 @@ const GATES = {
       });
     }
     return { ...gateResult(v), team_sums };
+  },
+  // G6 market completeness: spread, total and no-vig present, OR the game is explicitly excluded with reason code
+  // MARKET_UNAVAILABLE (set by marketStatus()). An unexplained gap is a FAIL.
+  G6(snap) {
+    const v = [];
+    for (const g of snap.games || []) {
+      const m = marketStatus(g);
+      if (m.code === 'OK') continue;
+      if (g.marketStatus?.code !== 'MARKET_UNAVAILABLE') v.push({ rule: 'unexplainedGap', game: g.id, missing: m.missing });
+    }
+    return gateResult(v);
   },
 };
 export function runGates(snap, ctx = {}) {
@@ -189,6 +206,7 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
     g.injuries = (g.injuries || []).map(x => ({ ...x, status: injIdx.get(x.id)?.status || x.status }));
     if (g.odds) g.odds.history = lineHistory(p, g, at);
     g.dataAgeSec = g.summaryAt ? Math.round((now - new Date(g.summaryAt)) / 1000) : null;
+    g.marketStatus = marketStatus(g);
     return g;
   });
   // Engine (§1 game-day loop)
@@ -253,6 +271,7 @@ export async function lightRefresh({ fetchImpl, base, prev, now = new Date(), wr
     g.injuries = (b.injuries || []).map(x => ({ ...x, status: injIdx.get(x.id)?.status || x.status }));
     if (g.odds) g.odds.history = lineHistory(p, g, at);
     g.dataAgeSec = b.summaryAt ? Math.round((now - new Date(b.summaryAt)) / 1000) : null;
+    g.marketStatus = marketStatus(g);
     return g;
   });
   const snap = { ...(base || {}), schemaVersion: SCHEMA_VERSION, generatedAt: at, slateDate: slate.date, games,
