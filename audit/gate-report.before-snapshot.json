@@ -24,8 +24,8 @@
    "examples": []
   },
   "G4": {
-   "status": "NOT_BUILT",
-   "violation_count": null,
+   "status": "PASS",
+   "violation_count": 0,
    "examples": []
   },
   "G5": {

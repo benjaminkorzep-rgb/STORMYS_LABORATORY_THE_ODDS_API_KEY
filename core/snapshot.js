@@ -57,6 +57,23 @@ const GATES = {
     }
     return gateResult(v);
   },
+  // G4 cardinality: exactly 5 starters per team, no duplicate player in a game, no player on both teams.
+  G4(snap) {
+    const v = [];
+    for (const g of snap.games || []) {
+      const pl = g.analysis?.players || []; const seen = new Map();
+      for (const abbr of [g.home?.abbr, g.away?.abbr]) {
+        const n = pl.filter(p => p.team === abbr && p.starter).length;
+        if (n !== 5) v.push({ rule: 'starterCount', game: g.id, team: abbr, starters: n });
+      }
+      for (const p of pl) {
+        const id = String(p.id);
+        if (seen.has(id)) v.push({ rule: seen.get(id) === p.team ? 'duplicatePlayer' : 'bothTeams', game: g.id, id, name: p.name, teams: [seen.get(id), p.team] });
+        else seen.set(id, p.team);
+      }
+    }
+    return gateResult(v);
+  },
 };
 export function runGates(snap, ctx = {}) {
   const now = ctx.now || new Date();

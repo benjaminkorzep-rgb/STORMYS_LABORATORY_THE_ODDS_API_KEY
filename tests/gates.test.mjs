@@ -91,3 +91,22 @@ test('G3 fails a player whose team is not in the game', () => {
   const s = load(); s.games[0].analysis.players[0].team = 'BOS';
   assert.ok(runGates(s, { now: NOW, daily: rosters() }).per_gate.G3.examples.some(e => e.rule === 'teamNotInGame'));
 });
+
+test('G4 passes on the real payload (5 starters per team, no duplicates)', () => {
+  assert.equal(runGates(load(), { now: NOW }).per_gate.G4.status, 'PASS');
+});
+test('G4 fails a team with 4 or 6 starters', () => {
+  const s = load(); const g = s.games[0];
+  g.analysis.players.find(p => p.team === g.home.abbr && p.starter).starter = false;
+  const r = runGates(s, { now: NOW });
+  assert.deepEqual(r.per_gate.G4.examples[0], { rule: 'starterCount', game: g.id, team: g.home.abbr, starters: 4 });
+  g.analysis.players.filter(p => p.team === g.away.abbr && !p.starter).slice(0, 1).forEach(p => { p.starter = true; });
+  assert.ok(runGates(s, { now: NOW }).per_gate.G4.examples.some(e => e.team === g.away.abbr && e.starters === 6));
+});
+test('G4 fails a duplicate player and a player on both teams', () => {
+  const s = load(); const g = s.games[0]; const p = g.analysis.players.find(x => !x.starter);
+  g.analysis.players.push({ ...p });
+  assert.ok(runGates(s, { now: NOW }).per_gate.G4.examples.some(e => e.rule === 'duplicatePlayer'));
+  g.analysis.players.pop(); g.analysis.players.push({ ...p, team: p.team === g.home.abbr ? g.away.abbr : g.home.abbr, starter: false });
+  assert.ok(runGates(s, { now: NOW }).per_gate.G4.examples.some(e => e.rule === 'bothTeams'));
+});
