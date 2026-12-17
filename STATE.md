@@ -81,13 +81,37 @@
 | J1 gate report (job close) | DONE | gate on real production payload (audit/before-snapshot.json) | — | this commit | audit/gate-report.before-snapshot.json sha12 3dac6d9acb44: G1 PASS, G2 FAIL (payload predates espnSlateCount), G3 PASS, G4 PASS, G5 FAIL (team sums 237.1–242.9), G6 PASS, G7 PASS, G8 FAIL (0 of 18), G9 FAIL (no params / backtest), G10 PASS; totals 6/4/0/10; publish_blocked true → once deployed, the last good snapshot stays live with its true age |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 reproduce | DONE — declared **MISSING** | `ls -la engine/; cat engine/params.prior.json; timeout 120 node engine/backtest.mjs` | ls 0 / cat 1 / backtest 1 | this commit (tree 9b0180b) | audit/job2/u1-reproduce.txt sha12 a61e1f1257a9: engine/ holds backfill.mjs, backtest.mjs, metrics.js only; `cat: engine/params.prior.json: No such file or directory`; backtest stderr `[backtest] Error: ENOENT: no such file or directory, open '…/engine/params.prior.json'`, exit 1 |
-| J2-U2 … U7 | TODO | | | | |
+| J2-U2 schema from consumers | DONE | `grep -rn "params.prior\|params\.frozen" engine core worker scripts`; `grep -noE "\bP0?\.<field>\b" engine/backtest.mjs` per field | 0 | this commit | sole consumer engine/backtest.mjs:69 `loadPriorParams()` → `JSON.parse(...).params`; core/ and worker/ read it nowhere. 18 fields (table PARAMS SCHEMA below). Denominator note: 18 listed modules; calibration reported on its own line, never in threshold arithmetic. |
+| J2-U3 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
 | J3 wiring (18, strict order) | LOCKED until J1, J2, J2.5 DONE | | | | |
 | J4 | LOCKED | | | | |
 | J5 propintel | LOCKED until J1–J3 closed | | | | |
+
+## PARAMS SCHEMA (J2-U2; consumers only — no consumer, no field)
+File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the consuming expression uses it.
+| field | file:line | expected type/unit | where used |
+|---|---|---|---|
+| `params.priorSd` | engine/backtest.mjs:82 | number, pts/100 poss (Kalman prior SD for team rating) | kalmanTeam prior |
+| `params.kalmanTau` | engine/backtest.mjs:82 | number, rating drift per game | kalmanTeam tau |
+| `params.obsSd` | engine/backtest.mjs:82 | number, pts (per-game observation SD) | kalmanTeam obsSd |
+| `params.poss` | engine/backtest.mjs:82 | number, possessions per game | kalmanTeam poss |
+| `params.ptsHalfLife` | engine/backtest.mjs:88 | number, games (EWMA half-life) | paddedEwma |
+| `params.ptsPadGames` | engine/backtest.mjs:88 | number, games (padding toward league mean) | paddedEwma |
+| `params.carryover` | engine/backtest.mjs:104 | number, fraction of last season's net rating | season carry |
+| `params.flaggedHcaWeight` | engine/backtest.mjs:114,273 | number, multiplier on HCA for flagged games | hcaScale; protocol record |
+| `params.hca` | engine/backtest.mjs:115,206 | number, pts home-court advantage | marginModel; fitTuned start |
+| `params.b2b` | engine/backtest.mjs:117 | number, pts per back-to-back | marginModel |
+| `params.marginSd` | engine/backtest.mjs:118,203,207 | number > 0, pts (margin residual SD) | sdModel; fitTuned |
+| `params.leaguePtsPrior` | engine/backtest.mjs:119 | number, pts per team-game | league mean fallback |
+| `params.eloHome` | engine/backtest.mjs:122,141 | number, Elo points home bonus | pElo; Elo update |
+| `params.homeRatePrior` | engine/backtest.mjs:131 | probability in [0,1] | home win-rate shrink |
+| `params.homeRatePseudo` | engine/backtest.mjs:131 | number > 0, pseudo-games | home win-rate shrink |
+| `params.eloK` | engine/backtest.mjs:143 | number > 0, Elo K | Elo update |
+| `params.lambda` | engine/backtest.mjs:205,310,316 | number in [0,1], model-vs-market blend | fitTuned fallback; scoring |
+| `params.totalSd` | engine/backtest.mjs:208,271 | number > 0, pts (total residual SD) | TOTAL_SD; fitTuned fallback |
 
 ## DEFECT LEDGER
 | id | defect | evidence | status |
@@ -111,4 +135,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2-U2 schema from consumers only: every read of params.prior.json across engine/ core/ worker/ → field table.
+J2-U3 source or declare none: search repo (data/, engine/, snapshots, committed history) for a dataset large enough to fit priors.
