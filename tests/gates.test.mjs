@@ -196,3 +196,13 @@ test('G8 census drops a module whose block is an unavailable stub, constant, or 
   const u = builtV2(); for (const g of u.games) delete g.analysis.v2.label;
   assert.equal(moduleCensus(u).count, 0);
 });
+
+test('G9 fails with no reference proof, missing params, or a non-zero backtest smoke exit', () => {
+  assert.equal(runGates(load(), { now: NOW }).per_gate.G9.violation_count, 2);
+  const r = runGates(load(), { now: NOW, reference: { paramsParsed: false, paramsError: 'ENOENT', backtestSmokeExit: 1 } }).per_gate.G9;
+  assert.deepEqual(r.examples, [{ rule: 'params', file: 'engine/params.prior.json', paramsParsed: false, error: 'ENOENT' }, { rule: 'backtestSmoke', exit: 1 }]);
+});
+test('G9 passes only with parsed params and backtest smoke exit 0', () => {
+  assert.equal(runGates(load(), { now: NOW, reference: { paramsParsed: true, backtestSmokeExit: 0 } }).per_gate.G9.status, 'PASS');
+  assert.equal(runGates(load(), { now: NOW, reference: { paramsParsed: true, backtestSmokeExit: 1 } }).per_gate.G9.status, 'FAIL');
+});

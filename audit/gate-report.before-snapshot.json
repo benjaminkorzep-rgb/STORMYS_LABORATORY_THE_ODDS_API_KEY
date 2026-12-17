@@ -138,9 +138,20 @@
    }
   },
   "G9": {
-   "status": "NOT_BUILT",
-   "violation_count": null,
-   "examples": []
+   "status": "FAIL",
+   "violation_count": 2,
+   "examples": [
+    {
+     "rule": "params",
+     "file": "engine/params.prior.json",
+     "paramsParsed": null,
+     "error": null
+    },
+    {
+     "rule": "backtestSmoke",
+     "exit": null
+    }
+   ]
   },
   "G10": {
    "status": "NOT_BUILT",

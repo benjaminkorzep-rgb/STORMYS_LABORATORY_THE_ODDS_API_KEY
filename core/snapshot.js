@@ -153,6 +153,15 @@ const GATES = {
     const c = moduleCensus(snap); const claims = (snap.games || []).some(g => g.analysis);
     return { ...gateResult(claims && c.count < 10 ? [{ rule: 'tooFewModules', count: c.count, of: c.of, min: 10 }] : []), census: c };
   },
+  // G9 reference validity: the caller proves engine/params.prior.json exists and parses, and the backtest smoke run
+  // exited 0 (ctx.reference = { paramsParsed, backtestSmokeExit }). Missing proof = FAIL. Until Job 2 passes this gate
+  // fails by design and analysis-bearing publishes stay blocked.
+  G9(snap, { reference }) {
+    const v = [];
+    if (reference?.paramsParsed !== true) v.push({ rule: 'params', file: 'engine/params.prior.json', paramsParsed: reference?.paramsParsed ?? null, error: reference?.paramsError ?? null });
+    if (reference?.backtestSmokeExit !== 0) v.push({ rule: 'backtestSmoke', exit: reference?.backtestSmokeExit ?? null });
+    return gateResult(v);
+  },
 };
 const PLACEHOLDER_WHY = /No engine analysis for this game[^"]*|showing the live market only/gi;
 export function runGates(snap, ctx = {}) {

@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **308 / 308 pass, 0 fail, exit 0, 17.36 s** (2026-12-17 05:31:25 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 7e26e1be71ba) |
+| test count | **310 / 310 pass, 0 fail, exit 0, 16.00 s** (2026-12-17 05:32:23 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 4d93f528079e) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -74,7 +74,8 @@
 | J1-G6 market completeness | DONE | `node --test tests/gates.test.mjs` (23/23; each G6 rule sabotaged → its test red; fixture c BLOCKED by G6) + full suite | 0 | this commit | suite 302/302/0, 13.04 s, out sha12 18239483fa84; gate report sha12 f2d680814589: real payload G6 PASS; marketStatus() sets {code:'MARKET_UNAVAILABLE', missing[]} on every game in buildSnapshot + lightRefresh |
 | J1-G7 engine coverage | DONE | `node --test tests/gates.test.mjs` (26/26; each G7 rule sabotaged → its test red; fixture d BLOCKED by G7) + full suite | 0 | this commit | suite 305/305/0, 14.45 s, out sha12 90d6a332a9a1; gate report sha12 ed80cc4d17f6: real payload G7 PASS. Decision: the 'WHY without driver decomposition' rule is added to G7 when the disagreement ledger exists (Job 4); until then no game claims drivers |
 | J1-G8 module wiring | DONE | `node --test tests/gates.test.mjs` (29/29; each rule sabotaged → red) + full suite | 0 | this commit | suite 308/308/0, 17.36 s, out sha12 7e26e1be71ba; gate report sha12 4e69216488e0: real payload G8 **FAIL** (census 0 of 18, analysis claimed). moduleCensus() written to method.modulesLive in finalize() (both build paths). Local v2 build of tests/fixtures/live = 16 of 18 at W-2 tier (minutes-v2 constant stub; calibration reporting-only) — wired-local, counts 0 by the Job 3 rule until W-1/W-3/W-4 |
-| J1-G9 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
+| J1-G9 reference validity | DONE | `node --test tests/gates.test.mjs` (31/31; each rule sabotaged → red) + full suite | 0 | this commit | suite 310/310/0, 16.00 s, out sha12 4d93f528079e; gate report sha12 a43a2fd241b1: real payload G9 **FAIL** (no params proof, no backtest exit) — by design until Job 2. build-snapshot.mjs proves params by JSON.parse(engine/params.prior.json) and reads engine/backtest-status.json {exit} (written by the Job 2 nightly); Worker supplies no proof → FAIL |
+| J1-G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -106,4 +107,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J1-G9 reference validity (engine/params.prior.json exists + parses; backtest smoke exit 0).
+J1-G10 reconciliation (ESPN roster vs internal roster vs market slate; counts from one runner output).

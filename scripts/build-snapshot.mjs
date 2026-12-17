@@ -25,7 +25,10 @@ const snap = await buildSnapshot({ writer: 'actions', prev, daily, trends: trend
 snap.source.buildMs = Date.now() - t0;
 await mkdir('site/data/history', { recursive: true });
 // Job 1 integrity gate: a FAIL blocks the publish (latest.json untouched, prior good snapshot stays live) and exits 2.
-const gate = runGates(snap, { now: new Date(), daily });
+let reference = { paramsParsed: false, paramsError: null, backtestSmokeExit: null };
+try { JSON.parse(await readFile('engine/params.prior.json', 'utf8')); reference.paramsParsed = true; } catch (e) { reference.paramsError = String(e.code || e.message); }
+reference.backtestSmokeExit = (await readLocal('engine/backtest-status.json'))?.exit ?? null; // written by the nightly backtest (Job 2)
+const gate = runGates(snap, { now: new Date(), daily, reference });
 await writeFile('site/data/gate-report.json', JSON.stringify(gate, null, 1));
 if (gate.publish_blocked) { console.log(JSON.stringify({ publish_blocked: true, failed: Object.entries(gate.per_gate).filter(([, r]) => r.status === 'FAIL').map(([k]) => k) })); process.exit(2); }
 await writeFile('site/data/latest.json', JSON.stringify(snap));
