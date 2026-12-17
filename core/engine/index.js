@@ -141,7 +141,7 @@ export function analyzeGame(input) {
       const foul = foulTroubleRisk(p.base.pf36, minMean);
       const proj = projectPlayer(p.rates, minMean, { paceFactor: pace / league.pace, usageBoost: Math.min(0.6, usageBoost) });
       const pc = confidence({ param: zParam(p.impactSd, 2.5), inj: p.p * (1 - p.p) * 4, disagree: 0, data: zData(input.context || {}), calib: zCalib(null), role: zRole({ minutesCv: p.base.cv, returning: !!p.retCap }) });
-      playersOut.push({ id: p.id, name: p.name, team: p.team, pos: p.pos, starter: !!p.starter, status: p.status, pPlay: round(p.p, 3),
+      playersOut.push({ id: p.id, name: p.name, team: p.team, athleteId: p.athleteId ?? null, teamId: p.teamId ?? null, gameId: p.gameId ?? null, source: p.source ?? null, fetchedAt: p.fetchedAt ?? null, pos: p.pos, starter: !!p.starter, status: p.status, pPlay: round(p.p, 3),
         min: { mean: round(minMean), p10: round(Math.max(0, minMean - 1.2816 * minSd)), p90: round(Math.min(48, minMean + 1.2816 * minSd)), base: round(p.base.mean), blowoutAdj: round(-lossFrac), foulRisk: round(foul, 3), returnCap: p.retCap },
         proj: { pts: band(proj.pts, 'pts', minSd, minMean), reb: band(proj.reb, 'reb', minSd, minMean), ast: band(proj.ast, 'ast', minSd, minMean), fg3m: band(proj.fg3m, 'fg3m', minSd, minMean), pra: band(proj.pra, 'pra', minSd, minMean) },
         rates: { usg36: round(p.rates.usg36), ts: round(p.rates.ts, 3), fg3pct: p.rates.fg3pctRaw != null ? round(p.rates.fg3pctRaw, 3) : null, fg3pctShrunk: round(p.rates.fg3pct, 3), ast36: round(p.rates.ast36), reb36: round(p.rates.reb36), impact: round(p.impact) },

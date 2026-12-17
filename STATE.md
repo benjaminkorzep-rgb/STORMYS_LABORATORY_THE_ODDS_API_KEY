@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **313 / 313 pass, 0 fail, exit 0, 18.23 s** (2026-12-17 05:33:38 EST, 63e77b8) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] e597c47118ba) |
+| test count | **314 / 314 pass, 0 fail, exit 0, 16.10 s** (2026-12-17 05:35:59 EST) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] 8b81008dfa04) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -76,7 +76,8 @@
 | J1-G8 module wiring | DONE | `node --test tests/gates.test.mjs` (29/29; each rule sabotaged → red) + full suite | 0 | this commit | suite 308/308/0, 17.36 s, out sha12 7e26e1be71ba; gate report sha12 4e69216488e0: real payload G8 **FAIL** (census 0 of 18, analysis claimed). moduleCensus() written to method.modulesLive in finalize() (both build paths). Local v2 build of tests/fixtures/live = 16 of 18 at W-2 tier (minutes-v2 constant stub; calibration reporting-only) — wired-local, counts 0 by the Job 3 rule until W-1/W-3/W-4 |
 | J1-G9 reference validity | DONE | `node --test tests/gates.test.mjs` (31/31; each rule sabotaged → red) + full suite | 0 | this commit | suite 310/310/0, 16.00 s, out sha12 4d93f528079e; gate report sha12 a43a2fd241b1: real payload G9 **FAIL** (no params proof, no backtest exit) — by design until Job 2. build-snapshot.mjs proves params by JSON.parse(engine/params.prior.json) and reads engine/backtest-status.json {exit} (written by the Job 2 nightly); Worker supplies no proof → FAIL |
 | J1-G10 reconciliation | DONE | `node --test tests/gates.test.mjs` (34/34; each rule sabotaged → red) + full suite | 0 | 63e77b8 | suite 313/313/0, 18.23 s, out sha12 e597c47118ba; gate report sha12 3dac6d9acb44: real payload G10 PASS; report totals {pass 6, fail 4, not_built 0, total 10} from one runGates() call, throws if they do not reconcile; NOT_BUILT also blocks publish. (Ledger row added in the next commit: the row-writer missed this placeholder.) |
-| J1-join proof (i) | TODO | | | | |
+| J1-join proof (i) | DONE | `node --test tests/gates.test.mjs` (35/35; join test red when the old id-or-name join is restored) + full suite | 0 | this commit | suite 314/314/0, 16.10 s, out sha12 8b81008dfa04. Player-list build sites in the live chain: (1) starter assignment scripts/build-daily.mjs:28 `starters.add(id)` from ESPN depth chart rank 1 per position for team t.id, and :41 `starter: starters.has(String(a.id))` over that team's ESPN roster → join (team, athleteId); (2) core/normalize.js engineInput players — injury join was `injIdx.get(id) \|\| injIdx.get('n:'+name) \|\| find(i.id===id \|\| i.name===name)` (name join, no team) → now :142 league feed only when its team crosswalks by ESPN team id/abbr, per-game list only on (team abbr, id); name keys removed from injuriesIndex :87; (3) per-game injuries core/normalize.js:66 carry team abbr; (4) core/snapshot.js:287,353, league status override only via leagueStatus() crosswalk (was id-only); (5) core/engine/index.js:27 team from the side the player was built on. Every engine player record now carries {athleteId, teamId, teamAbbr, gameId, source, fetchedAt} (normalize.js engineInput; copied to published analysis.players at core/engine/index.js:144). core/adapters/extra.js:369 (lineup starters) is not imported by the live chain. No roster hand-edited. |
+| J1-fixtures (ii) | TODO | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -108,4 +109,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J1-join proof (i): every player-list build site file:line; joins only on (teamId, athleteId).
+J1-fixtures (ii): fixture-results.json — gate run separately on fixtures a–d, each BLOCKED by its expected gate.

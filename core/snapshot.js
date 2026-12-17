@@ -37,6 +37,13 @@ export function moduleCensus(snap) {
   return { count: live.length, of: V2_MODULES.length, modules: live, tier: 'payload (W-2)', calibration: isStub(cal) ? 'absent' : 'present (reporting-only, not counted)' };
 }
 
+// League-feed status override for a per-game injury row: only when the feed record's team crosswalks to the row's team.
+const leagueStatus = (injIdx, x, g) => {
+  const r = injIdx.get(x.id); if (!r) return null;
+  const side = x.team === g.home?.abbr ? g.home : x.team === g.away?.abbr ? g.away : null;
+  return side && ((r.teamId && r.teamId === String(side.id)) || (r.teamAbbr && r.teamAbbr === side.abbr)) ? r.status : null;
+};
+
 // Market completeness: a game without a spread, a total and a no-vig price is explicitly excluded, never shown as "–".
 export function marketStatus(g) {
   const o = g.odds || {}; const missing = ['spreadHome', 'total', 'noVigHome'].filter(k => !Number.isFinite(o[k]));
@@ -277,7 +284,7 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
       if (p.home?.last5) g.home.last5 = p.home.last5; if (p.away?.last5) g.away.last5 = p.away.last5;
     }
     // league-injury feed overrides per-game injury rows for status (fresher)
-    g.injuries = (g.injuries || []).map(x => ({ ...x, status: injIdx.get(x.id)?.status || x.status }));
+    g.injuries = (g.injuries || []).map(x => ({ ...x, status: leagueStatus(injIdx, x, g) || x.status }));
     if (g.odds) g.odds.history = lineHistory(p, g, at);
     g.dataAgeSec = g.summaryAt ? Math.round((now - new Date(g.summaryAt)) / 1000) : null;
     g.marketStatus = marketStatus(g);
@@ -343,7 +350,7 @@ export async function lightRefresh({ fetchImpl, base, prev, now = new Date(), wr
     const live = gameFromEvent(ev); const b = baseGames.get(live.id) || {}; const p = prevGames.get(live.id) || b;
     const g = { ...b, ...live, venue: b.venue || live.venue, home: { ...b.home, ...live.home }, away: { ...b.away, ...live.away } };
     if (live.odds) g.odds = { ...b.odds, ...live.odds, books: b.odds?.books || live.odds.books };
-    g.injuries = (b.injuries || []).map(x => ({ ...x, status: injIdx.get(x.id)?.status || x.status }));
+    g.injuries = (b.injuries || []).map(x => ({ ...x, status: leagueStatus(injIdx, x, g) || x.status }));
     if (g.odds) g.odds.history = lineHistory(p, g, at);
     g.dataAgeSec = b.summaryAt ? Math.round((now - new Date(b.summaryAt)) / 1000) : null;
     g.marketStatus = marketStatus(g);

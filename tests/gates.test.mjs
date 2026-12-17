@@ -223,3 +223,17 @@ test('gate report totals reconcile (pass + fail + not_built = 10) and every gate
   assert.equal(r.totals.pass + r.totals.fail + r.totals.not_built, 10);
   assert.equal(r.totals.not_built, 0);
 });
+
+// Job 1 (i) join rule: merges join only on (team, athleteId); never by name; league feed only via team-id crosswalk.
+import { engineInput, injuriesIndex } from '../core/normalize.js';
+test('join: a same-named player on another team, or a league record for another team, never sets status', () => {
+  const daily = { generatedAt: '2026-12-16T18:50:14.677Z', teams: { IND: { players: [{ id: '1', name: 'Same Name', starter: true }] }, POR: { players: [] } } };
+  const g = { id: 'G1', date: '2026-12-18T00:00Z', home: { id: '11', abbr: 'IND' }, away: { id: '22', abbr: 'POR' },
+    injuries: [{ team: 'POR', name: 'Same Name', id: '9', status: 'Out' }, { team: 'POR', name: 'Same Name', id: '1', status: 'Out' }] };
+  const idx = injuriesIndex({ injuries: [{ id: '22', abbreviation: 'POR', injuries: [{ athlete: { id: '1', displayName: 'Same Name' }, status: 'Out' }, { athlete: { id: '9', displayName: 'Same Name' }, status: 'Out' }] }] });
+  const p = engineInput(g, daily, idx, {}).home.players[0];
+  assert.equal(p.status, 'Active');
+  assert.deepEqual([p.athleteId, p.teamId, p.teamAbbr, p.gameId, p.source, p.fetchedAt], ['1', '11', 'IND', 'G1', 'espn.roster+depth (daily.json)', '2026-12-16T18:50:14.677Z']);
+  const idx2 = injuriesIndex({ injuries: [{ id: '11', abbreviation: 'IND', injuries: [{ athlete: { id: '1' }, status: 'Out' }] }] });
+  assert.equal(engineInput({ ...g, injuries: [] }, daily, idx2, {}).home.players[0].status, 'Out');
+});

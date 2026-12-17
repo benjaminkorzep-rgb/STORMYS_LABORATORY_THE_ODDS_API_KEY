@@ -80,8 +80,11 @@ export function injuriesIndex(leagueInjuries) {
   for (const t of leagueInjuries?.injuries || []) for (const i of t.injuries || []) {
     const id = String(i.athlete?.id || (i.athlete?.links?.[0]?.href || '').match(/id\/(\d+)/)?.[1] || '');
     const name = i.athlete?.displayName;
-    const rec = { status: i.status, detail: [i.details?.type, i.details?.detail].filter(Boolean).join(' – ') || i.shortComment || '', date: i.date, returnDate: i.details?.returnDate || null, team: t.displayName || t.abbreviation };
-    if (id) idx.set(id, rec); if (name) idx.set('n:' + name, rec);
+    // Keyed by athleteId only, carrying the team's ESPN id/abbreviation so consumers can join on (team, athleteId).
+    // No name keys: a name join can attach one player's status to another (Job 1 join rule).
+    const rec = { status: i.status, detail: [i.details?.type, i.details?.detail].filter(Boolean).join(' – ') || i.shortComment || '', date: i.date, returnDate: i.details?.returnDate || null, team: t.displayName || t.abbreviation,
+      teamId: t.id != null ? String(t.id) : null, teamAbbr: t.abbreviation ? String(t.abbreviation).toUpperCase() : null };
+    if (id) idx.set(id, rec);
   }
   return idx;
 }
@@ -133,9 +136,14 @@ export function engineInput(g, daily, injIdx, { league, now } = {}) {
     const t = g[side]; const d = daily?.teams?.[t.abbr] || {};
     const sc = scheduleContext(t.abbr, d.schedule, g.date, g.venue?.team || g.home.abbr);
     const players = (d.players || []).map(p => {
-      const inj = injIdx?.get(String(p.id)) || injIdx?.get('n:' + p.name) || (g.injuries || []).find(i => i.id === String(p.id) || i.name === p.name);
+      // Joins only on (team, athleteId): the league feed counts only when its record's team crosswalks to this team by
+      // ESPN team id or abbreviation; the per-game list counts only on the same team abbr. Never by name.
+      const id = String(p.id); const lg = injIdx?.get(id);
+      const lgOk = lg && ((lg.teamId && lg.teamId === String(t.id)) || (lg.teamAbbr && lg.teamAbbr === t.abbr));
+      const inj = (lgOk ? lg : null) || (g.injuries || []).find(i => i.id === id && i.team === t.abbr);
       const missed = p.log ? countMissed(p.log, d.schedule) : 0;
-      return { id: String(p.id), name: p.name, pos: p.pos, starter: !!p.starter, status: inj?.status || 'Active', injury: inj?.detail || null, gamesMissed: missed, log: p.log || [] };
+      return { id, name: p.name, pos: p.pos, starter: !!p.starter, status: inj?.status || 'Active', injury: inj?.detail || null, gamesMissed: missed, log: p.log || [],
+        athleteId: id, teamId: t.id != null ? String(t.id) : null, teamAbbr: t.abbr, gameId: g.id, source: 'espn.roster+depth (daily.json)', fetchedAt: daily?.generatedAt || null };
     });
     const ss = t.seasonStats || {};
     return { id: t.id, abbr: t.abbr, ...recordWL(t.record), ppg: ss.avgPoints ?? d.ppg ?? null, oppg: ss.avgPointsAgainst ?? d.oppg ?? null, pace: d.pace ?? null, ...sc, players };
