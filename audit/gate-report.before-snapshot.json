@@ -29,9 +29,84 @@
    "examples": []
   },
   "G5": {
-   "status": "NOT_BUILT",
-   "violation_count": null,
-   "examples": []
+   "status": "FAIL",
+   "violation_count": 5,
+   "examples": [
+    {
+     "rule": "teamSum",
+     "game": "401910130",
+     "team": "IND",
+     "sum": 242.9
+    },
+    {
+     "rule": "teamSum",
+     "game": "401910130",
+     "team": "POR",
+     "sum": 237.7
+    },
+    {
+     "rule": "teamSum",
+     "game": "401910131",
+     "team": "DAL",
+     "sum": 238.7
+    },
+    {
+     "rule": "teamSum",
+     "game": "401910132",
+     "team": "DEN",
+     "sum": 237.1
+    },
+    {
+     "rule": "teamSum",
+     "game": "401910132",
+     "team": "ATL",
+     "sum": 238.2
+    }
+   ],
+   "team_sums": [
+    {
+     "game": "401910130",
+     "team": "IND",
+     "sum": 242.9,
+     "max": 28.9,
+     "players": 13
+    },
+    {
+     "game": "401910130",
+     "team": "POR",
+     "sum": 237.7,
+     "max": 31,
+     "players": 13
+    },
+    {
+     "game": "401910131",
+     "team": "PHI",
+     "sum": 239.4,
+     "max": 30.1,
+     "players": 13
+    },
+    {
+     "game": "401910131",
+     "team": "DAL",
+     "sum": 238.7,
+     "max": 33,
+     "players": 13
+    },
+    {
+     "game": "401910132",
+     "team": "DEN",
+     "sum": 237.1,
+     "max": 29,
+     "players": 13
+    },
+    {
+     "game": "401910132",
+     "team": "ATL",
+     "sum": 238.2,
+     "max": 28.3,
+     "players": 13
+    }
+   ]
   },
   "G6": {
    "status": "NOT_BUILT",

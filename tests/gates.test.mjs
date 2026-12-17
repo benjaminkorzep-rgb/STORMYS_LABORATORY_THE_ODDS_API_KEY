@@ -110,3 +110,30 @@ test('G4 fails a duplicate player and a player on both teams', () => {
   g.analysis.players.pop(); g.analysis.players.push({ ...p, team: p.team === g.home.abbr ? g.away.abbr : g.home.abbr, starter: false });
   assert.ok(runGates(s, { now: NOW }).per_gate.G4.examples.some(e => e.rule === 'bothTeams'));
 });
+
+test('G5 fails the real payload: team minute sums off 240 by more than 1.0 (OT-inflated target, minutes.js:90)', () => {
+  const r = runGates(load(), { now: NOW }).per_gate.G5;
+  assert.equal(r.status, 'FAIL');
+  assert.equal(r.team_sums.length, 6);
+  assert.deepEqual(r.examples.filter(e => e.rule === 'teamSum').map(e => [e.team, e.sum]), [['IND', 242.9], ['POR', 237.7], ['DAL', 238.7], ['DEN', 237.1], ['ATL', 238.2]]);
+});
+const balance = s => { for (const g of s.games) for (const abbr of [g.home.abbr, g.away.abbr]) {
+  const pl = g.analysis.players.filter(p => p.team === abbr); const sum = pl.reduce((t, p) => t + p.min.mean, 0);
+  const top = pl.reduce((a, b) => (b.min.mean > a.min.mean ? b : a)); top.min.mean = Math.round((top.min.mean + 240 - sum) * 10) / 10;
+} return s; };
+test('G5 passes when every team sums to 240 and nobody exceeds the clamp', () => {
+  const r = runGates(balance(load()), { now: NOW }).per_gate.G5;
+  assert.equal(r.status, 'PASS', JSON.stringify(r.examples));
+});
+test('G5 fails a player above the 42-minute clamp', () => {
+  const s = balance(load()); const pl = s.games[0].analysis.players.filter(p => p.team === s.games[0].home.abbr).sort((a, b) => b.min.mean - a.min.mean);
+  pl[0].min.mean += 14; pl[1].min.mean -= 14; // sum preserved, top player pushed above 42
+  const ex = runGates(s, { now: NOW }).per_gate.G5.examples;
+  assert.ok(ex.some(e => e.rule === 'aboveClamp'), JSON.stringify(ex));
+});
+test('G5 fails a player outside 0..48', () => {
+  const s = balance(load()); const pl = s.games[0].analysis.players.filter(p => p.team === s.games[0].home.abbr).sort((a, b) => b.min.mean - a.min.mean);
+  pl[1].min.mean -= 5; pl[pl.length - 1].min.mean = -5; pl[0].min.mean += 10; // sum preserved (one player at -5 → range)
+  const ex = runGates(s, { now: NOW }).per_gate.G5.examples;
+  assert.ok(ex.some(e => e.rule === 'range'), JSON.stringify(ex));
+});

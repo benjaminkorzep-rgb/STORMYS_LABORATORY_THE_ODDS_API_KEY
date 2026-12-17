@@ -74,6 +74,25 @@ const GATES = {
     }
     return gateResult(v);
   },
+  // G5 minutes coherence: per-team sum of projected minutes 240.0 ±1.0; every player 0 ≤ min ≤ 48; no player above
+  // the solver's 42-minute clamp (core/engine/minutes.js:92) — a value above it means the clamp was undone after the
+  // final adjustment. Per-team sums are emitted on every run.
+  G5(snap) {
+    const v = []; const team_sums = [];
+    for (const g of snap.games || []) for (const abbr of [g.home?.abbr, g.away?.abbr]) {
+      const pl = (g.analysis?.players || []).filter(p => p.team === abbr);
+      const mins = pl.map(p => p.min?.mean);
+      const sum = Math.round(mins.reduce((t, m) => t + (Number.isFinite(m) ? m : 0), 0) * 10) / 10;
+      team_sums.push({ game: g.id, team: abbr, sum, max: pl.length ? Math.max(...mins.filter(Number.isFinite)) : null, players: pl.length });
+      if (!(Math.abs(sum - 240) <= 1.0)) v.push({ rule: 'teamSum', game: g.id, team: abbr, sum });
+      pl.forEach((p, i) => {
+        const m = mins[i];
+        if (!Number.isFinite(m) || m < 0 || m > 48) v.push({ rule: 'range', game: g.id, team: abbr, id: p.id, name: p.name, min: m ?? null });
+        else if (m > 42) v.push({ rule: 'aboveClamp', game: g.id, team: abbr, id: p.id, name: p.name, min: m });
+      });
+    }
+    return { ...gateResult(v), team_sums };
+  },
 };
 export function runGates(snap, ctx = {}) {
   const now = ctx.now || new Date();
