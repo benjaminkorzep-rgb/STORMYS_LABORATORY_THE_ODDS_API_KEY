@@ -28,6 +28,18 @@ const GATES = {
     }
     return gateResult(v);
   },
+  // G2 freshness: age at publish ≤ 300 s; the ESPN scoreboard call that produced the slate returned HTTP 200;
+  // game count == ESPN slate count for that date (missing count = cannot verify = FAIL).
+  G2(snap, { now }) {
+    const v = []; const gen = Date.parse(snap.generatedAt);
+    const age = Number.isNaN(gen) ? null : Math.round((now - gen) / 1000);
+    if (age == null || age > 300 || age < -60) v.push({ rule: 'age', snapshot_age_sec: age, max: 300 });
+    const sb = (snap.source?.calls || []).filter(c => /^espn\.scoreboard/.test(c.name)).at(-1);
+    if (!sb || sb.status !== 200) v.push({ rule: 'espnStatus', call: sb?.name || null, status: sb?.status ?? null });
+    const n = (snap.games || []).length; const want = snap.source?.espnSlateCount;
+    if (!Number.isInteger(want) || want !== n) v.push({ rule: 'gameCount', games: n, espnSlateCount: want ?? null });
+    return gateResult(v);
+  },
 };
 export function runGates(snap, ctx = {}) {
   const now = ctx.now || new Date();
@@ -48,7 +60,7 @@ export async function fetchSlate(f, { now = new Date(), calls = [] } = {}) {
     const next = shiftDate(date, 1); const sb2 = await espnScoreboard(f, { date: next }); calls.push(callRow('espn.scoreboard.next', sb2));
     if (!sb2.ok) break; if ((sb2.data.events || []).length) { if (!events.length || events.every(e => e.status?.type?.state === 'post')) { date = next; events = sb2.data.events; } break; } date = next;
   }
-  return { ok: sb.ok, date, events, host: sb.host };
+  return { ok: sb.ok, date, events, host: sb.host, count: events.length };
 }
 
 function lineHistory(prevGame, g, at) {
@@ -137,7 +149,7 @@ export async function buildSnapshot({ fetchImpl, writer = 'actions', now = new D
   }
   const snap = {
     schemaVersion: SCHEMA_VERSION, generatedAt: at, slateDate: slate.date,
-    source: { writer, espnHost: slate.host, status: calls.every(c => c.ok) ? 'ok' : calls.some(c => c.ok) ? 'partial' : 'error', calls },
+    source: { writer, espnHost: slate.host, espnSlateCount: slate.count, status: calls.every(c => c.ok) ? 'ok' : calls.some(c => c.ok) ? 'partial' : 'error', calls },
     method: { status: 'priors — backtest pending', statusLine: STATUS_LINE, engineVersion: ENGINE_VERSION, lambda: LAMBDA_PRIOR, alphaPlayer: '0.75 → 0.55 by game 40', hca: league.hca, leagueOrtg: league.ortg, leaguePace: league.pace, dailyFileDate: daily?.date || null },
     league, games, narrative: null, alerts: [], changes: [],
     trends: trends || { validated: [], exploratory: [], narrative: [], registrySize: null, lastRetest: null },
@@ -191,7 +203,7 @@ export async function lightRefresh({ fetchImpl, base, prev, now = new Date(), wr
     return g;
   });
   const snap = { ...(base || {}), schemaVersion: SCHEMA_VERSION, generatedAt: at, slateDate: slate.date, games,
-    source: { writer, espnHost: slate.host, status: calls.every(c => c.ok) ? 'ok' : 'partial', calls, analysisFrom: base ? { writer: base.source?.writer, generatedAt: base.generatedAt } : null } };
+    source: { writer, espnHost: slate.host, espnSlateCount: slate.count, status: calls.every(c => c.ok) ? 'ok' : 'partial', calls, analysisFrom: base ? { writer: base.source?.writer, generatedAt: base.generatedAt } : null } };
   snap.method = base?.method || { status: 'priors — backtest pending', statusLine: STATUS_LINE };
   finalize(snap, prev, now);
   return snap;

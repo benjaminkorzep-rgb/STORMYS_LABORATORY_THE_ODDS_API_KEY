@@ -24,7 +24,7 @@
 | engine string as served | `1.0.0-priors`; method.status `priors — backtest pending` | node parse of KV `latest` (games[].analysis.engineVersion) |
 | placeholder WHY in served payload | 0 occurrences of "No engine analysis for this game" | regex over KV `latest` |
 | modules live | **0 of 18** at the canonical URL. Census A (import graph, a449cd7): core/snapshot.js:9 imports core/engine/v2/slate.js:8-25, which imports all 18 → W-1 met locally for 18. Census B (field presence, served KV `latest`): no `method.v2`, no v2 game/analysis blocks → W-2/W-3 fail → 0. Rule: W-1 only = wired-local = 0. | `grep -rl "engine/v2\|from './v2/" worker/src core/*.js core/engine/*.js \| grep -v static.js \| wc -l` → 0 |
-| test count | **284 / 284 pass, 0 fail, exit 0, 14.84 s** (2026-12-17 05:23:17 EST, J1-G1 commit) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] fa4f8973a5a7) |
+| test count | **288 / 288 pass, 0 fail, exit 0, 15.65 s** (2026-12-17 05:24:20 EST, J1-G2 commit) | `timeout 180 node --test tests/*.test.mjs` (output sha256[:12] a6743afec29e) |
 
 ### Test truth (Step 0e)
 - Run 1 (dirty tree, untracked agent files present): exit 1, 12.87 s, tests 244 / pass 242 / fail 2. Both failures in untracked `tests/v2-fantasy.test.mjs` (`start/sit: P(A>B) symmetric and sensible` — 0.996 !== 1; `parametric fallback when logs are thin`). Output sha256[:12] a4bd0856ccf5.
@@ -67,7 +67,8 @@
 | S0r reconcile remote | DONE | `git fetch origin <branch>; git merge FETCH_HEAD` (push rejected: remote 27 commits ahead) | 0 | a449cd7 | conflict only docs/agents/BRIEF.md → kept neutralized text |
 | J1-U0 audit/before-snapshot.json | DONE | Cloudflare API GET KV `latest` (cd78dbf0 / f816dbba) → `audit/before-snapshot.json` | 0 (HTTP 200) | 48574e0 | sha256 f1c75a4e59ed3f73…, generatedAt 2026-12-17T10:00:47.042Z, 3 games |
 | J1-G1 slate identity | DONE | `node --test tests/gates.test.mjs` (5/5; each G1 rule sabotaged → its test red) + `timeout 180 node --test tests/*.test.mjs` | 0 | this commit (on 48574e0 + diff) | suite 284/284/0, 14.84 s, out sha12 fa4f8973a5a7; audit/gate-report.before-snapshot.json sha12 ae87cb3b82bc → G1 PASS on real payload; runGates() in core/snapshot.js, called before publish in worker/src/index.js refresh() (blocked → KV `latest` untouched, `gate-report` written) and scripts/build-snapshot.mjs (blocked → latest.json untouched, exit 2) |
-| J1-G2 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
+| J1-G2 freshness | DONE | `node --test tests/gates.test.mjs` (9/9; each G2 rule sabotaged → its test red; fixture b, 360 s, BLOCKED by G2) + full suite | 0 | this commit | suite out sha12 a6743afec29e; gate report sha12 6724582f0c90: real payload G2 FAIL (gameCount: payload predates `source.espnSlateCount`, now recorded by fetchSlate in buildSnapshot + lightRefresh) — correct fail-closed |
+| J1-G3 … G10 | TODO (report NOT_BUILT; never pass silently) | | | | |
 | J1 join proof + 4 fixtures | TODO | | | | |
 | J2-U1 … U7 | TODO | | | | |
 | J2.5a-U1 … U6 minutes | TODO | | | | |
@@ -99,4 +100,4 @@
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J1-G2 freshness (age ≤300 s, ESPN status 200, game count == ESPN slate count).
+J1-G3 team affiliation (+ join proof, Reid/Allen regression).

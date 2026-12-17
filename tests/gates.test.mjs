@@ -41,3 +41,25 @@ test('G1 fails when the snapshot is for a stale slate date', () => {
   assert.equal(r.per_gate.G1.status, 'FAIL');
   assert.ok(r.per_gate.G1.examples.some(e => e.rule === 'slateDate'));
 });
+
+// G2 fixtures: the real payload predates espnSlateCount, so tests set it from the slate the payload itself recorded.
+const withCount = s => { s.source.espnSlateCount = s.games.length; return s; };
+test('G2 passes on a fresh payload with 200 scoreboard and matching count', () => {
+  const r = runGates(withCount(load()), { now: NOW });
+  assert.equal(r.per_gate.G2.status, 'PASS', JSON.stringify(r.per_gate.G2.examples));
+});
+test('G2 fails a snapshot aged 360 s (fixture b)', () => {
+  const r = runGates(withCount(load()), { now: new Date('2026-12-17T10:06:47.042Z') });
+  assert.equal(r.per_gate.G2.status, 'FAIL');
+  assert.deepEqual(r.per_gate.G2.examples[0], { rule: 'age', snapshot_age_sec: 360, max: 300 });
+  assert.equal(r.publish_blocked, true);
+});
+test('G2 fails when the scoreboard call was not HTTP 200', () => {
+  const s = withCount(load()); s.source.calls.filter(c => c.name.startsWith('espn.scoreboard')).at(-1).status = 503;
+  assert.ok(runGates(s, { now: NOW }).per_gate.G2.examples.some(e => e.rule === 'espnStatus'));
+});
+test('G2 fails when game count differs from the ESPN slate count, or the count is missing', () => {
+  const s = withCount(load()); s.source.espnSlateCount += 1;
+  assert.ok(runGates(s, { now: NOW }).per_gate.G2.examples.some(e => e.rule === 'gameCount'));
+  assert.ok(runGates(load(), { now: NOW }).per_gate.G2.examples.some(e => e.rule === 'gameCount'));
+});
