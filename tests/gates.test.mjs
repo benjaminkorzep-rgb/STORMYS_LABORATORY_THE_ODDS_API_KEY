@@ -300,11 +300,14 @@ import { injuriesIndex as injU7, engineInput as eiU7 } from '../core/normalize.j
 import { analyzeGame as agU7, DEFAULT_LEAGUE as DLU7 } from '../core/engine/index.js';
 const realGames = (extra = {}) => {
   const snap = load(); const daily = JSON.parse(readFileSync(new URL('../audit/daily.2026-12-16.slim.json', import.meta.url), 'utf8'));
-  const ii = injU7(daily); const now = new Date(snap.generatedAt);
+  const byTeam = {}; // league-injury feed rebuilt from the payload's per-game injury lists
+  for (const g of snap.games) for (const i of g.injuries || []) (byTeam[i.team] ||= { abbreviation: i.team, injuries: [] }).injuries.push({ athlete: { id: i.id, displayName: i.name }, status: i.status, shortComment: i.detail, details: { returnDate: i.returnDate } });
+  const ii = injU7({ injuries: Object.values(byTeam) }); const now = new Date(snap.generatedAt);
   return snap.games.map(g => { const gg = { ...g }; delete gg.analysis; return agU7({ ...eiU7(gg, daily, ii, { league: daily.league || DLU7, now }), ...extra }); });
 };
 test('real games: every team 240.0 min, none >42, Out = 0', () => {
   const as = realGames(); assert.equal(as.length, 3);
+  assert.ok(as.flatMap(a => a.players).filter(p => /out/i.test(p.status)).length >= 10, 'real Out players present');
   for (const a of as) for (const t of new Set(a.players.map(p => p.team))) {
     const ps = a.players.filter(p => p.team === t);
     assert.equal(Math.round(ps.reduce((s, p) => s + p.min.mean, 0) * 10) / 10, 240, t);

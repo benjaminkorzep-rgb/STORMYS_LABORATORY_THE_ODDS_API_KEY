@@ -78,6 +78,7 @@
      "sum": 240,
      "max": 28.8,
      "outWithMin": 0,
+     "outCount": 2,
      "n": 13
     },
     "POR": {
@@ -153,6 +154,7 @@
      "sum": 240,
      "max": 31.4,
      "outWithMin": 0,
+     "outCount": 3,
      "n": 13
     }
    },
@@ -235,6 +237,7 @@
      "sum": 240,
      "max": 30,
      "outWithMin": 0,
+     "outCount": 2,
      "n": 13
     },
     "DAL": {
@@ -310,6 +313,7 @@
      "sum": 240,
      "max": 32,
      "outWithMin": 0,
+     "outCount": 2,
      "n": 13
     }
    },
@@ -392,6 +396,7 @@
      "sum": 240,
      "max": 29.4,
      "outWithMin": 0,
+     "outCount": 1,
      "n": 13
     },
     "ATL": {
@@ -467,6 +472,7 @@
      "sum": 240,
      "max": 28.4,
      "outWithMin": 0,
+     "outCount": 3,
      "n": 13
     }
    },

@@ -1,0 +1,26 @@
+J2.5c-U1 flat 70% injury factor — grep proof @ b296a42
+$ grep -rnE "\b0?\.7\b|0\.70\b|\* ?0\.7|70 ?%" core worker scripts (injury/status/availability hits only):
+core/engine/minutes.js:6:export const STATUS_PRIOR = { Active: 0.995, Available: 0.995, Probable: 0.91, Questionable: 0.50, 'Game-Time Decision': 0.50, 'Day-To-Day': 0.70, Doubtful: 0.02, Out: 0.003, Suspended: 0.0, 'Out For Season': 0.0 };
+
+     6	export const STATUS_PRIOR = { Active: 0.995, Available: 0.995, Probable: 0.91, Questionable: 0.50, 'Game-Time Decision': 0.50, 'Day-To-Day': 0.70, Doubtful: 0.02, Out: 0.003, Suspended: 0.0, 'Out For Season': 0.0 };
+     7	export const KEY_PLAYER_T2H = { Probable: 0.97, Questionable: 0.56, QuestionableEarly: 0.60, QuestionableLate: 0.47, Doubtful: 0.01 };
+     8	export const PLAYED_Q_MINUTES_PENALTY = -1.8;     // §5.1, prior
+     9	export const DIRICHLET_GAMES = 20;                 // §5.3 prior concentration
+    10	export const OT_MIN_FACTOR = 0.104;                // 5 min × 5 players / 240
+    11	export const BLOWOUT_START = 13;                   // §5.4 ~12–15 pt margin
+    12	export const BLOWOUT_SLOPE = 0.9;                  // starter minutes lost per point beyond start (prior: 34→26 at 22)
+    13	
+    14	export function availability(p, { hoursToTip = null, key = false } = {}) {
+    15	  const s = normStatus(p.status);
+    16	  let prob = STATUS_PRIOR[s] ?? 0.995;
+    17	  if (key && hoursToTip != null && hoursToTip <= 2.5) {
+    18	    if (s === 'Questionable') prob = p.listedLate ? KEY_PLAYER_T2H.QuestionableLate : KEY_PLAYER_T2H.QuestionableEarly;
+    19	    else if (KEY_PLAYER_T2H[s] != null) prob = KEY_PLAYER_T2H[s];
+    20	  }
+    21	  // player random effect: partial pooling of own history of playing through listings (n games played while listed)
+    22	  if (p.listedHistory && p.listedHistory.n > 0) { const { played, n } = p.listedHistory; prob = (played + 10 * prob) / (n + 10); }
+    23	  return clamp(prob, 0, 1);
+    24	}
+
+Production payload audit/before-snapshot.json pPlay by status: Active 0.995 x63, Day-To-Day 0.7 x1 (Haliburton), Out 0.003 x14.
+VERDICT: DISPROVED. No flat 70% applies to all listed players. A nominal status table already exists (minutes.js:6, STATUS_PRIOR) and availability() maps each status separately; 0.70 is only Day-To-Day. No replacement needed; values are in-repo (rule a), not refit (J2-U4 BLOCKED).
