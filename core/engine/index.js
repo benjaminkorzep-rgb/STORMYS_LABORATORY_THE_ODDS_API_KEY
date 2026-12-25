@@ -3,7 +3,7 @@
 import { clamp, logit, round, hashSeed } from './math.js';
 import { noVig, spreadToWp, blend, blendPoint, chooseLambda, inferredRange, consensus, LAMBDA_PRIOR } from './market.js';
 import { boxSPM, playerTeamNet, teamRatings, teamPace } from './ratings.js';
-import { availability, normStatus, baselineMinutes, solveTeamMinutes, waterFill, assertMinutesInvariants, MAX_PLAYER_MINUTES, foulTroubleRisk, blowoutLoss, pBlowout, returnCap } from './minutes.js';
+import { availability, normStatus, baselineMinutes, solveTeamMinutes, waterFill, assertMinutesInvariants, rotationWarnings, MAX_PLAYER_MINUTES, foulTroubleRisk, blowoutLoss, pBlowout, returnCap } from './minutes.js';
 import { simulate, analytic, MARGIN_SD } from './sim.js';
 import { playerRates, projectPlayer, band, personalSplits } from './players.js';
 import { enumerate, conditional, marketImpliedPlay, entropy } from './scenarios.js';
@@ -123,7 +123,7 @@ export function analyzeGame(input) {
 
   // Players (§5, §7)
   const pOT = sim.pOT; const margSd = sdM;
-  const playersOut = [];
+  const playersOut = []; const minutesWarnings = [];
   for (const [team, mk2, opp] of [[H, 'mH', A], [A, 'mA', H]]) {
     const usgTot = team.prepared.reduce((s, x) => s + x.rates.usg36 * x.base.mean / 36, 0) || 1;
     // Pass 1: raw expected minutes (scenario mixture + blowout adj). Pass 2: capped water-fill back to 240.0 (J2.5a-U3).
@@ -137,6 +137,7 @@ export function analyzeGame(input) {
     const capOf = p => (pre[p.id].pt ? Math.min(MAX_PLAYER_MINUTES, (p.base.p95 || 38) + 4, p.retCap ?? 99) : 0);
     const filled = waterFill(team.prepared, Object.fromEntries(team.prepared.map(p => [p.id, pre[p.id].raw])), capOf);
     assertMinutesInvariants(team.prepared, filled, { team: team.abbr });
+    minutesWarnings.push(...rotationWarnings(team.prepared, filled, { team: team.abbr }));
     for (const p of team.prepared) {
       const { playing, pt, minGivenPlay, lossFrac } = pre[p.id];
       // usage redistribution (§5.3 step 5): vacated usage weighted toward primary creators
@@ -182,7 +183,7 @@ export function analyzeGame(input) {
     context: cterms.rows,
     scenarios: results.sort((a, b) => b.prob - a.prob).slice(0, 16).map(r => ({ key: r.out.length ? 'without ' + r.out.join(', ') : 'everyone plays', prob: round(r.prob, 4), out: r.out, wpHome: round(r.wpHome, 4), margin: round(r.margin), total: round(r.total) })),
     scenarioEntropy: entropy(results), uncertainCount: Uall.length,
-    ifPanels, bothSit, players: playersOut, confidence: conf, swing: swing.slice(0, 5),
+    ifPanels, bothSit, players: playersOut, minutesWarnings, confidence: conf, swing: swing.slice(0, 5),
   };
   out.factors = evaluateFactors(input, out);
   return out;

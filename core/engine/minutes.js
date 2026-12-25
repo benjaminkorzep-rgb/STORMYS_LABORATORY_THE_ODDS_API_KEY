@@ -138,6 +138,21 @@ export function assertMinutesInvariants(players, m, { total = REGULATION_MINUTES
   return sum;
 }
 
+// Rotation guards (J2.5a-U4): each position slot should carry 48 ±0.5 min. Feed positions are G (2 slots),
+// F (2 slots), C (1 slot). Players play out of position, so this WARNS, never throws.
+export const POSITION_SLOTS = { G: 2, F: 2, C: 1 };
+export function rotationWarnings(players, m, { team = '', tol = 0.5 } = {}) {
+  const by = { G: 0, F: 0, C: 0 }; let unknown = 0;
+  for (const p of players) { const k = String(p.pos || '').toUpperCase()[0]; if (k in by) by[k] += m[p.id] || 0; else unknown += m[p.id] || 0; }
+  const out = [];
+  for (const [pos, slots] of Object.entries(POSITION_SLOTS)) {
+    const perSlot = Math.round(by[pos] / slots * 10) / 10;
+    if (Math.abs(perSlot - 48) > tol) out.push({ team, pos, slots, minutes: Math.round(by[pos] * 10) / 10, perSlot, expected: 48, tol });
+  }
+  if (unknown > 0) out.push({ team, pos: 'unknown', minutes: Math.round(unknown * 10) / 10 });
+  return out;
+}
+
 // Return-from-absence cap (§5.1): games 1–3 after ≥5 missed → cap prior 26 (wide).
 export function returnCap(p) {
   if ((p.gamesMissed || 0) >= 5) { const back = (p.log || []).filter(r => r.min > 0).length; return 26; }

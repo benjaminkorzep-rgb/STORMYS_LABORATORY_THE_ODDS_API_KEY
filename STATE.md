@@ -91,7 +91,8 @@
 | J2.5a-U2 capped water-filling | DONE | synthetic 9-man team through solveTeamMinutes (3 cases) + full suite | 0 | this commit | audit/job25/u2-waterfill.txt: no outs → sum 240.0, max 41.6; one out → 240.0; two starters out → 209.0 (every player at cap — infeasible, U3 must throw). core/engine/minutes.js: target 240.0 (REGULATION_MINUTES), waterFill() freezes at cap (MAX_PLAYER_MINUTES 42, p95+4, return cap), redistributes only among unfrozen, rounding residual to one unfrozen player; old IPF to 241.5 removed. Suite 314/314/0, 18.15 s, out sha12 55d23783ac98 |
 | J2.5a-U3 hard invariants | DONE | proof.mjs: engineInput+analyzeGame on audit/before-snapshot.json games with snapshot-data daily.json (sha12 5e3b258a4bb1, generatedAt 2026-12-16T18:50:14Z) | 0 | this commit | audit/job25/u3-invariants.json sha12 8e49a942b94e: 3 of 3 games, 6 of 6 teams sum 240.0, max 32.0, 0 Out players with minutes. core/engine/minutes.js assertMinutesInvariants() THROWS on team sum != 240.0 ±0.1, player > 42.0, > 48, Out/Inactive > 0, non-roster > 0. core/engine/index.js post-solve: pass 1 raw = scenario mixture − blowout adj (old :131,:138-139), pass 2 waterFill to 240.0 with caps min(42, p95+4, returnCap), 0 for never-plays; assert before publish. Infeasible team → throw → no analysis → G7 blocks publish (fail closed). |
 | J2.5a-U5 three tests | DONE | `timeout 180 node --test tests/*.test.mjs` | 0 | this commit | tests/gates.test.mjs: sum_equals_240, clamp_holds_after_rescale, inactive_player_gets_zero. Sabotage (sum/42/Out checks disabled) → all 3 red, restored → green. Suite 317/317/0, 11.62 s, out sha12 3b0b0949b18a |
-| J2.5a-U4, U6 minutes | TODO | | | | |
+| J2.5a-U4 rotation guards | DONE | analyzeGame on audit/before-snapshot.json games + suite | 0 | this commit | core/engine/minutes.js rotationWarnings(): G=2 slots, F=2, C=1, warn when per-slot minutes are off 48 ±0.5; published as analysis.minutesWarnings (never throws). audit/job25/u4-rotation.json sha12 6522538ca017: 18 of 18 team-position slots warn on real data — ESPN labels are coarse G/F/C (DAL lists no C), so the guard is informational, not a gate. Test `rotation guards: balanced slots silent, skewed slots warn`. Suite 318/318/0, 12.16 s, out sha12 b05e119f84c7 |
+| J2.5a-U6 snapshot proof + stat ceilings | TODO | | | | |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
 | J3 wiring (18, strict order) | LOCKED until J1, J2, J2.5 DONE | | | | |
@@ -144,4 +145,4 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2.5a-U4 rotation guards: per position slot 48 ±0.5 minutes, warnings (not throws) recorded in analysis.minutes.warnings.
+J2.5a-U6 stat ceilings (pts <=60, reb <=30, ast <=25, 3s <=15, PRA <=85; truncate and renormalise) + one regenerated per-team minutes proof object.

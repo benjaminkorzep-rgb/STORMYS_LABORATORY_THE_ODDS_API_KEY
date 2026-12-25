@@ -269,3 +269,15 @@ test('inactive_player_gets_zero', () => {
   assert.throws(() => amiU5(ps, { ...m, p0: 5, p1: m.p1 - 5 }), /is Out/);
   assert.throws(() => amiU5(ps, { ...m, ghost: 3, p1: m.p1 - 3 }), /non-roster/);
 });
+
+// ---- J2.5a-U4: rotation guards warn (never throw) when a position slot is off 48 ±0.5 ----
+import { rotationWarnings as rwU4 } from '../core/engine/minutes.js';
+test('rotation guards: balanced slots silent, skewed slots warn', () => {
+  const ps = [['G', 48], ['G', 48], ['F', 48], ['F', 48], ['C', 48]].map(([pos], i) => ({ id: 'r' + i, pos }));
+  const even = Object.fromEntries(ps.map(p => [p.id, 48]));
+  assert.deepEqual(rwU4(ps, even), []);
+  const skew = { ...even, r4: 30, r0: 66 };
+  const w = rwU4(ps, skew, { team: 'X' });
+  assert.deepEqual(w.map(x => x.pos).sort(), ['C', 'G']);
+  assert.equal(w.find(x => x.pos === 'C').perSlot, 30);
+});

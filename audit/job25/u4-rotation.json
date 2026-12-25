@@ -1,0 +1,179 @@
+[
+ {
+  "game": "401910130",
+  "warnings": [
+   {
+    "team": "IND",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 141.7,
+    "perSlot": 70.9,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "IND",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 75.2,
+    "perSlot": 37.6,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "IND",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 23.1,
+    "perSlot": 23.1,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "POR",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 130,
+    "perSlot": 65,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "POR",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 58.7,
+    "perSlot": 29.4,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "POR",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 51.3,
+    "perSlot": 51.3,
+    "expected": 48,
+    "tol": 0.5
+   }
+  ]
+ },
+ {
+  "game": "401910131",
+  "warnings": [
+   {
+    "team": "PHI",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 117.3,
+    "perSlot": 58.7,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "PHI",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 79,
+    "perSlot": 39.5,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "PHI",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 43.7,
+    "perSlot": 43.7,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "DAL",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 60.2,
+    "perSlot": 30.1,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "DAL",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 179.8,
+    "perSlot": 89.9,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "DAL",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 0,
+    "perSlot": 0,
+    "expected": 48,
+    "tol": 0.5
+   }
+  ]
+ },
+ {
+  "game": "401910132",
+  "warnings": [
+   {
+    "team": "DEN",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 116.9,
+    "perSlot": 58.5,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "DEN",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 93.7,
+    "perSlot": 46.9,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "DEN",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 29.4,
+    "perSlot": 29.4,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "ATL",
+    "pos": "G",
+    "slots": 2,
+    "minutes": 134.7,
+    "perSlot": 67.4,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "ATL",
+    "pos": "F",
+    "slots": 2,
+    "minutes": 90.6,
+    "perSlot": 45.3,
+    "expected": 48,
+    "tol": 0.5
+   },
+   {
+    "team": "ATL",
+    "pos": "C",
+    "slots": 1,
+    "minutes": 14.7,
+    "perSlot": 14.7,
+    "expected": 48,
+    "tol": 0.5
+   }
+  ]
+ }
+]
