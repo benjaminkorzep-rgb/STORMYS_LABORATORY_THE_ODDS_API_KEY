@@ -237,3 +237,35 @@ test('join: a same-named player on another team, or a league record for another 
   const idx2 = injuriesIndex({ injuries: [{ id: '11', abbreviation: 'IND', injuries: [{ athlete: { id: '1' }, status: 'Out' }] }] });
   assert.equal(engineInput({ ...g, injuries: [] }, daily, idx2, {}).home.players[0].status, 'Out');
 });
+
+// ---- J2.5a-U5: minutes invariants (core/engine/minutes.js waterFill + assertMinutesInvariants) ----
+import { waterFill as wfU5, assertMinutesInvariants as amiU5, MAX_PLAYER_MINUTES as MAXU5 } from '../core/engine/minutes.js';
+const rosterU5 = (raws, extra = {}) => raws.map((r, i) => ({ id: 'p' + i, status: 'Active', ...(extra[i] || {}) }));
+
+test('sum_equals_240', () => {
+  const ps = rosterU5(Array(10).fill(0));
+  const raw = Object.fromEntries(ps.map((p, i) => [p.id, [36, 34, 32, 30, 28, 26, 24, 20, 18, 12][i]]));
+  const m = wfU5(ps, raw, () => MAXU5);
+  assert.equal(Math.round(Object.values(m).reduce((s, x) => s + x, 0) * 10) / 10, 240);
+  assert.equal(amiU5(ps, m), 240);
+  assert.throws(() => amiU5(ps, { ...m, p0: m.p0 + 1 }), /team sum/);
+});
+
+test('clamp_holds_after_rescale', () => {
+  const ps = rosterU5(Array(8).fill(0));
+  const raw = Object.fromEntries(ps.map((p, i) => [p.id, [46, 44, 30, 30, 28, 26, 20, 16][i]]));
+  const m = wfU5(ps, raw, () => MAXU5);
+  for (const v of Object.values(m)) assert.ok(v <= MAXU5 + 1e-9, `${v} > ${MAXU5}`);
+  assert.equal(amiU5(ps, m), 240);
+  assert.throws(() => amiU5(ps, { ...m, p0: 43, p7: m.p7 - (43 - m.p0) }), /> 42/);
+});
+
+test('inactive_player_gets_zero', () => {
+  const ps = rosterU5(Array(9).fill(0), { 0: { status: 'Out' } });
+  const raw = Object.fromEntries(ps.map((p, i) => [p.id, i === 0 ? 0 : 30]));
+  const m = wfU5(ps, raw, p => (p.status === 'Out' ? 0 : MAXU5));
+  assert.equal(m.p0, 0);
+  assert.equal(amiU5(ps, m), 240);
+  assert.throws(() => amiU5(ps, { ...m, p0: 5, p1: m.p1 - 5 }), /is Out/);
+  assert.throws(() => amiU5(ps, { ...m, ghost: 3, p1: m.p1 - 3 }), /non-roster/);
+});
