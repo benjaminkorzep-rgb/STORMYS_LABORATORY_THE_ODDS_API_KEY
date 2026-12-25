@@ -122,6 +122,8 @@ export function analyzeGame(input) {
   }
 
   // Players (§5, §7)
+  // J2.5b: grades are withheld until a walk-forward backtest supplies ECE (J2-U4/U6 BLOCKED). Never publish an uncalibrated score.
+  const calibEce = Number.isFinite(input.calibration?.ece) ? input.calibration.ece : null; const calibrated = calibEce != null;
   const pOT = sim.pOT; const margSd = sdM;
   const playersOut = []; const minutesWarnings = [];
   for (const [team, mk2, opp] of [[H, 'mH', A], [A, 'mA', H]]) {
@@ -150,18 +152,18 @@ export function analyzeGame(input) {
       const minSd = pt ? Math.max(2.5, (p.base.cv || 0.3) * minMean) : 0;
       const foul = foulTroubleRisk(p.base.pf36, minMean);
       const proj = projectPlayer(p.rates, minMean, { paceFactor: pace / league.pace, usageBoost: Math.min(0.6, usageBoost) });
-      const pc = confidence({ param: zParam(p.impactSd, 2.5), inj: p.p * (1 - p.p) * 4, disagree: 0, data: zData(input.context || {}), calib: zCalib(null), role: zRole({ minutesCv: p.base.cv, returning: !!p.retCap }) });
+      const pc = confidence({ param: zParam(p.impactSd, 2.5), inj: p.p * (1 - p.p) * 4, disagree: 0, data: zData(input.context || {}), calib: zCalib(calibEce), role: zRole({ minutesCv: p.base.cv, returning: !!p.retCap }) });
       playersOut.push({ id: p.id, name: p.name, team: p.team, athleteId: p.athleteId ?? null, teamId: p.teamId ?? null, gameId: p.gameId ?? null, source: p.source ?? null, fetchedAt: p.fetchedAt ?? null, pos: p.pos, starter: !!p.starter, status: p.status, pPlay: round(p.p, 3),
         min: { mean: round(minMean), p10: round(Math.max(0, minMean - 1.2816 * minSd)), p90: round(Math.min(48, minMean + 1.2816 * minSd)), base: round(p.base.mean), blowoutAdj: round(-lossFrac), foulRisk: round(foul, 3), returnCap: p.retCap },
         proj: { pts: band(proj.pts, 'pts', minSd, minMean), reb: band(proj.reb, 'reb', minSd, minMean), ast: band(proj.ast, 'ast', minSd, minMean), fg3m: band(proj.fg3m, 'fg3m', minSd, minMean), pra: band(proj.pra, 'pra', minSd, minMean) },
         rates: { usg36: round(p.rates.usg36), ts: round(p.rates.ts, 3), fg3pct: p.rates.fg3pctRaw != null ? round(p.rates.fg3pctRaw, 3) : null, fg3pctShrunk: round(p.rates.fg3pct, 3), ast36: round(p.rates.ast36), reb36: round(p.rates.reb36), impact: round(p.impact) },
-        form: formOf(p), splits: personalSplits({ ...p, oppAbbr: opp.abbr }, game), confidence: { score: pc.score, grade: pc.grade } });
+        form: formOf(p), splits: personalSplits({ ...p, oppAbbr: opp.abbr }, game), confidence: calibrated ? { score: pc.score, grade: pc.grade } : null });
     }
   }
 
   // Confidence (§9)
   const injVar = scenVarMargin / (scenVarMargin + MARGIN_SD ** 2);
-  const conf = confidence({ param: zParam((rH.resultsSd + rA.resultsSd) / 2), inj: clamp(injVar * 6, 0, 1), disagree: gapPts != null ? zDisagree(gapPts) : 0.5, data: zData(input.context || {}), calib: zCalib(null), role: 0 });
+  const conf = confidence({ param: zParam((rH.resultsSd + rA.resultsSd) / 2), inj: clamp(injVar * 6, 0, 1), disagree: gapPts != null ? zDisagree(gapPts) : 0.5, data: zData(input.context || {}), calib: zCalib(calibEce), role: 0 });
   if (pMarket == null && conf.score > 74) { conf.score = 74; conf.grade = 'B'; conf.capped = 'no market line: capped at Medium'; }
 
   // Swing table (top 5)
@@ -183,7 +185,8 @@ export function analyzeGame(input) {
     context: cterms.rows,
     scenarios: results.sort((a, b) => b.prob - a.prob).slice(0, 16).map(r => ({ key: r.out.length ? 'without ' + r.out.join(', ') : 'everyone plays', prob: round(r.prob, 4), out: r.out, wpHome: round(r.wpHome, 4), margin: round(r.margin), total: round(r.total) })),
     scenarioEntropy: entropy(results), uncertainCount: Uall.length,
-    ifPanels, bothSit, players: playersOut, minutesWarnings, confidence: conf, swing: swing.slice(0, 5),
+    ifPanels, bothSit, players: playersOut, minutesWarnings, confidence: calibrated ? conf : null,
+    confidenceStatus: { status: calibrated ? 'CALIBRATED' : 'UNCALIBRATED', reason: calibrated ? null : 'no walk-forward calibration (ECE) yet; grade withheld', terms: conf.terms }, swing: swing.slice(0, 5),
   };
   out.factors = evaluateFactors(input, out);
   return out;

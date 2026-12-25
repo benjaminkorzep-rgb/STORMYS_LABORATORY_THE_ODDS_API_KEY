@@ -1,0 +1,14 @@
+J2.5b confidence formula (core/engine/confidence.js @ 68b552b):
+     3	export const WEIGHTS = { param: 0.25, inj: 0.25, disagree: 0.15, data: 0.10, calib: 0.15, role: 0.10 };
+     4	export const gradeOf = s => (s >= 75 ? 'A' : s >= 55 ? 'B' : s >= 35 ? 'C' : 'D');
+     5	export function confidence(terms, weights = WEIGHTS) {
+     6	  const t = {};
+     7	  for (const k of Object.keys(weights)) t[k] = clamp(terms[k] ?? 0, 0, 1);
+     8	  const pen = Object.keys(weights).reduce((s, k) => s + weights[k] * t[k], 0);
+     9	  const score = Math.round(100 * (1 - clamp(pen, 0, 1)));
+    10	  return { score, grade: gradeOf(score), terms: t, note: 'Describes forecast sharpness and reliability, not betting edge.' };
+    11	}
+    23	export const zCalib = ece => (ece == null ? 0.5 : clamp(ece / 0.05, 0, 1)); // unknown calibration until backtest → 0.5
+
+score = round(100*(1 - clamp(sum_k w_k*clamp(term_k,0,1),0,1))); grade A>=75 B>=55 C>=35 else D.
+calib term = zCalib(null) = 0.5 for every game: no ECE exists (J2-U4/U6 BLOCKED) -> score is UNCALIBRATED and is withheld (analysis.confidence = null, players[].confidence = null); terms kept in analysis.confidenceStatus.

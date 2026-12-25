@@ -337,11 +337,11 @@ export function evaluateFactors(input = {}, out = {}) {
     139: () => miss('prediction-market prices (Kalshi/Polymarket) — not ingested'),
     140: () => (mk?.spreadHome == null ? miss('market spread') : { value: Math.abs(mk.spreadHome), direction: dirOf(-mk.spreadHome), source: 'market.spreadHome', note: mk.spreadHome < 0 ? 'home favourite' : 'away favourite' }),
     // ---------------- M
-    141: () => { const c = input.context || {}; return { value: { minutesSinceInjuryReport: c.minutesSinceInjuryReport ?? null, minutesSinceOdds: c.minutesSinceOdds ?? null, term: r3(out.confidence?.terms?.data) }, direction: null, source: 'confidence.js zData', note: '' }; },
-    142: () => ({ value: { homeSd: r1(ratings.home?.sd), awaySd: r1(ratings.away?.sd), term: r3(out.confidence?.terms?.param) }, direction: null, source: 'ratings.js kalmanTeam sd → confidence.js zParam', note: '' }),
-    143: () => (out.scenarioEntropy == null ? miss('scenario tree') : { value: { bits: r3(out.scenarioEntropy), uncertain: out.uncertainCount, injTerm: r3(out.confidence?.terms?.inj) }, direction: null, source: 'scenarios.js entropy', note: '' }),
-    144: () => (out.wp?.disagreeSD == null ? miss('market line') : { value: { gapSD: r3(out.wp.disagreeSD), gapPts: out.margin?.model != null && out.margin?.market != null ? r1(out.margin.model - out.margin.market) : null, flagged: !!out.wp.disagree, term: r3(out.confidence?.terms?.disagree) }, direction: null, source: 'index.js disagreeSD → confidence.js zDisagree', note: '' }),
-    145: () => ({ value: null, direction: null, source: 'confidence.js zCalib', note: `needs walk-forward backtest calibration (ECE by bucket); term held at neutral ${out.confidence?.terms?.calib ?? 0.5}` }),
+    141: () => { const c = input.context || {}; return { value: { minutesSinceInjuryReport: c.minutesSinceInjuryReport ?? null, minutesSinceOdds: c.minutesSinceOdds ?? null, term: r3((out.confidence || out.confidenceStatus)?.terms?.data) }, direction: null, source: 'confidence.js zData', note: '' }; },
+    142: () => ({ value: { homeSd: r1(ratings.home?.sd), awaySd: r1(ratings.away?.sd), term: r3((out.confidence || out.confidenceStatus)?.terms?.param) }, direction: null, source: 'ratings.js kalmanTeam sd → confidence.js zParam', note: '' }),
+    143: () => (out.scenarioEntropy == null ? miss('scenario tree') : { value: { bits: r3(out.scenarioEntropy), uncertain: out.uncertainCount, injTerm: r3((out.confidence || out.confidenceStatus)?.terms?.inj) }, direction: null, source: 'scenarios.js entropy', note: '' }),
+    144: () => (out.wp?.disagreeSD == null ? miss('market line') : { value: { gapSD: r3(out.wp.disagreeSD), gapPts: out.margin?.model != null && out.margin?.market != null ? r1(out.margin.model - out.margin.market) : null, flagged: !!out.wp.disagree, term: r3((out.confidence || out.confidenceStatus)?.terms?.disagree) }, direction: null, source: 'index.js disagreeSD → confidence.js zDisagree', note: '' }),
+    145: () => ({ value: null, direction: null, source: 'confidence.js zCalib', note: `needs walk-forward backtest calibration (ECE by bucket); term held at neutral ${(out.confidence || out.confidenceStatus)?.terms?.calib ?? 0.5}` }),
   };
 
   function miss(what) { return { value: null, direction: null, effect: null, note: `missing: needs ${what}` }; }

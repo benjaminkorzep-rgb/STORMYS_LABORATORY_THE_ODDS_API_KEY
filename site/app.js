@@ -435,10 +435,10 @@ function deepDive(g) {
     <div><span class="eyebrow">Altitude · timezone</span><b class="mono">${isNum(v.altFt) ? v.altFt.toLocaleString() + ' ft' : '–'}</b><span class="muted">${esc(v.tz || '–')}</span></div>
     <div><span class="eyebrow">TV</span><b>${esc(g.tv || '–')}</b></div>
     <div><span class="eyebrow">Data age</span><b class="mono">${esc(ageS)}</b><span class="muted">${esc(sourceLabel())}${g._espnAt ? ` · ESPN ${ago(Date.now() - g._espnAt)} ago` : ''}</span></div>
-    <div><span class="eyebrow">Confidence</span><b>${a?.confidence ? `<span class="pill ${gradeCls(a.confidence.grade)}">${esc(a.confidence.grade)}</span> ${esc(Math.round(a.confidence.score))}/100` : '–'}</b><span class="muted">${a?.confidence?.capped ? esc(a.confidence.capped) : ''}</span></div>
+    <div><span class="eyebrow">Confidence</span><b>${a?.confidence ? `<span class="pill ${gradeCls(a.confidence.grade)}">${esc(a.confidence.grade)}</span> ${esc(Math.round(a.confidence.score))}/100` : '–'}</b><span class="muted">${a?.confidence?.capped ? esc(a.confidence.capped) : a?.confidenceStatus?.status === 'UNCALIBRATED' ? 'not graded: uncalibrated' : ''}</span></div>
     <div><span class="eyebrow">Officials</span><b>${esc((g.officials || []).join(', ') || 'not posted yet')}</b></div>
     <div><span class="eyebrow">Rest</span><b class="mono">${esc(A)} ${esc(g.away.restDays ?? '–')}d${g.away.b2b ? ' (B2B)' : ''} · ${esc(H)} ${esc(g.home.restDays ?? '–')}d${g.home.b2b ? ' (B2B)' : ''}</b></div>
-  </div>${a?.confidence?.terms ? `<p class="note">Confidence terms (0 = best, 1 = worst): ${Object.entries(a.confidence.terms).map(([k, x]) => `${esc(k)} ${r1(x, 2)}`).join(' · ')}</p>` : ''}`));
+  </div>${(a?.confidence || a?.confidenceStatus)?.terms ? `<p class="note">Confidence terms (0 = best, 1 = worst): ${Object.entries((a.confidence || a.confidenceStatus).terms).map(([k, x]) => `${esc(k)} ${r1(x, 2)}`).join(' · ')}</p>` : ''}`));
   // 1 win probability
   if (a?.wp) {
     const w = a.wp;

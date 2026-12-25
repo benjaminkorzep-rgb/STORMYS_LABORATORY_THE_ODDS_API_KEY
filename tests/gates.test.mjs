@@ -293,3 +293,30 @@ test('stat ceilings: no band value above pts60 reb30 ast25 3s15 pra85', () => {
   const normal = bandU6(20, 'pts', 4, 32);
   assert.ok(normal.p10 < normal.mean && normal.mean < normal.p90 && normal.p90 < 60);
 });
+
+// ---- J2.5b: real-game path (audit/before-snapshot.json + audit/daily.2026-12-16.slim.json, a 6-team subset of
+// snapshot-data daily.json sha12 5e3b258a4bb1) — minutes invariants and withheld confidence ----
+import { injuriesIndex as injU7, engineInput as eiU7 } from '../core/normalize.js';
+import { analyzeGame as agU7, DEFAULT_LEAGUE as DLU7 } from '../core/engine/index.js';
+const realGames = (extra = {}) => {
+  const snap = load(); const daily = JSON.parse(readFileSync(new URL('../audit/daily.2026-12-16.slim.json', import.meta.url), 'utf8'));
+  const ii = injU7(daily); const now = new Date(snap.generatedAt);
+  return snap.games.map(g => { const gg = { ...g }; delete gg.analysis; return agU7({ ...eiU7(gg, daily, ii, { league: daily.league || DLU7, now }), ...extra }); });
+};
+test('real games: every team 240.0 min, none >42, Out = 0', () => {
+  const as = realGames(); assert.equal(as.length, 3);
+  for (const a of as) for (const t of new Set(a.players.map(p => p.team))) {
+    const ps = a.players.filter(p => p.team === t);
+    assert.equal(Math.round(ps.reduce((s, p) => s + p.min.mean, 0) * 10) / 10, 240, t);
+    for (const p of ps) { assert.ok(p.min.mean <= 42, p.id); if (/out/i.test(p.status)) assert.equal(p.min.mean, 0, p.id); }
+  }
+});
+test('confidence withheld while UNCALIBRATED, graded once ECE is supplied', () => {
+  for (const a of realGames()) {
+    assert.equal(a.confidence, null); assert.equal(a.confidenceStatus.status, 'UNCALIBRATED');
+    assert.ok(a.confidenceStatus.terms && !('score' in a.confidenceStatus));
+    for (const p of a.players) assert.equal(p.confidence, null);
+  }
+  const [c] = realGames({ calibration: { ece: 0.02 } });
+  assert.equal(c.confidenceStatus.status, 'CALIBRATED'); assert.ok(Number.isFinite(c.confidence.score)); assert.match(c.confidence.grade, /^[ABCD]$/);
+});
