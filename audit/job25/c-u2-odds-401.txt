@@ -1,0 +1,7 @@
+J2.5c-U2 Odds API 401 diagnosis — exactly one request, 2026-12-25T23:49:40Z
+GET https://api.the-odds-api.com/v4/sports/?apiKey=*** (key injected by the session proxy as STORMYS_LABORATORY_THE_ODDS_API_KEY; value never printed)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+{"message":"API key is not valid. Get an API key at https://the-odds-api.com","error_code":"INVALID_KEY","details_url":"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#invalid-key"}
+
+VERDICT: the provider rejects the key itself (error_code INVALID_KEY). Not a quota (429/OUT_OF_USAGE_CREDITS), not a URL/param fault. Fix is owner-side: replace the key in the dashboards; code cannot fix it.

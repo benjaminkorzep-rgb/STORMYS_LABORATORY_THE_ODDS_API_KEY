@@ -546,3 +546,18 @@ test('healthCheckAll: one row per adapter with Health-tab fields; ids discovered
   assert.equal(byName.nbaOdds.serverOnly, true);
   assert.equal(byName.polymarketNba.serverOnly, false);
 });
+
+// ---- J2.5c-U2: Odds API circuit breaker ----
+import { theOddsApiOdds as toaU2, oddsApiBreaker as obU2, resetOddsApiBreaker as rbU2 } from '../core/adapters/extra.js';
+test('odds api breaker: 401 opens, blocks same key without a request, new key resets; key never in output', async () => {
+  rbU2(); let calls = 0;
+  const f401 = async () => { calls++; return new Response(JSON.stringify({ message: 'API key is not valid.', error_code: 'INVALID_KEY' }), { status: 401, headers: { 'content-type': 'application/json' } }); };
+  const r1 = await toaU2(f401, { apiKey: 'BADKEY123' });
+  assert.equal(r1.ok, false); assert.equal(calls, 1); assert.equal(obU2().open, true); assert.equal(obU2().error, 'INVALID_KEY');
+  const r2 = await toaU2(f401, { apiKey: 'BADKEY123' });
+  assert.equal(calls, 1); assert.equal(r2.skipped, true); assert.match(r2.error, /circuit open/);
+  for (const r of [r1, r2]) assert.ok(!JSON.stringify(r).includes('BADKEY123'));
+  const fOk = async () => { calls++; return new Response('[]', { status: 200, headers: { 'content-type': 'application/json' } }); };
+  const r3 = await toaU2(fOk, { apiKey: 'NEWKEY456' });
+  assert.equal(calls, 2); assert.equal(r3.ok, true); assert.equal(obU2().open, false); rbU2();
+});

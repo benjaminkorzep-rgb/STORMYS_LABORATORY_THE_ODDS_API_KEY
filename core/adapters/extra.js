@@ -701,10 +701,24 @@ export function normalizeOddsApi(d) {
     }),
   }));
 }
+// Circuit breaker (J2.5c-U2): a 401/403 means the provider rejected the key itself (diagnosed 2026-12-25:
+// 401 INVALID_KEY). Auth failures do not heal on retry, so the breaker stays open for that key until the key
+// changes (or the isolate restarts). The key is held only as a non-reversible fingerprint; it is never logged.
+const keyPrint = (k) => { let h = 2166136261; for (const c of String(k)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const oddsBreaker = { openFor: null, status: null, error: null, at: null };
+export const oddsApiBreaker = () => ({ open: oddsBreaker.openFor != null, status: oddsBreaker.status, error: oddsBreaker.error, at: oddsBreaker.at });
+export const resetOddsApiBreaker = () => { oddsBreaker.openFor = null; oddsBreaker.status = null; oddsBreaker.error = null; oddsBreaker.at = null; };
 export async function theOddsApiOdds(f, { apiKey } = {}) {
   const url = oddsApiUrl(apiKey);
   if (!apiKey) return badParams(url.replace(/apiKey=[^&]*/, 'apiKey=***'), 'apiKey required (server-only secret)');
+  const kp = keyPrint(apiKey);
+  if (oddsBreaker.openFor != null && oddsBreaker.openFor !== kp) resetOddsApiBreaker();
+  if (oddsBreaker.openFor === kp) return { ok: false, status: oddsBreaker.status, bytes: 0, ms: 0, host: 'api.the-odds-api.com', url: url.replace(/apiKey=[^&]*/, 'apiKey=***'), data: null, headers: {}, skipped: true, error: `circuit open: key rejected (${oddsBreaker.status}${oddsBreaker.error ? ' ' + oddsBreaker.error : ''}) at ${oddsBreaker.at}; not retried until the key changes`, quota: { remaining: null, used: null } };
   const r = await getJSON(f, url, { headers: JSON_HEADERS });
+  if (r.status === 401 || r.status === 403) {
+    const code = r.data && typeof r.data === 'object' ? r.data.error_code || null : null;
+    Object.assign(oddsBreaker, { openFor: kp, status: r.status, error: code, at: new Date().toISOString() });
+  }
   const quota = { remaining: num(r.headers && r.headers['x-requests-remaining']), used: num(r.headers && r.headers['x-requests-used']) };
   const safeUrl = url.replace(/apiKey=[^&]*/, 'apiKey=***'); // never leak the key into logs/snapshots
   const out = mapResult({ ...r, url: safeUrl }, (d) => ({ games: normalizeOddsApi(d), quota }));
