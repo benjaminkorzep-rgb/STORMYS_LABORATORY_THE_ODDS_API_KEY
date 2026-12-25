@@ -120,6 +120,24 @@ export function waterFill(players, raw, cap, total = REGULATION_MINUTES) {
   return m;
 }
 
+// Hard minutes invariants (J2.5a-U3). Throws — never degrades silently.
+// team sum 240.0 ±0.1; every player ≤ MAX_PLAYER_MINUTES (and ≤ 48); inactive/out and non-roster players get 0.
+export function assertMinutesInvariants(players, m, { total = REGULATION_MINUTES, roster = null, team = '' } = {}) {
+  const ids = new Set(players.map(p => p.id));
+  for (const id of Object.keys(m)) if (!ids.has(id) && m[id] > 0) throw new Error(`minutes invariant: non-roster player ${id} has ${m[id]} min (${team})`);
+  for (const p of players) {
+    const v = m[p.id] || 0;
+    if (!(v >= 0)) throw new Error(`minutes invariant: ${p.id} has invalid minutes ${v} (${team})`);
+    if (v > 48) throw new Error(`minutes invariant: ${p.id} ${v} > 48 (${team})`);
+    if (v > MAX_PLAYER_MINUTES + 1e-9) throw new Error(`minutes invariant: ${p.id} ${v} > ${MAX_PLAYER_MINUTES} (${team})`);
+    if (v > 0 && /^(out|inactive)$/i.test(String(p.status || ''))) throw new Error(`minutes invariant: ${p.id} is ${p.status} but has ${v} min (${team})`);
+    if (v > 0 && roster && !roster.has(p.athleteId ?? p.id)) throw new Error(`minutes invariant: ${p.id} not on roster but has ${v} min (${team})`);
+  }
+  const sum = Math.round(players.reduce((s, p) => s + (m[p.id] || 0), 0) * 10) / 10;
+  if (Math.abs(sum - total) > 0.1) throw new Error(`minutes invariant: team sum ${sum} != ${total} (${team})`);
+  return sum;
+}
+
 // Return-from-absence cap (§5.1): games 1–3 after ≥5 missed → cap prior 26 (wide).
 export function returnCap(p) {
   if ((p.gamesMissed || 0) >= 5) { const back = (p.log || []).filter(r => r.min > 0).length; return 26; }

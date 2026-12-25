@@ -3,7 +3,7 @@
 import { clamp, logit, round, hashSeed } from './math.js';
 import { noVig, spreadToWp, blend, blendPoint, chooseLambda, inferredRange, consensus, LAMBDA_PRIOR } from './market.js';
 import { boxSPM, playerTeamNet, teamRatings, teamPace } from './ratings.js';
-import { availability, normStatus, baselineMinutes, solveTeamMinutes, foulTroubleRisk, blowoutLoss, pBlowout, returnCap } from './minutes.js';
+import { availability, normStatus, baselineMinutes, solveTeamMinutes, waterFill, assertMinutesInvariants, MAX_PLAYER_MINUTES, foulTroubleRisk, blowoutLoss, pBlowout, returnCap } from './minutes.js';
 import { simulate, analytic, MARGIN_SD } from './sim.js';
 import { playerRates, projectPlayer, band, personalSplits } from './players.js';
 import { enumerate, conditional, marketImpliedPlay, entropy } from './scenarios.js';
@@ -126,17 +126,26 @@ export function analyzeGame(input) {
   const playersOut = [];
   for (const [team, mk2, opp] of [[H, 'mH', A], [A, 'mA', H]]) {
     const usgTot = team.prepared.reduce((s, x) => s + x.rates.usg36 * x.base.mean / 36, 0) || 1;
+    // Pass 1: raw expected minutes (scenario mixture + blowout adj). Pass 2: capped water-fill back to 240.0 (J2.5a-U3).
+    const pre = {};
     for (const p of team.prepared) {
       const playing = results.filter(r => (r[mk2][p.id] || 0) > 0); const pt = playing.reduce((t, r) => t + r.prob, 0);
       const minGivenPlay = pt ? playing.reduce((t, r) => t + r.prob / pt * r[mk2][p.id], 0) : 0;
+      const lossFrac = !pt ? 0 : p.starter ? blowoutLoss(mk2 === 'mH' ? marginModel : -marginModel, margSd) : -0.4 * blowoutLoss(marginModel, margSd);
+      pre[p.id] = { playing, pt, minGivenPlay, lossFrac, raw: pt ? Math.max(0, minGivenPlay - lossFrac) : 0 };
+    }
+    const capOf = p => (pre[p.id].pt ? Math.min(MAX_PLAYER_MINUTES, (p.base.p95 || 38) + 4, p.retCap ?? 99) : 0);
+    const filled = waterFill(team.prepared, Object.fromEntries(team.prepared.map(p => [p.id, pre[p.id].raw])), capOf);
+    assertMinutesInvariants(team.prepared, filled, { team: team.abbr });
+    for (const p of team.prepared) {
+      const { playing, pt, minGivenPlay, lossFrac } = pre[p.id];
       // usage redistribution (§5.3 step 5): vacated usage weighted toward primary creators
       const vacated = pt ? playing.reduce((t, r) => { const outUsg = team.prepared.filter(x => !(r[mk2][x.id] > 0)).reduce((s, x) => s + x.rates.usg36 * x.base.mean / 36, 0); return t + r.prob / pt * outUsg; }, 0) : 0;
       const myShare = (p.rates.usg36 ** 1.5) / team.prepared.reduce((s, x) => s + x.rates.usg36 ** 1.5, 0);
       const usageBoost = vacated > 0 ? (vacated * myShare) / Math.max(0.5, p.rates.usg36 * Math.max(1, minGivenPlay) / 36) : 0;
       // blowoutLoss is symmetric in the margin sign; starters lose minutes, bench players gain 0.4× of that.
       // A player who sits in every scenario (pt = 0, e.g. Doubtful/Out fixed at mode) gets no minutes and no band.
-      const lossFrac = !pt ? 0 : p.starter ? blowoutLoss(mk2 === 'mH' ? marginModel : -marginModel, margSd) : -0.4 * blowoutLoss(marginModel, margSd);
-      const minMean = pt ? Math.max(0, minGivenPlay - lossFrac) : 0;
+      const minMean = filled[p.id] || 0;
       const minSd = pt ? Math.max(2.5, (p.base.cv || 0.3) * minMean) : 0;
       const foul = foulTroubleRisk(p.base.pf36, minMean);
       const proj = projectPlayer(p.rates, minMean, { paceFactor: pace / league.pace, usageBoost: Math.min(0.6, usageBoost) });
