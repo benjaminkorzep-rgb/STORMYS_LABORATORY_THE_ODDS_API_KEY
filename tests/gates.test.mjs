@@ -281,3 +281,15 @@ test('rotation guards: balanced slots silent, skewed slots warn', () => {
   assert.deepEqual(w.map(x => x.pos).sort(), ['C', 'G']);
   assert.equal(w.find(x => x.pos === 'C').perSlot, 30);
 });
+
+// ---- J2.5a-U6: stat ceilings truncate and renormalise ----
+import { band as bandU6, STAT_CEILINGS as CEILU6 } from '../core/engine/players.js';
+test('stat ceilings: no band value above pts60 reb30 ast25 3s15 pra85', () => {
+  for (const [k, cap] of Object.entries(CEILU6)) {
+    const b = bandU6(cap * 1.8, k, 6, 40);
+    for (const x of [b.mean, b.p10, b.p90]) assert.ok(x <= cap, `${k} ${x} > ${cap}`);
+    assert.equal(b.ceiling, cap);
+  }
+  const normal = bandU6(20, 'pts', 4, 32);
+  assert.ok(normal.p10 < normal.mean && normal.mean < normal.p90 && normal.p90 < 60);
+});

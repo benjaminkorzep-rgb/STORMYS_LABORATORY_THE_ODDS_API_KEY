@@ -92,7 +92,7 @@
 | J2.5a-U3 hard invariants | DONE | proof.mjs: engineInput+analyzeGame on audit/before-snapshot.json games with snapshot-data daily.json (sha12 5e3b258a4bb1, generatedAt 2026-12-16T18:50:14Z) | 0 | this commit | audit/job25/u3-invariants.json sha12 8e49a942b94e: 3 of 3 games, 6 of 6 teams sum 240.0, max 32.0, 0 Out players with minutes. core/engine/minutes.js assertMinutesInvariants() THROWS on team sum != 240.0 ±0.1, player > 42.0, > 48, Out/Inactive > 0, non-roster > 0. core/engine/index.js post-solve: pass 1 raw = scenario mixture − blowout adj (old :131,:138-139), pass 2 waterFill to 240.0 with caps min(42, p95+4, returnCap), 0 for never-plays; assert before publish. Infeasible team → throw → no analysis → G7 blocks publish (fail closed). |
 | J2.5a-U5 three tests | DONE | `timeout 180 node --test tests/*.test.mjs` | 0 | this commit | tests/gates.test.mjs: sum_equals_240, clamp_holds_after_rescale, inactive_player_gets_zero. Sabotage (sum/42/Out checks disabled) → all 3 red, restored → green. Suite 317/317/0, 11.62 s, out sha12 3b0b0949b18a |
 | J2.5a-U4 rotation guards | DONE | analyzeGame on audit/before-snapshot.json games + suite | 0 | this commit | core/engine/minutes.js rotationWarnings(): G=2 slots, F=2, C=1, warn when per-slot minutes are off 48 ±0.5; published as analysis.minutesWarnings (never throws). audit/job25/u4-rotation.json sha12 6522538ca017: 18 of 18 team-position slots warn on real data — ESPN labels are coarse G/F/C (DAL lists no C), so the guard is informational, not a gate. Test `rotation guards: balanced slots silent, skewed slots warn`. Suite 318/318/0, 12.16 s, out sha12 b05e119f84c7 |
-| J2.5a-U6 snapshot proof + stat ceilings | TODO | | | | |
+| J2.5a-U6 snapshot proof + stat ceilings | DONE | proof.mjs on audit/before-snapshot.json + snapshot-data daily.json sha12 5e3b258a4bb1 | 0 | this commit | audit/job25/u6-minutes-proof.json sha12 6e919dba9a33: per-team minutes per player, **3 of 3 games pass all minutes invariants** (sums 240.0 ×6, max 32.0, 0 Out with minutes), max p90 pts 34.7, PRA 48.7. core/engine/players.js band(): N(mean,s) truncated to [0, ceiling] and renormalised (STAT_CEILINGS pts 60, reb 30, ast 25, fg3m 15, pra 85); band carries ceiling when it binds. Sabotage (cap=Infinity) → test red. Suite 319/319/0, 12.20 s, out sha12 5759a625ed0a. Not a live production snapshot: Worker/KV `latest` is unchanged until the next deploy (D12). |
 | J2.5b confidence | TODO | | | | |
 | J2.5c injuries + market | TODO | | | | |
 | J3 wiring (18, strict order) | LOCKED until J1, J2, J2.5 DONE | | | | |
@@ -125,7 +125,7 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 ## DEFECT LEDGER
 | id | defect | evidence | status |
 |---|---|---|---|
-| D1 | minutes solver distributes 241.5, rescales after 42-min clamp | prior audit; to be reproduced in J2.5a-U1 | OPEN |
+| D1 | minutes solver distributes 241.5, rescales after 42-min clamp | reproduced J2.5a-U1; fixed U2/U3; proof audit/job25/u6-minutes-proof.json | FIXED (in repo; not yet deployed) |
 | D2 | contaminated starters (Naz Reid, Grayson Allen on CHA) | Dec 16 external audit. COUNTER-EVIDENCE in repo data: snapshot-data daily.json (2026-12-16, sha12 5e3b258a4bb1) — ESPN roster for CHA (team id 30, roster call HTTP 200) lists Reid 4396971 and Allen 3135045; their gamelogs (24 and 20 games) match CHA's schedule opponent-by-date 24/24 and 20/20, MIN 0, PHX 0. | DISPUTED: by the repo's roster source of truth they are Charlotte players this season. G3 enforces roster truth by athleteId (fixture a proves a real mismatch blocks); no name is hard-coded and no roster is hand-edited. Settles it: one look at ESPN/NBA.com CHA roster. |
 | D3 | confidence 7.5/100 on unanalysed games | Dec 16 external audit | OPEN (J2.5b) |
 | D4 | flat 70% injury factor | to grep in J2.5c | OPEN |
@@ -145,4 +145,4 @@ File shape: `{ "params": { ... } }` (engine/backtest.mjs:69). Type/unit as the c
 - Gate deploy note: worker changes reach nbalab only after D12 is resolved; Actions path (build-snapshot.mjs) is gated on next run.
 
 ## NEXT UNIT
-J2.5a-U6 stat ceilings (pts <=60, reb <=30, ast <=25, 3s <=15, PRA <=85; truncate and renormalise) + one regenerated per-team minutes proof object.
+J2.5b confidence: print the §7.5 formula (core/engine/confidence.js), then set confidence=null while calibration is UNCALIBRATED (zCalib(null)).

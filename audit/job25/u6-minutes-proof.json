@@ -1,0 +1,477 @@
+{
+ "input": "audit/before-snapshot.json",
+ "games": [
+  {
+   "gameId": "401910130",
+   "matchup": "POR@IND",
+   "teams": {
+    "IND": {
+     "maxPts": 25.3,
+     "maxPra": 34.2,
+     "players": [
+      {
+       "id": "4395712",
+       "status": "Active",
+       "min": 28.8
+      },
+      {
+       "id": "4396909",
+       "status": "Active",
+       "min": 26.4
+      },
+      {
+       "id": "3149673",
+       "status": "Active",
+       "min": 25.1
+      },
+      {
+       "id": "3133603",
+       "status": "Active",
+       "min": 28.1
+      },
+      {
+       "id": "4017837",
+       "status": "Active",
+       "min": 23.1
+      },
+      {
+       "id": "4396993",
+       "status": "Day-To-Day",
+       "min": 22.9
+      },
+      {
+       "id": "4278355",
+       "status": "Active",
+       "min": 19.5
+      },
+      {
+       "id": "4592829",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "2530530",
+       "status": "Active",
+       "min": 16
+      },
+      {
+       "id": "5105854",
+       "status": "Active",
+       "min": 19.5
+      },
+      {
+       "id": "4398207",
+       "status": "Active",
+       "min": 14
+      },
+      {
+       "id": "4433076",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "5106060",
+       "status": "Active",
+       "min": 16.6
+      }
+     ],
+     "sum": 240,
+     "max": 28.8,
+     "outWithMin": 0,
+     "n": 13
+    },
+    "POR": {
+     "maxPts": 34.7,
+     "maxPra": 48.7,
+     "players": [
+      {
+       "id": "4431736",
+       "status": "Active",
+       "min": 28.9
+      },
+      {
+       "id": "4683021",
+       "status": "Active",
+       "min": 29.8
+      },
+      {
+       "id": "4279888",
+       "status": "Active",
+       "min": 30.6
+      },
+      {
+       "id": "6606",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "3995",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "5105565",
+       "status": "Active",
+       "min": 22.9
+      },
+      {
+       "id": "4683678",
+       "status": "Active",
+       "min": 31.4
+      },
+      {
+       "id": "5081727",
+       "status": "Active",
+       "min": 26.1
+      },
+      {
+       "id": "4066211",
+       "status": "Active",
+       "min": 16.6
+      },
+      {
+       "id": "4703889",
+       "status": "Active",
+       "min": 25.9
+      },
+      {
+       "id": "4578893",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4706557",
+       "status": "Active",
+       "min": 16
+      },
+      {
+       "id": "4066399",
+       "status": "Active",
+       "min": 11.8
+      }
+     ],
+     "sum": 240,
+     "max": 31.4,
+     "outWithMin": 0,
+     "n": 13
+    }
+   },
+   "pass": true
+  },
+  {
+   "gameId": "401910131",
+   "matchup": "DAL@PHI",
+   "teams": {
+    "PHI": {
+     "maxPts": 29.7,
+     "maxPra": 39,
+     "players": [
+      {
+       "id": "5124612",
+       "status": "Active",
+       "min": 28.9
+      },
+      {
+       "id": "4431678",
+       "status": "Active",
+       "min": 30
+      },
+      {
+       "id": "1966",
+       "status": "Active",
+       "min": 27.7
+      },
+      {
+       "id": "3059318",
+       "status": "Active",
+       "min": 26
+      },
+      {
+       "id": "3917376",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "3912848",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "2581018",
+       "status": "Active",
+       "min": 25.9
+      },
+      {
+       "id": "4351851",
+       "status": "Active",
+       "min": 22.7
+      },
+      {
+       "id": "4870562",
+       "status": "Active",
+       "min": 20.8
+      },
+      {
+       "id": "5105637",
+       "status": "Active",
+       "min": 17.7
+      },
+      {
+       "id": "4432446",
+       "status": "Active",
+       "min": 18.9
+      },
+      {
+       "id": "4711297",
+       "status": "Active",
+       "min": 11.6
+      },
+      {
+       "id": "5099752",
+       "status": "Active",
+       "min": 9.8
+      }
+     ],
+     "sum": 240,
+     "max": 30,
+     "outWithMin": 0,
+     "n": 13
+    },
+    "DAL": {
+     "maxPts": 32.4,
+     "maxPra": 46.2,
+     "players": [
+      {
+       "id": "5041939",
+       "status": "Active",
+       "min": 32
+      },
+      {
+       "id": "6442",
+       "status": "Active",
+       "min": 28
+      },
+      {
+       "id": "4278078",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4278049",
+       "status": "Active",
+       "min": 24.2
+      },
+      {
+       "id": "5211175",
+       "status": "Active",
+       "min": 24.1
+      },
+      {
+       "id": "3138160",
+       "status": "Active",
+       "min": 22.8
+      },
+      {
+       "id": "4873153",
+       "status": "Active",
+       "min": 19.5
+      },
+      {
+       "id": "4278594",
+       "status": "Active",
+       "min": 21.8
+      },
+      {
+       "id": "4593125",
+       "status": "Active",
+       "min": 17.5
+      },
+      {
+       "id": "4432582",
+       "status": "Active",
+       "min": 16.6
+      },
+      {
+       "id": "4896372",
+       "status": "Active",
+       "min": 15.6
+      },
+      {
+       "id": "5279129",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "5148538",
+       "status": "Active",
+       "min": 17.9
+      }
+     ],
+     "sum": 240,
+     "max": 32,
+     "outWithMin": 0,
+     "n": 13
+    }
+   },
+   "pass": true
+  },
+  {
+   "gameId": "401910132",
+   "matchup": "ATL@DEN",
+   "teams": {
+    "DEN": {
+     "maxPts": 27.2,
+     "maxPra": 42.1,
+     "players": [
+      {
+       "id": "3112335",
+       "status": "Active",
+       "min": 29.4
+      },
+      {
+       "id": "3936299",
+       "status": "Active",
+       "min": 29.3
+      },
+      {
+       "id": "4431767",
+       "status": "Active",
+       "min": 26.9
+      },
+      {
+       "id": "3064290",
+       "status": "Active",
+       "min": 23
+      },
+      {
+       "id": "3138196",
+       "status": "Active",
+       "min": 23.6
+      },
+      {
+       "id": "3978",
+       "status": "Active",
+       "min": 20.6
+      },
+      {
+       "id": "4698719",
+       "status": "Active",
+       "min": 19.1
+      },
+      {
+       "id": "4432181",
+       "status": "Active",
+       "min": 17.3
+      },
+      {
+       "id": "4592427",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4433629",
+       "status": "Active",
+       "min": 14.2
+      },
+      {
+       "id": "4277848",
+       "status": "Active",
+       "min": 13.2
+      },
+      {
+       "id": "4565698",
+       "status": "Active",
+       "min": 14.8
+      },
+      {
+       "id": "3135046",
+       "status": "Active",
+       "min": 8.6
+      }
+     ],
+     "sum": 240,
+     "max": 29.4,
+     "outWithMin": 0,
+     "n": 13
+    },
+    "ATL": {
+     "maxPts": 28.2,
+     "maxPra": 41.8,
+     "players": [
+      {
+       "id": "4869342",
+       "status": "Active",
+       "min": 28.4
+      },
+      {
+       "id": "4278039",
+       "status": "Active",
+       "min": 26.3
+      },
+      {
+       "id": "4431680",
+       "status": "Active",
+       "min": 27.3
+      },
+      {
+       "id": "5149077",
+       "status": "Active",
+       "min": 26.1
+      },
+      {
+       "id": "4701230",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4397183",
+       "status": "Active",
+       "min": 28.3
+      },
+      {
+       "id": "2490149",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4397020",
+       "status": "Active",
+       "min": 25.6
+      },
+      {
+       "id": "4280151",
+       "status": "Active",
+       "min": 17.5
+      },
+      {
+       "id": "5106262",
+       "status": "Active",
+       "min": 18
+      },
+      {
+       "id": "3146557",
+       "status": "Active",
+       "min": 14.7
+      },
+      {
+       "id": "4873201",
+       "status": "Out",
+       "min": 0
+      },
+      {
+       "id": "4684443",
+       "status": "Active",
+       "min": 27.8
+      }
+     ],
+     "sum": 240,
+     "max": 28.4,
+     "outWithMin": 0,
+     "n": 13
+    }
+   },
+   "pass": true
+  }
+ ],
+ "gamesPassing": "3 of 3"
+}

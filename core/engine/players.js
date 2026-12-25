@@ -1,5 +1,5 @@
 // APPENDIX B §7 — shrunk per-minute rates, usage redistribution, stat construction, distributions, displayed splits.
-import { ewmaPair, pad, normInv, clamp } from './math.js';
+import { ewmaPair, pad, normInv, normCdf, clamp } from './math.js';
 import { HALF_LIFE } from './ratings.js';
 
 // Padding constants K (§7.1). Only 3P% (~240 3PA) is sourced; the rest are starting guesses to fit.
@@ -62,10 +62,22 @@ export function projectPlayer(rates, minutes, { paceFactor = 1, usageBoost = 0, 
 
 // Negative-binomial-ish 10–90 bands with variance from minutes uncertainty (§7.3); dispersion phi priors.
 const PHI = { pts: 1.6, reb: 1.4, ast: 1.5, fg3m: 1.3, pra: 1.7 };
+// Single-game stat ceilings (J2.5a-U6). The band is a normal N(mean, s) truncated to [0, ceiling] and renormalised:
+// mean and p10/p90 are those of the truncated distribution, so no published value can exceed the ceiling.
+export const STAT_CEILINGS = { pts: 60, reb: 30, ast: 25, fg3m: 15, pra: 85 };
+const normPdf = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+export function truncNormal(mu, s, lo, hi) {
+  if (!(s > 0)) { const m = clamp(mu, lo, hi); return { mean: m, q: () => m }; }
+  const a = (lo - mu) / s, b = (hi - mu) / s; const Fa = normCdf(a), Fb = normCdf(b), Z = Fb - Fa;
+  if (!(Z > 1e-12)) { const m = mu > hi ? hi : lo; return { mean: m, q: () => m }; }
+  const mean = mu + s * (normPdf(a) - normPdf(b)) / Z;
+  return { mean: clamp(mean, lo, hi), q: u => clamp(mu + s * normInv(clamp(Fa + u * Z, 1e-12, 1 - 1e-12)), lo, hi) };
+}
 export function band(mean, key, minSd, minMean) {
   if (!(mean > 0)) return { mean: 0, p10: 0, p90: 0 };
   const rate = minMean > 0 ? mean / minMean : 0;
   const v = PHI[key] * mean + (rate * minSd) ** 2;
-  const s = Math.sqrt(v); const z = normInv(0.9);
-  return { mean: Math.round(mean * 10) / 10, p10: Math.round(clamp(mean - z * s, 0, 999) * 10) / 10, p90: Math.round((mean + z * s) * 10) / 10 };
+  const s = Math.sqrt(v); const cap = STAT_CEILINGS[key] ?? Infinity;
+  const t = truncNormal(mean, s, 0, cap); const r1 = x => Math.round(x * 10) / 10;
+  return { mean: r1(t.mean), p10: r1(t.q(0.1)), p90: r1(t.q(0.9)), ...(mean + normInv(0.9) * s > cap ? { ceiling: cap } : {}) };
 }
