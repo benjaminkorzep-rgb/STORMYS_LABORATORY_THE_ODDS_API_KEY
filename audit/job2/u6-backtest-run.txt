@@ -1,0 +1,7 @@
+[backtest] 2019-20: 1143 games
+[backtest] 2020-21: 1171 games
+[backtest] 2021-22: 1323 games
+[backtest] 2022-23: 1320 games
+[backtest] 2023-24: 1319 games
+[backtest] 2024-25: 1321 games
+[backtest] wrote backtest-results.json (7597 games)

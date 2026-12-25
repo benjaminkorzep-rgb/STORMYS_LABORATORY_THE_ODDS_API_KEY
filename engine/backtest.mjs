@@ -352,7 +352,88 @@ async function appendResiduals(engineDir, recs) {
   await writeFile(p, JSON.stringify(cur));
 }
 
+// ================================================================ J2-U4: derive params.prior.json (rule b: deterministic from in-repo data)
+// 9 fields are copied from repo code (cited); 9 are estimated from the TUNE seasons only (never freeze/score), each by a
+// fixed closed-form estimator. ptsPadGames and homeRatePseudo use empirical-Bayes method of moments (signal/noise),
+// the same shrinkage logic as core/engine/v2/shooting.js K = noise/signal. Output carries the sha256 of every input file.
+const meanOf = a => a.reduce((x, y) => x + y, 0) / a.length;
+const varOf = a => { const m = meanOf(a); return a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1); };
+export const CODE_PRIORS = Object.freeze({
+  priorSd: { v: 4.0, src: 'core/engine/ratings.js:33 kalmanTeam default priorSd' },
+  kalmanTau: { v: 0.8, src: 'core/engine/ratings.js:33 kalmanTeam default tau' },
+  obsSd: { v: 13.5, src: 'core/engine/ratings.js:33 kalmanTeam default obsSd' },
+  poss: { v: 99, src: 'core/engine/ratings.js:33 kalmanTeam default poss' },
+  eloK: { v: 20, src: 'core/engine/ratings.js:62 elo K' },
+  eloHome: { v: 62, src: 'core/engine/ratings.js:62 elo home' },
+  lambda: { v: 0.10, src: 'core/engine/market.js:4 LAMBDA_PRIOR' },
+  ptsHalfLife: { v: 31, src: 'core/engine/ratings.js:5 HALF_LIFE.pts' },
+  flaggedHcaWeight: { v: 0.5, src: 'engine/backfill.mjs:28 protocol comment' },
+});
+export async function derivePriorParams({ dir = CACHE_DIR, engineDir = ENGINE_DIR } = {}) {
+  const tune = SEASONS.filter(x => x.role === 'tune'); const files = []; const games = [];
+  for (const S of tune) for (const d of seasonDates(S, S.end)) {
+    const pth = datePath(d, dir); if (!existsSync(pth)) continue;
+    const buf = await readFile(pth); files.push(`${pth.slice(pth.indexOf('data-cache'))}:${createHash('sha256').update(buf).digest('hex')}`);
+    for (const e of eventsOf(JSON.parse(buf))) games.push({ season: S.season, date: d, h: abbr(e.home.abbr), a: abbr(e.away.abbr), hs: +e.home.score, as: +e.away.score, neutral: !!e.neutral, flagged: !!S.flagged && d >= (S.flagFrom || S.start) });
+  }
+  if (games.length < 1000) throw new Error(`derivePriorParams: only ${games.length} tune games cached`);
+  const base = games.filter(g => !g.neutral && !g.flagged);
+  const margins = base.map(g => g.hs - g.as);
+  const hca = meanOf(margins);
+  const marginSd = Math.sqrt(varOf(margins));
+  const totalSd = Math.sqrt(varOf(base.map(g => g.hs + g.as)));
+  const leaguePtsPrior = meanOf(games.flatMap(g => [g.hs, g.as]));
+  const homeRatePrior = base.filter(g => g.hs > g.as).length / base.length;
+  // b2b: mean residual (margin − hca) in games where exactly one side played the previous calendar day, signed to home-on-b2b.
+  const last = {}; const b2bRes = [];
+  for (const g of [...games].sort((x, y) => (x.date < y.date ? -1 : 1))) {
+    const prev = addDays(g.date, -1); const hb = last[g.season + g.h] === prev, ab = last[g.season + g.a] === prev;
+    if (!g.neutral && !g.flagged && hb !== ab) b2bRes.push((g.hs - g.as - hca) * (hb ? 1 : -1));
+    last[g.season + g.h] = g.date; last[g.season + g.a] = g.date;
+  }
+  const b2b = meanOf(b2bRes);
+  // per team-season aggregates
+  const ts = {};
+  for (const g of games) for (const [t, pf, pa, home] of [[g.h, g.hs, g.as, true], [g.a, g.as, g.hs, false]]) {
+    const k = g.season + '|' + t; const r = (ts[k] ||= { season: g.season, team: t, pts: [], net: [], hw: 0, hn: 0 });
+    r.pts.push(pf); r.net.push(pf - pa); if (home && !g.neutral && !g.flagged) { r.hn++; if (pf > pa) r.hw++; }
+  }
+  const rows = Object.values(ts);
+  // carryover: OLS slope of a team's season mean net on its previous season's mean net, clamped to [0,1].
+  const pairs = []; const order = tune.map(x => x.season);
+  for (const r of rows) { const i = order.indexOf(r.season); const p = i > 0 && ts[order[i - 1] + '|' + r.team]; if (p) pairs.push([meanOf(p.net), meanOf(r.net)]); }
+  const mx = meanOf(pairs.map(q => q[0])), my = meanOf(pairs.map(q => q[1]));
+  const carryover = clampU(pairs.reduce((s, [x, y]) => s + (x - mx) * (y - my), 0) / pairs.reduce((s, [x]) => s + (x - mx) ** 2, 0));
+  // ptsPadGames: K = within-team per-game variance / between-team true variance of team points means.
+  const within = meanOf(rows.map(r => varOf(r.pts))); const nBar = meanOf(rows.map(r => r.pts.length));
+  const betweenTrue = varOf(rows.map(r => meanOf(r.pts))) - within / nBar;
+  const ptsPadGames = betweenTrue > 0 ? within / betweenTrue : NaN;
+  // homeRatePseudo: beta-binomial MoM: tau² = var(p_i) − mean(μ(1−μ)/n_i); pseudo = μ(1−μ)/tau² − 1.
+  const hr = rows.filter(r => r.hn >= 10); const mu = homeRatePrior;
+  const tau2 = varOf(hr.map(r => r.hw / r.hn)) - meanOf(hr.map(r => mu * (1 - mu) / r.hn));
+  const homeRatePseudo = tau2 > 0 ? mu * (1 - mu) / tau2 - 1 : NaN;
+  const est = { hca, marginSd, totalSd, leaguePtsPrior, homeRatePrior, b2b, carryover, ptsPadGames, homeRatePseudo };
+  const r4 = x => Math.round(x * 1e4) / 1e4;
+  const params = { ...Object.fromEntries(Object.entries(CODE_PRIORS).map(([k, o]) => [k, o.v])), ...Object.fromEntries(Object.entries(est).map(([k, v]) => [k, r4(v)])) };
+  const bad = PRIOR_FIELDS.filter(k => !Number.isFinite(params[k]));
+  if (bad.length) throw new Error(`derivePriorParams: non-finite ${bad.join(', ')}`);
+  files.sort();
+  return { params, provenance: { fitted: true, method: 'J2-U4 deterministic derivation from tune seasons (engine/backtest.mjs derivePriorParams)', tuneSeasons: order, nGames: games.length, nBaseGames: base.length, nTeamSeasons: rows.length,
+    inputsSha256: createHash('sha256').update(files.join('\n')).digest('hex'), nFiles: files.length,
+    sources: { ...Object.fromEntries(Object.entries(CODE_PRIORS).map(([k, o]) => [k, o.src])),
+      hca: 'mean home margin, non-neutral non-flagged', marginSd: 'sd of home margin (same games)', totalSd: 'sd of game total (same games)', leaguePtsPrior: 'mean team points, all tune games',
+      homeRatePrior: 'home win share (same games)', b2b: 'mean (margin − hca) signed to the b2b side, games with exactly one side on a b2b (previous calendar day)',
+      carryover: 'OLS slope of season mean net on previous season mean net, clamped [0,1]', ptsPadGames: 'empirical Bayes: within-team per-game pts variance / (var of team-season pts means − within/n̄)',
+      homeRatePseudo: 'beta-binomial method of moments over team-season home records (n ≥ 10): μ(1−μ)/τ² − 1' } } };
+}
+const clampU = x => Math.min(1, Math.max(0, x));
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes('--derive-prior')) {
+    derivePriorParams().then(async rec => { await writeFile(join(ENGINE_DIR, 'params.prior.json'), JSON.stringify(rec, null, 1) + '\n'); console.log(JSON.stringify(rec.params)); })
+      .catch(e => { console.error(`[derive] ${e.message}`); process.exit(1); });
+  } else {
   const mode = process.argv.includes('--score') ? 'score' : process.argv.includes('--freeze') ? 'freeze' : 'run';
   runBacktest({ mode }).catch(e => { console.error(`[backtest] ${e.name}: ${e.message}`); process.exit(e instanceof FreezeError ? 2 : 1); });
+  }
 }

@@ -1,1 +1,1 @@
-{"status":"BLOCKED","exit":1,"reason":"engine/params.prior.json missing","at":"2026-12-25T16:33:05Z","sha":"b132b0512286965c806acb67f0acd13b656a88b1"}
+{"status":"PASS","exit":0,"reason":"backtest exit 0 (local run, run mode; audit/job2/u6-backtest-run.txt)","at":"2026-12-25T23:54:30Z","sha":"313b1dd7addafc328cb260b892f1c60b37468b90"}

@@ -1,0 +1,58 @@
+{
+ "params": {
+  "priorSd": 4,
+  "kalmanTau": 0.8,
+  "obsSd": 13.5,
+  "poss": 99,
+  "eloK": 20,
+  "eloHome": 62,
+  "lambda": 0.1,
+  "ptsHalfLife": 31,
+  "flaggedHcaWeight": 0.5,
+  "hca": 2.257,
+  "marginSd": 14.7781,
+  "totalSd": 20.3686,
+  "leaguePtsPrior": 112.4128,
+  "homeRatePrior": 0.5577,
+  "b2b": -2.5837,
+  "carryover": 0.5129,
+  "ptsPadGames": 11.6637,
+  "homeRatePseudo": 9.7916
+ },
+ "provenance": {
+  "fitted": true,
+  "method": "J2-U4 deterministic derivation from tune seasons (engine/backtest.mjs derivePriorParams)",
+  "tuneSeasons": [
+   "2019-20",
+   "2020-21",
+   "2021-22",
+   "2022-23",
+   "2023-24"
+  ],
+  "nGames": 6276,
+  "nBaseGames": 4926,
+  "nTeamSeasons": 150,
+  "inputsSha256": "63834230f9ab70577e9f8a590aa9b80259b44292c19f61aeb9c5922a76e33eca",
+  "nFiles": 1301,
+  "sources": {
+   "priorSd": "core/engine/ratings.js:33 kalmanTeam default priorSd",
+   "kalmanTau": "core/engine/ratings.js:33 kalmanTeam default tau",
+   "obsSd": "core/engine/ratings.js:33 kalmanTeam default obsSd",
+   "poss": "core/engine/ratings.js:33 kalmanTeam default poss",
+   "eloK": "core/engine/ratings.js:62 elo K",
+   "eloHome": "core/engine/ratings.js:62 elo home",
+   "lambda": "core/engine/market.js:4 LAMBDA_PRIOR",
+   "ptsHalfLife": "core/engine/ratings.js:5 HALF_LIFE.pts",
+   "flaggedHcaWeight": "engine/backfill.mjs:28 protocol comment",
+   "hca": "mean home margin, non-neutral non-flagged",
+   "marginSd": "sd of home margin (same games)",
+   "totalSd": "sd of game total (same games)",
+   "leaguePtsPrior": "mean team points, all tune games",
+   "homeRatePrior": "home win share (same games)",
+   "b2b": "mean (margin − hca) signed to the b2b side, games with exactly one side on a b2b (previous calendar day)",
+   "carryover": "OLS slope of season mean net on previous season mean net, clamped [0,1]",
+   "ptsPadGames": "empirical Bayes: within-team per-game pts variance / (var of team-season pts means − within/n̄)",
+   "homeRatePseudo": "beta-binomial method of moments over team-season home records (n ≥ 10): μ(1−μ)/τ² − 1"
+  }
+ }
+}

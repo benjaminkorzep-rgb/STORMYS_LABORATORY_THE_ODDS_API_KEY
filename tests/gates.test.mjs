@@ -333,3 +333,15 @@ test('noVig is proportional for every price, including favourites above 75%', ()
   }
   assert.ok(Math.abs(nvU3(-400, 320).p - 0.8 / (0.8 + 100 / 420)) < 1e-12);
 });
+
+// ---- J2-U4: params.prior.json is derived deterministically from in-repo tune data and passes the fail-closed loader ----
+import { derivePriorParams as dppU4, loadPriorParams as lppU4, PRIOR_FIELDS as PFU4 } from '../engine/backtest.mjs';
+test('derived prior params: deterministic, all 18 fields finite, equals committed params.prior.json', async () => {
+  const a = await dppU4(), b = await dppU4();
+  assert.deepEqual(a, b);
+  assert.equal(PFU4.length, 18); for (const k of PFU4) assert.ok(Number.isFinite(a.params[k]), k);
+  assert.equal(a.provenance.fitted, true); assert.match(a.provenance.inputsSha256, /^[0-9a-f]{64}$/);
+  const committed = JSON.parse(readFileSync(new URL('../engine/params.prior.json', import.meta.url), 'utf8'));
+  assert.deepEqual(committed, a);
+  assert.deepEqual(lppU4(), a.params);
+});
