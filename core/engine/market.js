@@ -29,13 +29,14 @@ export function noVigShin(pH, pA) {
   for (let i = 0; i < 80; i++) { const z = (lo + hi) / 2; (shinP(pH, z) + shinP(pA, z) > 1) ? (lo = z) : (hi = z); }
   const z = (lo + hi) / 2; return shinP(pH, z);
 }
-// Choose method: Shin for long favorites (any side > 75%), else multiplicative (APPENDIX B §4.3).
+// noVig: proportional de-vig (J2.5c-U3). Previously Shin for long favourites (>75%), else proportional.
 export function noVig(mlHome, mlAway) {
   const pH = americanToProb(mlHome), pA = americanToProb(mlAway);
   if (pH == null || pA == null) return { p: null, hold: null, method: null };
   const hold = pH + pA - 1;
-  const long = Math.max(pH, pA) > 0.75;
-  return { p: long ? noVigShin(pH, pA) : noVigMultiplicative(pH, pA), hold, method: long ? 'shin' : 'multiplicative' };
+  // J2.5c-U3: proportional de-vig everywhere (p/(pH+pA)). Shin/power stay exported for comparison only; the
+  // Shin switch for long favourites was an uncalibrated choice (no backtest picked it).
+  return { p: noVigMultiplicative(pH, pA), hold, method: 'proportional' };
 }
 // Spread → home win probability under N(-spreadHome, sd).
 export const spreadToWp = (spreadHome, sd = MARGIN_SD_PRIOR) => (spreadHome == null ? null : normCdf(-spreadHome / sd));

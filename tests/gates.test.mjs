@@ -323,3 +323,13 @@ test('confidence withheld while UNCALIBRATED, graded once ECE is supplied', () =
   const [c] = realGames({ calibration: { ece: 0.02 } });
   assert.equal(c.confidenceStatus.status, 'CALIBRATED'); assert.ok(Number.isFinite(c.confidence.score)); assert.match(c.confidence.grade, /^[ABCD]$/);
 });
+
+// ---- J2.5c-U3: proportional no-vig everywhere (incl. long favourites) ----
+import { noVig as nvU3 } from '../core/engine/market.js';
+test('noVig is proportional for every price, including favourites above 75%', () => {
+  for (const [h, a] of [[-400, 320], [109, -129], [-299, 243], [-1000, 650]]) {
+    const ph = h < 0 ? -h / (-h + 100) : 100 / (h + 100), pa = a < 0 ? -a / (-a + 100) : 100 / (a + 100);
+    const r = nvU3(h, a); assert.equal(r.method, 'proportional'); assert.ok(Math.abs(r.p - ph / (ph + pa)) < 1e-12, `${h}/${a}`);
+  }
+  assert.ok(Math.abs(nvU3(-400, 320).p - 0.8 / (0.8 + 100 / 420)) < 1e-12);
+});
