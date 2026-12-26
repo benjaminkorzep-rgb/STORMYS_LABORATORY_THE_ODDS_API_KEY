@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-25T23:57:47.602Z",
+ "updatedAt": "2026-12-26T00:18:21.037Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -18150,42 +18150,42 @@
    "decimalPrice": 1.8621,
    "pMarket": 0.508,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "558b28738cc6d205": {
-   "decimalPrice": 1.8197,
-   "pMarket": 0.5205,
+   "decimalPrice": 1.7874,
+   "pMarket": 0.5306,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "76ffca96d60153dc": {
-   "decimalPrice": 1.7299,
-   "pMarket": 0.5489,
+   "decimalPrice": 1.7353,
+   "pMarket": 0.5468,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "0b0c1532000c7155": {
    "decimalPrice": 1.8264,
    "pMarket": 0.5182,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "9902d43503667342": {
-   "decimalPrice": 1.8475,
-   "pMarket": 0.5114,
+   "decimalPrice": 1.8772,
+   "pMarket": 0.5023,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "898bcc9f98dd46d5": {
-   "decimalPrice": 1.8065,
-   "pMarket": 0.5238,
+   "decimalPrice": 1.8475,
+   "pMarket": 0.5114,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "612ce26e85de46ea": {
@@ -18199,154 +18199,154 @@
    "decimalPrice": 1.8475,
    "pMarket": 0.5114,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "768b39857c67e638": {
-   "decimalPrice": 1.7407,
-   "pMarket": 0.5423,
+   "decimalPrice": 1.7143,
+   "pMarket": 0.5518,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "7810c249e609fec5": {
-   "decimalPrice": 1.6944,
-   "pMarket": 0.5589,
+   "decimalPrice": 1.6993,
+   "pMarket": 0.5569,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "5ba258d0c3b66914": {
-   "decimalPrice": 1.7246,
-   "pMarket": 0.5476,
+   "decimalPrice": 1.7519,
+   "pMarket": 0.5379,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "3856d2142271f211": {
-   "decimalPrice": 1.6579,
-   "pMarket": 0.5714,
+   "decimalPrice": 1.6849,
+   "pMarket": 0.5607,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "9206b5c7b29493cc": {
-   "decimalPrice": 1.8403,
-   "pMarket": 0.509,
+   "decimalPrice": 1.8264,
+   "pMarket": 0.5146,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "1ad06e45f5a9df93": {
-   "decimalPrice": 1.8065,
-   "pMarket": 0.5202,
+   "decimalPrice": 1.8403,
+   "pMarket": 0.5101,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "66d25d5dc979d1f5": {
    "decimalPrice": 1.8333,
    "pMarket": 0.5124,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "1fdc99a844f26647": {
    "decimalPrice": 1.8333,
    "pMarket": 0.5112,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "6e0a0b2eadab4f48": {
    "decimalPrice": 1.6135,
    "pMarket": 0.5887,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "6acc6f4fd23e28b6": {
-   "decimalPrice": 1.6711,
-   "pMarket": 0.5667,
+   "decimalPrice": 1.6944,
+   "pMarket": 0.5578,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "629379dbede0ecbf": {
-   "decimalPrice": 1.7143,
-   "pMarket": 0.5507,
+   "decimalPrice": 1.7519,
+   "pMarket": 0.5379,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "83227c5adfaeeba5": {
    "decimalPrice": 1.6623,
    "pMarket": 0.5695,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "9f8d809ccec4fbea": {
    "decimalPrice": 1.7813,
    "pMarket": 0.528,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "f607e9b4b23e2ad5": {
-   "decimalPrice": 1.6993,
-   "pMarket": 0.5558,
+   "decimalPrice": 1.7353,
+   "pMarket": 0.5433,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "b4e51ad88b8bcf57": {
-   "decimalPrice": 1.5236,
-   "pMarket": 0.6275,
+   "decimalPrice": 1.5348,
+   "pMarket": 0.6224,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "78a384433f3b3072": {
-   "decimalPrice": 1.8621,
-   "pMarket": 0.5034,
+   "decimalPrice": 1.8403,
+   "pMarket": 0.509,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "1d8573740bc8231f": {
-   "decimalPrice": 1.6329,
-   "pMarket": 0.5816,
+   "decimalPrice": 1.6993,
+   "pMarket": 0.5558,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "f98160bd292329b5": {
    "decimalPrice": 1.7752,
    "pMarket": 0.5302,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "04aadd8b870bc5a1": {
-   "decimalPrice": 1.7874,
-   "pMarket": 0.5257,
+   "decimalPrice": 1.7813,
+   "pMarket": 0.528,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "fbc9d69302d70ab0": {
-   "decimalPrice": 1.8475,
-   "pMarket": 0.5079,
+   "decimalPrice": 1.8197,
+   "pMarket": 0.5169,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "a1cde18a08ef5f1f": {
    "decimalPrice": 1.8621,
    "pMarket": 0.5034,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "79945d236abf1484": {
@@ -18371,178 +18371,178 @@
    "book": "ESPN BET"
   },
   "85e6bc74d095e2d4": {
-   "decimalPrice": 1.8621,
-   "pMarket": 0.5022,
+   "decimalPrice": 1.8547,
+   "pMarket": 0.5056,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "b69ba7eed8233417": {
    "decimalPrice": 1.8264,
    "pMarket": 0.5182,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "214de720bb9b1dfa": {
    "decimalPrice": 1.8621,
    "pMarket": 0.5068,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "71931bd565fc6783": {
    "decimalPrice": 1.8403,
    "pMarket": 0.5136,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "96050e6d835f5772": {
    "decimalPrice": 1.8264,
    "pMarket": 0.5182,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "851eddce6b686153": {
    "decimalPrice": 1.7692,
    "pMarket": 0.5361,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "076280695a3a683d": {
    "decimalPrice": 1.7874,
    "pMarket": 0.5294,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "57a4c72ecf9ed244": {
    "decimalPrice": 1.8621,
    "pMarket": 0.5068,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "866e49a11c63a22e": {
    "decimalPrice": 1.8547,
    "pMarket": 0.5091,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "f23b07708e5d65f8": {
    "decimalPrice": 1.7407,
    "pMarket": 0.5423,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "a57af5fe53bff8e7": {
    "decimalPrice": 1.7194,
    "pMarket": 0.5497,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "3879292132dbb9fb": {
    "decimalPrice": 1.7874,
    "pMarket": 0.5269,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "e9b02d99c6641922": {
    "decimalPrice": 1.6897,
    "pMarket": 0.5598,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "09522964d9c88f7a": {
    "decimalPrice": 1.7194,
    "pMarket": 0.5497,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "8b335ef8d5cb225f": {
    "decimalPrice": 1.8696,
    "pMarket": 0.5,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "41d826374644c5b4": {
    "decimalPrice": 1.6897,
    "pMarket": 0.5598,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "5ce0363f1a30c9dd": {
    "decimalPrice": 1.6211,
    "pMarket": 0.5861,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "1c2b3be565b77577": {
    "decimalPrice": 1.7042,
    "pMarket": 0.5548,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "25c783a59a774771": {
    "decimalPrice": 1.6211,
    "pMarket": 0.5861,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "debf2db526b4b2a6": {
    "decimalPrice": 1.8403,
    "pMarket": 0.509,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "a5c17da7b9a213a4": {
    "decimalPrice": 1.4425,
    "pMarket": 0.6662,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "361f5856d307c3af": {
    "decimalPrice": 1.7576,
    "pMarket": 0.5369,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "fd073c1bb5beb4ee": {
    "decimalPrice": 1.8197,
    "pMarket": 0.5157,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "7fae83a467d3dc5e": {
    "decimalPrice": 1.8547,
    "pMarket": 0.5056,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   },
   "30ad072a681f37ce": {
    "decimalPrice": 1.7813,
    "pMarket": 0.528,
    "sidesLabelled": false,
-   "at": "2026-12-25T23:57:47.602Z",
+   "at": "2026-12-26T00:18:21.037Z",
    "book": "ESPN BET"
   }
  },
@@ -21416,6 +21416,18 @@
    "added": 57,
    "skipped": {
     "held:minutes": 30,
+    "held:noSource": 2,
+    "noEdge": 14,
+    "held:status": 10
+   }
+  },
+  {
+   "at": "2026-12-26T00:18:21.037Z",
+   "op": "lock",
+   "added": 0,
+   "skipped": {
+    "held:minutes": 30,
+    "alreadyLocked": 57,
     "held:noSource": 2,
     "noEdge": 14,
     "held:status": 10
