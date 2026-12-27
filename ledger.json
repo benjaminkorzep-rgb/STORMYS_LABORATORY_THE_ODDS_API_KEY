@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-26T22:12:10.263Z",
+ "updatedAt": "2026-12-27T01:42:54.863Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -20708,6 +20708,35 @@
    "ev": 0.238,
    "sidesLabelled": false,
    "hash": "db7eff6d7c229e990794016e9219826e1024fa26804aeeec1f72f68dfc7d91c3"
+  },
+  {
+   "id": "ab203db3295b85ae",
+   "snapshotId": "2026-12-27T01:42:51.208Z",
+   "league": "NBA",
+   "gameId": "401910194",
+   "startUtc": "2026-12-27T03:30:00.000Z",
+   "playerId": "3064290",
+   "player": "Aaron Gordon",
+   "team": "LAC",
+   "market": "ast",
+   "side": "over",
+   "line": 2.5,
+   "decimalPrice": 1.6623,
+   "otherDecimalPrice": 2.14,
+   "book": "ESPN BET",
+   "source": "espn.propBets",
+   "fetchedUtc": "2026-12-27T01:42:55.278Z",
+   "asOfUtc": "2026-12-27T01:42:51.208Z",
+   "confirmedUtc": "2026-12-27T01:42:54.863Z",
+   "modelVersion": "1.0.0-priors",
+   "pModel": 0.6121,
+   "pMarket": 0.5695,
+   "pActive": 0.995,
+   "oppMean": 27.7,
+   "edge": 0.0426,
+   "ev": 0.0175,
+   "sidesLabelled": false,
+   "hash": "93b74c4ea593619cfe6a94c3eb19836b81e20ca98b12a1023719e3985bfcf5a1"
   }
  ],
  "closes": {
@@ -25500,10 +25529,10 @@
    "book": "ESPN BET"
   },
   "21c26354a64a8500": {
-   "decimalPrice": 1.8333,
-   "pMarket": 0.5159,
+   "decimalPrice": 1.8197,
+   "pMarket": 0.5205,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "4ef5c501a11d6b72": {
@@ -25514,171 +25543,171 @@
    "book": "ESPN BET"
   },
   "e82db3dd2ba30324": {
-   "decimalPrice": 1.8333,
-   "pMarket": 0.5147,
+   "decimalPrice": 1.8621,
+   "pMarket": 0.5068,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "e667f20820a84819": {
    "decimalPrice": 1.8696,
    "pMarket": 0.5045,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "c47359c817d82d2c": {
    "decimalPrice": 1.8547,
    "pMarket": 0.5091,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "9be2b62101625e46": {
    "decimalPrice": 1.8333,
    "pMarket": 0.5159,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "98be17c1c0854b55": {
-   "decimalPrice": 1.8197,
-   "pMarket": 0.5205,
+   "decimalPrice": 1.7813,
+   "pMarket": 0.5316,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "16284c4a67bc805e": {
-   "decimalPrice": 1.813,
-   "pMarket": 0.5215,
+   "decimalPrice": 1.7874,
+   "pMarket": 0.5306,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "5137618692325026": {
    "decimalPrice": 1.8197,
    "pMarket": 0.5157,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "cf5a302ccb753b3f": {
-   "decimalPrice": 1.7634,
-   "pMarket": 0.5335,
+   "decimalPrice": 1.7407,
+   "pMarket": 0.5423,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "7d59d756d1a7f20b": {
-   "decimalPrice": 1.6494,
-   "pMarket": 0.5752,
+   "decimalPrice": 1.6803,
+   "pMarket": 0.5638,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "e3f3f489ff29bb37": {
    "decimalPrice": 1.8264,
    "pMarket": 0.5146,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "3b9543b274fa2e6a": {
    "decimalPrice": 1.6711,
    "pMarket": 0.5667,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "fbd2d7ac79920b10": {
    "decimalPrice": 1.8547,
    "pMarket": 0.5056,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "7ac957d599df2673": {
    "decimalPrice": 1.6849,
    "pMarket": 0.5618,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "99be883b9082e148": {
-   "decimalPrice": 1.6803,
-   "pMarket": 0.5638,
+   "decimalPrice": 1.6993,
+   "pMarket": 0.5558,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "ab1b7c1725964ddc": {
    "decimalPrice": 1.6757,
    "pMarket": 0.5647,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "1ee5e2b00f2da17b": {
-   "decimalPrice": 1.7092,
-   "pMarket": 0.5528,
+   "decimalPrice": 1.6993,
+   "pMarket": 0.5569,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "de580ff2a76c1022": {
    "decimalPrice": 1.8621,
    "pMarket": 0.5034,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "557122d33d9a2d5d": {
-   "decimalPrice": 1.7576,
-   "pMarket": 0.5357,
+   "decimalPrice": 1.7353,
+   "pMarket": 0.5445,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "902b981a74afd76c": {
-   "decimalPrice": 1.7576,
-   "pMarket": 0.5357,
+   "decimalPrice": 1.7194,
+   "pMarket": 0.5486,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "f76cd1ea35713689": {
    "decimalPrice": 1.5682,
    "pMarket": 0.6078,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "86df33b6ff4f11e6": {
-   "decimalPrice": 1.6757,
-   "pMarket": 0.5658,
+   "decimalPrice": 1.6494,
+   "pMarket": 0.5752,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "ce0f907cc279dec6": {
-   "decimalPrice": 1.8547,
-   "pMarket": 0.5056,
+   "decimalPrice": 1.8696,
+   "pMarket": 0.5011,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "2a78309cdf7d6322": {
-   "decimalPrice": 1.8197,
-   "pMarket": 0.5157,
+   "decimalPrice": 1.8,
+   "pMarket": 0.5224,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "5d76c6aa18a01bc4": {
    "decimalPrice": 1.8547,
    "pMarket": 0.5056,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "a4b5252269534fa7": {
@@ -25690,23 +25719,30 @@
   },
   "3c52419a54a80118": {
    "decimalPrice": 1.8,
-   "pMarket": 0.5224,
+   "pMarket": 0.5212,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "5bee949841854952": {
    "decimalPrice": 1.8403,
    "pMarket": 0.509,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   },
   "23b96e18df18bcaa": {
    "decimalPrice": 1.8696,
    "pMarket": 0.5011,
    "sidesLabelled": false,
-   "at": "2026-12-26T22:12:10.263Z",
+   "at": "2026-12-27T01:42:54.863Z",
+   "book": "ESPN BET"
+  },
+  "ab203db3295b85ae": {
+   "decimalPrice": 1.6623,
+   "pMarket": 0.5695,
+   "sidesLabelled": false,
+   "at": "2026-12-27T01:42:54.863Z",
    "book": "ESPN BET"
   }
  },
@@ -28920,6 +28956,360 @@
    "result": "loss",
    "actual": 12,
    "gradedUtc": "2026-12-26T22:12:10.263Z"
+  },
+  {
+   "id": "a917f55a9eadd16d",
+   "result": "loss",
+   "actual": 12,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "a37d6d725b0dbc7b",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "8831f93616fe76da",
+   "result": "win",
+   "actual": 29,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "6dbb711faf51fec3",
+   "result": "win",
+   "actual": 22,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "b8f28f52ac865482",
+   "result": "win",
+   "actual": 12,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "f24fb436af1e350d",
+   "result": "loss",
+   "actual": 5,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "97cb72e9bf56596a",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "f9ab37959cd5896d",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "9e5c2fd6ab5be125",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "d3dba362261ece36",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "a8103a2cd8541116",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "d86696b09f7012f5",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "a0259cf883193755",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "59f30b265fda3f7a",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "e80a6ab94beab93d",
+   "result": "loss",
+   "actual": 14,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "f8e9b9e40e78168f",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "efd3f5a74679d9d1",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "57190c4345cfd88f",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "5a1af6e6524fae7b",
+   "result": "loss",
+   "actual": 20,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "6545b029797fad4d",
+   "result": "loss",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "e2adf86608c76319",
+   "result": "win",
+   "actual": 40,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "bd3dc2266313e0e4",
+   "result": "win",
+   "actual": 12,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "e58394c44584627e",
+   "result": "loss",
+   "actual": 21,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "0d837f4d7a541d35",
+   "result": "win",
+   "actual": 18,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "0cabc77973b652fa",
+   "result": "win",
+   "actual": 14,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "b6391987557858be",
+   "result": "loss",
+   "actual": 6,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "c761421852fd33cb",
+   "result": "win",
+   "actual": 18,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "e07572c672fcf090",
+   "result": "loss",
+   "actual": 13,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "cb95c2a73802a3e2",
+   "result": "loss",
+   "actual": 7,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "dc42c8013da30d52",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "2d8c7502cd8bfd8e",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "ba0d758892e330af",
+   "result": "win",
+   "actual": 8,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "acf451ea3c776705",
+   "result": "loss",
+   "actual": 14,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "621533fedcf7f983",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "4ef2a264b99ebff9",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "89463f51a1a4fe02",
+   "result": "loss",
+   "actual": 3,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "2382e8c6b2bfbd48",
+   "result": "win",
+   "actual": 9,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "260ff696b3602c7c",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "a50be3c22353c869",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "bad84c7d282db3d5",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "1aa7fcf5cdc628de",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "b9ac2a599a6acd38",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "f1030e0613e39737",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "55d11952010fef82",
+   "result": "loss",
+   "actual": 33,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "c9bc3d8bf79cb3b3",
+   "result": "win",
+   "actual": 20,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "6043075d38b9edd2",
+   "result": "win",
+   "actual": 24,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "63501279c18561a2",
+   "result": "loss",
+   "actual": 11,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "bc67add46fad50ea",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "b37b12d680245c19",
+   "result": "loss",
+   "actual": 9,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "5e8241d82f193b6f",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "25d64b46762b40ed",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "ff4e1343dbad8a9b",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "19a6396a77d262ff",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "7e463386c4dd2d10",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "1bf408ef50d6cdf3",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "a011a7615ee6d1a2",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "1b1b3c34d9756eb8",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "279850cf77286049",
+   "result": "win",
+   "actual": 15,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
+  },
+  {
+   "id": "5a20b3b05e3e33e9",
+   "result": "loss",
+   "actual": 11,
+   "gradedUtc": "2026-12-27T01:42:54.863Z"
   }
  ],
  "log": [
@@ -29099,6 +29489,21 @@
    "at": "2026-12-26T22:12:10.263Z",
    "op": "grade",
    "added": 20
+  },
+  {
+   "at": "2026-12-27T01:42:54.863Z",
+   "op": "lock",
+   "added": 1,
+   "skipped": {
+    "alreadyLocked": 30,
+    "noEdge": 9,
+    "held:minutes": 14
+   }
+  },
+  {
+   "at": "2026-12-27T01:42:54.863Z",
+   "op": "grade",
+   "added": 59
   }
  ]
 }
