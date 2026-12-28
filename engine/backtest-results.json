@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T16:07:58.444Z",
+ "generatedAt": "2026-12-28T19:59:21.885Z",
  "statusLine": "This engine has not yet been run or backtested. Every number in the spec is a starting prior to be re-estimated by the walk-forward backtest.",
  "mode": "run",
  "protocol": {
@@ -17,8 +17,8 @@
   "marketForBlend": "ESPN pickcenter post-game line (≈ close, single provider) used as the T-60 market proxy; leaks ≤60 min of movement"
  },
  "coverage": {
-  "updatedAt": "2026-12-27T16:07:58.444Z",
-  "throughDate": "2026-12-26",
+  "updatedAt": "2026-12-28T19:59:21.885Z",
+  "throughDate": "2026-12-27",
   "pct": 100,
   "seasonsComplete": [
    "2019-20",
@@ -88,11 +88,11 @@
    },
    "2026-27": {
     "role": "live",
-    "dates": 68,
-    "cached": 68,
+    "dates": 69,
+    "cached": 69,
     "complete": false,
     "pct": 100,
-    "through": "2026-12-26"
+    "through": "2026-12-27"
    }
   },
   "injuries": "NOT historical in ESPN; official PDF archive not fetched (UNVERIFIED)"
