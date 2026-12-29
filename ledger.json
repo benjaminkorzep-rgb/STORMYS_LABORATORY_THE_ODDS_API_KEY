@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2026-12-28T22:17:23.528Z",
+ "updatedAt": "2026-12-29T04:16:57.373Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -37704,6 +37704,282 @@
    "result": "loss",
    "actual": 19,
    "gradedUtc": "2026-12-28T11:58:43.946Z"
+  },
+  {
+   "id": "c85598c310cf7bb7",
+   "result": "win",
+   "actual": 20,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "cf25736a90d7947a",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "53ac1d26e4831ffb",
+   "result": "loss",
+   "actual": 9,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "c316dbc7d249d350",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "72c02ed3e5141c6c",
+   "result": "loss",
+   "actual": 14,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "5ffdf465b11f5fe4",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "3ea3c8ddcc8dfe5a",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "3f68f8bee00d57bc",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "72be7155aa0202e9",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "4acbc7e8c8bb8687",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "515f904c207a5b5a",
+   "result": "loss",
+   "actual": 9,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "d809c9b406454423",
+   "result": "loss",
+   "actual": 13,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "e2f8c19c81843701",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "67a3196a119b326c",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "c0b4e0ab79e5063a",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "8b5b758f888d9f62",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "6d520927018c0de4",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "2be3084243f83d5b",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "567ef967d9543e0a",
+   "result": "loss",
+   "actual": 10,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "b959ec1bd35cad30",
+   "result": "loss",
+   "actual": 20,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "e9610f6a165079ac",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "2f4904b72e9ec8e0",
+   "result": "loss",
+   "actual": 28,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "d847baa0c874c38b",
+   "result": "win",
+   "actual": 10,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "77c6257175e6fdde",
+   "result": "win",
+   "actual": 17,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "e028b4148f2856b4",
+   "result": "win",
+   "actual": 7,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "34cd52c7d80ab025",
+   "result": "loss",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "45f90b2fab07c503",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "af99883e5cd47ea5",
+   "result": "loss",
+   "actual": 5,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "bf71ff19cf5af23e",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "fa402e6319a8470d",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "add284aa362d237f",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "98079c7a719ed60e",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "6a26771e1646e468",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "d8962416aafde083",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "a1182da29bdc7638",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "26d77b5054794ad9",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "bc62005f51cce677",
+   "result": "win",
+   "actual": 6,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "5c111686db54721a",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "15b0a01f95c75722",
+   "result": "win",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "29634ba6ad1acf39",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "97cb78f81cf00462",
+   "result": "loss",
+   "actual": 7,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "dcc233ef23bd9535",
+   "result": "loss",
+   "actual": 0,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "b2e4bda4bc7cba88",
+   "result": "loss",
+   "actual": 36,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "40bc8300e529d39a",
+   "result": "win",
+   "actual": 24,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "aeb0238e143438c1",
+   "result": "win",
+   "actual": 15,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
+  },
+  {
+   "id": "36cb32252c770140",
+   "result": "loss",
+   "actual": 4,
+   "gradedUtc": "2026-12-29T04:16:57.373Z"
   }
  ],
  "log": [
@@ -37933,6 +38209,11 @@
     "noEdge": 62,
     "held:noSource": 1
    }
+  },
+  {
+   "at": "2026-12-29T04:16:57.373Z",
+   "op": "grade",
+   "added": 46
   }
  ]
 }
