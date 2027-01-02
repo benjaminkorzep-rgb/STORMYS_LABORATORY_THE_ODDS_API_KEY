@@ -1,7 +1,7 @@
 {
  "schema": "pick-ledger/1",
  "createdAt": "2026-12-13T03:04:30.788Z",
- "updatedAt": "2027-01-01T20:30:24.979Z",
+ "updatedAt": "2027-01-02T01:41:39.958Z",
  "picks": [
   {
    "id": "42164ecfce9d1f76",
@@ -55422,10 +55422,10 @@
    "book": "ESPN BET"
   },
   "27621161377d6bdb": {
-   "decimalPrice": 1.8696,
-   "pMarket": 0.5045,
+   "decimalPrice": 1.8772,
+   "pMarket": 0.5034,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "e701b93db1c2d672": {
@@ -55436,10 +55436,10 @@
    "book": "ESPN BET"
   },
   "abcfd0dbb086d650": {
-   "decimalPrice": 1.8621,
-   "pMarket": 0.5068,
+   "decimalPrice": 1.8696,
+   "pMarket": 0.5045,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "b1f2d2a013ae458b": {
@@ -55450,122 +55450,122 @@
    "book": "ESPN BET"
   },
   "8e343e2fad992d43": {
-   "decimalPrice": 1.8772,
-   "pMarket": 0.5023,
+   "decimalPrice": 1.813,
+   "pMarket": 0.5227,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "8ab1b2bd8a8a472d": {
    "decimalPrice": 1.8696,
-   "pMarket": 0.5057,
+   "pMarket": 0.5045,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "9dc4fd531c00c426": {
-   "decimalPrice": 1.8,
-   "pMarket": 0.5261,
+   "decimalPrice": 1.8547,
+   "pMarket": 0.5103,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "01c29bfb92227c2c": {
-   "decimalPrice": 1.8696,
-   "pMarket": 0.5,
+   "decimalPrice": 1.7634,
+   "pMarket": 0.5335,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "d1fca11d3b9a6904": {
-   "decimalPrice": 1.6803,
-   "pMarket": 0.5638,
+   "decimalPrice": 1.7752,
+   "pMarket": 0.5302,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "e1b23af2b3936dc2": {
-   "decimalPrice": 1.7874,
-   "pMarket": 0.5269,
+   "decimalPrice": 1.7634,
+   "pMarket": 0.5335,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "e144fcf753179681": {
-   "decimalPrice": 1.7813,
-   "pMarket": 0.528,
+   "decimalPrice": 1.7519,
+   "pMarket": 0.5379,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "e6dda641d4342da2": {
-   "decimalPrice": 1.7353,
-   "pMarket": 0.5433,
+   "decimalPrice": 1.7752,
+   "pMarket": 0.5302,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "2fd6d3de6a8c8d41": {
    "decimalPrice": 1.8696,
-   "pMarket": 0.5011,
+   "pMarket": 0.5,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "ff219886f25697f3": {
-   "decimalPrice": 1.7576,
-   "pMarket": 0.5357,
+   "decimalPrice": 1.7519,
+   "pMarket": 0.5379,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "91bea946c3ba490b": {
-   "decimalPrice": 1.8,
-   "pMarket": 0.5224,
+   "decimalPrice": 1.7634,
+   "pMarket": 0.5347,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "9f704f1fdd7248c9": {
    "decimalPrice": 1.8621,
    "pMarket": 0.5034,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "4da4910c9a6d51f6": {
-   "decimalPrice": 1.7463,
-   "pMarket": 0.5401,
+   "decimalPrice": 1.7519,
+   "pMarket": 0.5379,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "cb7f26302b42ea2b": {
-   "decimalPrice": 1.6757,
-   "pMarket": 0.5658,
+   "decimalPrice": 1.6452,
+   "pMarket": 0.5771,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "25b95ed23b201365": {
-   "decimalPrice": 1.8403,
-   "pMarket": 0.5101,
+   "decimalPrice": 1.8197,
+   "pMarket": 0.5157,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "ee5cbc2b8ed860d1": {
    "decimalPrice": 1.813,
    "pMarket": 0.5179,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "b5e8ec5653a78654": {
-   "decimalPrice": 1.8065,
-   "pMarket": 0.5202,
+   "decimalPrice": 1.8197,
+   "pMarket": 0.5157,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "81871caef78bc34d": {
@@ -55576,17 +55576,17 @@
    "book": "ESPN BET"
   },
   "43c1745a01c3e9ac": {
-   "decimalPrice": 1.8264,
-   "pMarket": 0.5146,
+   "decimalPrice": 1.8197,
+   "pMarket": 0.5157,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   },
   "9d9cf66cf288c08f": {
-   "decimalPrice": 1.8621,
-   "pMarket": 0.5034,
+   "decimalPrice": 1.8403,
+   "pMarket": 0.509,
    "sidesLabelled": false,
-   "at": "2027-01-01T20:30:24.979Z",
+   "at": "2027-01-02T01:41:39.958Z",
    "book": "ESPN BET"
   }
  },
@@ -64176,6 +64176,102 @@
    "result": "loss",
    "actual": 15,
    "gradedUtc": "2027-01-01T12:39:59.476Z"
+  },
+  {
+   "id": "0546b5193b564b1a",
+   "result": "win",
+   "actual": 19,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "3437a92c19cd2128",
+   "result": "loss",
+   "actual": 21,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "21ce3a0e253d24e2",
+   "result": "win",
+   "actual": 16,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "d1bf3f577c105ad1",
+   "result": "win",
+   "actual": 23,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "1e36ed230a0dded8",
+   "result": "loss",
+   "actual": 12,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "b175149ac991569e",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "9764f99bca865af4",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "2133e4227fe67d6a",
+   "result": "loss",
+   "actual": 1,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "aa8efa91fe762daa",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "ecaaa84270367975",
+   "result": "win",
+   "actual": 5,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "c0f7ec37c9e4943e",
+   "result": "loss",
+   "actual": 8,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "47c37bb074cd9568",
+   "result": "win",
+   "actual": 3,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "1e21882f5ad572a4",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "355d140f2a24d648",
+   "result": "win",
+   "actual": 2,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "593ab0b171ecca7f",
+   "result": "win",
+   "actual": 21,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
+  },
+  {
+   "id": "d8f37e7ca29b8e46",
+   "result": "loss",
+   "actual": 42,
+   "gradedUtc": "2027-01-02T01:41:39.958Z"
   }
  ],
  "log": [
@@ -64508,6 +64604,21 @@
     "held:status": 19,
     "held:noSource": 3
    }
+  },
+  {
+   "at": "2027-01-02T01:41:39.958Z",
+   "op": "lock",
+   "added": 0,
+   "skipped": {
+    "alreadyLocked": 24,
+    "held:minutes": 25,
+    "noEdge": 11
+   }
+  },
+  {
+   "at": "2027-01-02T01:41:39.958Z",
+   "op": "grade",
+   "added": 16
   }
  ]
 }
