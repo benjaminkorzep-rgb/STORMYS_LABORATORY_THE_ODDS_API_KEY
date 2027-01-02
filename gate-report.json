@@ -1,0 +1,228 @@
+{
+ "timestamp": "2027-01-02T08:30:08.664Z",
+ "snapshot_age_sec": 3,
+ "per_gate": {
+  "G1": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G2": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G3": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G4": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G5": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": [],
+   "team_sums": [
+    {
+     "game": "401910241",
+     "team": "CHA",
+     "sum": 240,
+     "max": 28.2,
+     "players": 13
+    },
+    {
+     "game": "401910241",
+     "team": "CLE",
+     "sum": 240,
+     "max": 28.9,
+     "players": 13
+    },
+    {
+     "game": "401910242",
+     "team": "DEN",
+     "sum": 240,
+     "max": 29.5,
+     "players": 13
+    },
+    {
+     "game": "401910242",
+     "team": "NY",
+     "sum": 240,
+     "max": 30.6,
+     "players": 13
+    },
+    {
+     "game": "401910243",
+     "team": "IND",
+     "sum": 240,
+     "max": 32.1,
+     "players": 13
+    },
+    {
+     "game": "401910243",
+     "team": "MIN",
+     "sum": 240,
+     "max": 41,
+     "players": 13
+    },
+    {
+     "game": "401910244",
+     "team": "NO",
+     "sum": 240,
+     "max": 24.9,
+     "players": 13
+    },
+    {
+     "game": "401910244",
+     "team": "MIA",
+     "sum": 240,
+     "max": 28.2,
+     "players": 13
+    },
+    {
+     "game": "401910245",
+     "team": "ATL",
+     "sum": 240,
+     "max": 28.2,
+     "players": 13
+    },
+    {
+     "game": "401910245",
+     "team": "DAL",
+     "sum": 240,
+     "max": 28.6,
+     "players": 13
+    },
+    {
+     "game": "401910246",
+     "team": "CHI",
+     "sum": 240,
+     "max": 23.8,
+     "players": 13
+    },
+    {
+     "game": "401910246",
+     "team": "LAL",
+     "sum": 240,
+     "max": 29.1,
+     "players": 13
+    },
+    {
+     "game": "401910247",
+     "team": "OKC",
+     "sum": 240,
+     "max": 27.5,
+     "players": 13
+    },
+    {
+     "game": "401910247",
+     "team": "UTAH",
+     "sum": 240,
+     "max": 29.1,
+     "players": 13
+    },
+    {
+     "game": "401910248",
+     "team": "GS",
+     "sum": 240,
+     "max": 30.5,
+     "players": 13
+    },
+    {
+     "game": "401910248",
+     "team": "BKN",
+     "sum": 240,
+     "max": 29,
+     "players": 13
+    },
+    {
+     "game": "401910249",
+     "team": "PHX",
+     "sum": 240,
+     "max": 29.6,
+     "players": 13
+    },
+    {
+     "game": "401910249",
+     "team": "SAC",
+     "sum": 240,
+     "max": 29.5,
+     "players": 13
+    },
+    {
+     "game": "401910250",
+     "team": "POR",
+     "sum": 240,
+     "max": 27,
+     "players": 13
+    },
+    {
+     "game": "401910250",
+     "team": "BOS",
+     "sum": 240,
+     "max": 27.7,
+     "players": 13
+    }
+   ]
+  },
+  "G6": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G7": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G8": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": [],
+   "census": {
+    "count": 15,
+    "of": 18,
+    "modules": [
+     "pace-v2",
+     "four-factors",
+     "situational",
+     "blowout",
+     "wowy",
+     "dvp",
+     "home-court",
+     "fouls",
+     "team-ratings-v2",
+     "elo-v2",
+     "player-rates-v2",
+     "usage",
+     "shooting",
+     "score-dist",
+     "market-v2"
+    ],
+    "tier": "payload (W-2)",
+    "calibration": "present (reporting-only, not counted)"
+   }
+  },
+  "G9": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  },
+  "G10": {
+   "status": "PASS",
+   "violation_count": 0,
+   "examples": []
+  }
+ },
+ "totals": {
+  "pass": 10,
+  "fail": 0,
+  "not_built": 0,
+  "total": 10
+ },
+ "publish_blocked": false
+}
